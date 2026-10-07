@@ -1,7 +1,11 @@
 # boiling-phasefield-3d
 
-Python prototype of a phase-field solver for boiling heat transfer, extending
-the 1D/2D method of **Roccon (2025)** toward full 3D DNS.
+Python development/verification prototype for phase-field boiling heat transfer,
+extending the 1D/2D method of **Roccon (2025)** toward 3D. The prescribed-rate
+3D numerical path is implemented and numerically checked, but the general 2D
+heat-flux pathway is not yet verified against its analytical benchmark and
+3D heat-flux boiling is not implemented; this is therefore not a validated
+production 3D boiling DNS solver.
 
 > Roccon A. (2025). *Boiling heat transfer by phase-field method.*
 > Acta Mechanica 236, 5623–5638. https://doi.org/10.1007/s00707-024-04122-7
