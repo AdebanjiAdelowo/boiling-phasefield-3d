@@ -8,6 +8,15 @@ the 1D/2D method of **Roccon (2025)** toward full 3D DNS.
 
 ---
 
+
+## Project overview
+
+Boiling combines fluid motion, heat transfer and a moving liquid-vapour interface, making it a demanding multiphysics problem. This repository explores a phase-field approach in which the interface is represented by a smooth field rather than explicitly tracking a sharp moving surface.
+
+The prototype combines a conservative Allen-Cahn equation, one-fluid momentum equations and an energy equation. It contains useful verified pieces—including a dedicated one-dimensional Stefan phase-change solver and several numerical checks—but the general heat-flux-driven multiphase pathway is not yet validated against its analytical benchmark.
+
+For that reason this project should currently be read as a research prototype with verified components, not as a fully validated three-dimensional boiling solver. The unresolved heat-flux closure and later 3D extension are explicitly left for the next rerun and audit cycle.
+
 ## Scientific status at a glance
 
 > **Working status:** this summary reflects the evidence currently in the repository. Items marked pending will be updated after the planned reruns; historical numerical results remain documented below for provenance.
