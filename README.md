@@ -42,9 +42,9 @@ following Roccon (2025) Section 2:
 
 | Equation | Paper ref | What it does |
 |---|---|---|
-| Conservative Allen-Cahn | Eq. 1 | Tracks the vapour-liquid interface via φ ∈ [0,1] without geometric reconstruction |
+| Conservative Allen-Cahn | Eq. 1 | Tracks the vapour-liquid interface via $\phi\in[0,1]$ without geometric reconstruction |
 | Mass conservation | Eq. 3 | Accounts for density jump across the interface during vaporisation |
-| Navier-Stokes (one-fluid) | Eq. 4 | Flow field; density and viscosity vary continuously with φ |
+| Navier-Stokes (one-fluid) | Eq. 4 | Flow field; density and viscosity vary continuously with $\phi$ |
 | Energy equation | Eq. 9 | Temperature field with latent-heat source term |
 
 **Key numerical property:** the one-fluid NS formulation yields a
@@ -137,12 +137,12 @@ boiling-phasefield-3d/
 │
 ├── examples/
 │   ├── bubble_2d.py            2-D vapour bubble growth at constant
-│   │                           vaporisation rate. Checks R(t) = R₀ +
-│   │                           (ṁ/ρᵥ)t against the analytical solution.
+│   │                           vaporisation rate. Checks $R(t)=R_0+$
+│   │                           $(\dot m/\rho_v)t$ against the analytical solution.
 │   │                           Reproduces Roccon (2025) Section 3.4.
 │   │
 │   └── stefan_1d.py            1-D Stefan problem: superheated vapour drives
-│                               vaporisation, compared against δ(t) = 2ξ√(αᵥt).
+│                               vaporisation, compared against $\delta(t)=2\xi\sqrt{\alpha_v t}$.
 │                               Uses src/stefan1d.py; `--refine` runs the
 │                               convergence study (see "Verification status").
 │
