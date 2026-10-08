@@ -8,6 +8,19 @@ the 1D/2D method of **Roccon (2025)** toward full 3D DNS.
 
 ---
 
+## Scientific status at a glance
+
+> **Working status:** this summary reflects the evidence currently in the repository. Items marked pending will be updated after the planned reruns; historical numerical results remain documented below for provenance.
+
+| | |
+|---|---|
+| **Current status** | **DO NOT HEADLINE YET — heat-flux closure verification pending** |
+| **Problem** | Phase-field prototype for boiling/phase change in 1D/2D and prescribed-growth 3D tests |
+| **Methods** | Conservative Allen-Cahn, one-fluid Navier-Stokes, energy equation and FFT pressure solve |
+| **Verified so far** | Dedicated matched-density 1D Stefan solver; selected prescribed-growth, Poisson/projection and extruded-consistency checks |
+| **Current finding** | General 2D heat-flux mode is not validated against the Stefan benchmark; 3D heat-flux boiling is not implemented |
+| **Pending update** | Derive and verify the general latent-heat/heat-flux closure before extending or making physical 3D boiling claims |
+
 ## System requirements
 
 | Requirement | Notes |
