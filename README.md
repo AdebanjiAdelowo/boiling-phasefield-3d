@@ -1,5 +1,7 @@
 # boiling-phasefield-3d
 
+[![Scientific CI](https://github.com/AdebanjiAdelowo/boiling-phasefield-3d/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AdebanjiAdelowo/boiling-phasefield-3d/actions/workflows/ci.yml)
+
 Python prototype of a phase-field solver for boiling heat transfer, extending
 the 1D/2D method of **Roccon (2025)** toward full 3D DNS.
 
