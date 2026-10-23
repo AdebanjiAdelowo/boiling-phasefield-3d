@@ -1,5 +1,7 @@
 # boiling-phasefield-3d
 
+[![Scientific CI](https://github.com/AdebanjiAdelowo/boiling-phasefield-3d/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AdebanjiAdelowo/boiling-phasefield-3d/actions/workflows/ci.yml)
+
 Python prototype of a phase-field solver for boiling heat transfer, extending
 the 1D/2D method of **Roccon (2025)** toward full 3D DNS.
 
@@ -7,6 +9,28 @@ the 1D/2D method of **Roccon (2025)** toward full 3D DNS.
 > Acta Mechanica 236, 5623–5638. https://doi.org/10.1007/s00707-024-04122-7
 
 ---
+
+
+## Project overview
+
+Boiling combines fluid motion, heat transfer and a moving liquid-vapour interface, making it a demanding multiphysics problem. This repository explores a phase-field approach in which the interface is represented by a smooth field rather than explicitly tracking a sharp moving surface.
+
+The prototype combines a conservative Allen-Cahn equation, one-fluid momentum equations and an energy equation. It contains useful verified pieces—including a dedicated one-dimensional Stefan phase-change solver and several numerical checks—but the general heat-flux-driven multiphase pathway is not yet validated against its analytical benchmark.
+
+For that reason this project should currently be read as a research prototype with verified components, not as a fully validated three-dimensional boiling solver. The unresolved heat-flux closure and later 3D extension are explicitly left for the next rerun and audit cycle.
+
+## Scientific status at a glance
+
+> **Working status:** this summary reflects the evidence currently in the repository. Items marked pending will be updated after the planned reruns; historical numerical results remain documented below for provenance.
+
+| | |
+|---|---|
+| **Current status** | **DO NOT HEADLINE YET — heat-flux closure verification pending** |
+| **Problem** | Phase-field prototype for boiling/phase change in 1D/2D and prescribed-growth 3D tests |
+| **Methods** | Conservative Allen-Cahn, one-fluid Navier-Stokes, energy equation and FFT pressure solve |
+| **Verified so far** | Dedicated matched-density 1D Stefan solver; selected prescribed-growth, Poisson/projection and extruded-consistency checks |
+| **Current finding** | General 2D heat-flux mode is not validated against the Stefan benchmark; 3D heat-flux boiling is not implemented |
+| **Pending update** | Derive and verify the general latent-heat/heat-flux closure before extending or making physical 3D boiling claims |
 
 ## System requirements
 
@@ -29,9 +53,9 @@ following Roccon (2025) Section 2:
 
 | Equation | Paper ref | What it does |
 |---|---|---|
-| Conservative Allen-Cahn | Eq. 1 | Tracks the vapour-liquid interface via φ ∈ [0,1] without geometric reconstruction |
+| Conservative Allen-Cahn | Eq. 1 | Tracks the vapour-liquid interface via $\phi\in[0,1]$ without geometric reconstruction |
 | Mass conservation | Eq. 3 | Accounts for density jump across the interface during vaporisation |
-| Navier-Stokes (one-fluid) | Eq. 4 | Flow field; density and viscosity vary continuously with φ |
+| Navier-Stokes (one-fluid) | Eq. 4 | Flow field; density and viscosity vary continuously with $\phi$ |
 | Energy equation | Eq. 9 | Temperature field with latent-heat source term |
 
 **Key numerical property:** the one-fluid NS formulation yields a
@@ -124,12 +148,12 @@ boiling-phasefield-3d/
 │
 ├── examples/
 │   ├── bubble_2d.py            2-D vapour bubble growth at constant
-│   │                           vaporisation rate. Checks R(t) = R₀ +
-│   │                           (ṁ/ρᵥ)t against the analytical solution.
+│   │                           vaporisation rate. Checks $R(t)=R_0+$
+│   │                           $(\dot m/\rho_v)t$ against the analytical solution.
 │   │                           Reproduces Roccon (2025) Section 3.4.
 │   │
 │   └── stefan_1d.py            1-D Stefan problem: superheated vapour drives
-│                               vaporisation, compared against δ(t) = 2ξ√(αᵥt).
+│                               vaporisation, compared against $\delta(t)=2\xi\sqrt{\alpha_v t}$.
 │                               Uses src/stefan1d.py; `--refine` runs the
 │                               convergence study (see "Verification status").
 │
