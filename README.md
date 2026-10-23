@@ -248,11 +248,17 @@ result = run_3d(p, phi0)
 
 ## Known limitations of this prototype
 
-1. **Surface tension instability with large density ratios.**
-   The explicit CSF model requires time step Δt ~ √(ρᵥ dx³/σ) ~ 10⁻⁹ s for
-   water (ρᵥ/ρₗ = 0.001, σ = 0.07 N/m). This is impractical for explicit
-   Euler. The bubble benchmark therefore uses σ = 0. An implicit surface tension
-   treatment is needed to lift this restriction.
+1. **Explicit surface tension.**
+   The bubble benchmark uses σ = 0 because its analytical growth law is
+   independent of surface tension, which isolates the mass-source physics under
+   test. With σ active, the explicit CSF model is subject to the
+   Brackbill-Kothe-Zemach capillary limit Δt_σ = √((ρₗ + ρᵥ) dx³ / (2πσ)),
+   about 9.3 × 10⁻⁵ s for water at the benchmark resolution
+   (dx = 1.5625 × 10⁻⁴ m, σ = 0.07 N/m). That is not binding there (the viscous
+   limit is about 6.1 × 10⁻⁶ s), but it scales as dx^(3/2) and will become
+   binding at DNS resolutions, and explicit CSF also produces spurious currents
+   near the interface. An implicit or semi-implicit surface-tension treatment
+   is needed for production runs.
 
 2. **The general multiphase heat-flux pathway is not verified.**
    The 1-D Stefan benchmark is reproduced only by the dedicated solver `src/stefan1d.py` (non-periodic

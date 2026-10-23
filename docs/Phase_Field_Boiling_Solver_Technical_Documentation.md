@@ -1497,14 +1497,15 @@ $\Delta x = 1.5625\times 10^{-4}$ m and $\sigma = 0.07$ N/m:
 $$\Delta t_\sigma = \sqrt{\frac{1001 \times (1.5625\times10^{-4})^{3}}{2\pi \times 0.07}} \approx 9.3\times10^{-5}\ \mathrm{s}.$$
 
 This is *not* restrictive at this resolution — it is about 15 times larger than the viscous
-limit. The much more severe estimate quoted in the repository README
+limit. The much more severe estimate quoted in the in-code comment of `examples/bubble_2d.py`
+(and formerly in the README)
 ($\Delta t \sim \sqrt{\rho_v \Delta x^3/\sigma} \sim 10^{-9}$ s) uses the *vapour* density
 alone rather than the sum, which is the appropriate choice only in the opposite
 (light-fluid) limit; evaluated literally with $\rho_v = 1$ it gives
 $\Delta t_\sigma \approx 7.4\times10^{-6}$ s — comparable to the viscous limit, but seven
 thousand times larger than the $10^{-9}$ s figure quoted. Section 12.2 revisits this, since
 the practical reason for setting $\sigma = 0$ turns out to be different from the one
-recorded in the README.
+recorded in that comment.
 
 **Overall.** The prototype is stable for the bubble benchmark because the viscous limit is
 respected. It is first-order accurate in time throughout, which is adequate for a
@@ -2651,8 +2652,8 @@ the Stefan example, which inlines its own correct single-sided form.
 
 ## Explicit surface tension and the time-step restriction
 
-The bubble benchmark runs with $\sigma = 0$. The justification recorded in the code and
-README is a time-step restriction of order $10^{-9}$ s, and it is worth correcting the
+The bubble benchmark runs with $\sigma = 0$. The justification recorded in the code comment
+(and formerly in the README) is a time-step restriction of order $10^{-9}$ s, and it is worth correcting the
 arithmetic since the number matters for planning.
 
 The Brackbill–Kothe–Zemach limit \eqref{eq:brackbill-dt} at the bubble-benchmark
