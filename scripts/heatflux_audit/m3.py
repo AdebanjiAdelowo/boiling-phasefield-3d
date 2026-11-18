@@ -132,7 +132,9 @@ def summarize(run):
     exact_left_wall = dt * np.sum(ref.wall_flux(step_times))
     exact_left_latent = dt * np.sum(ref.interface_flux(step_times))
     return dict(
-        final_accuracy=accuracy_final, checks=checks, first_sampled_accuracy_breach=first_breach,
+        completed_requested_duration=abs(run["completed_duration"] - run["requested_duration"]) < 0.5 * dt,
+        terminal_accuracy=accuracy_final, checks_through_terminal_state=checks,
+        first_sampled_accuracy_breach=first_breach,
         outward_crossings=outward, inward_crossings=inward, crossing_times=[r["time"] for r in crossing_rows],
         max_rate_relative_error=max(rate_deviation),
         max_crossing_rate_relative_error=max(
@@ -143,6 +145,32 @@ def summarize(run):
         left_rule_latent_error=exact_left_latent - final["exact_latent_heat"],
         start_front=start["front"], end_front=final["front"],
     )
+
+
+def compare_alignments(runs):
+    """Use a common elapsed time if a pair stops before five seconds."""
+    alignment = {}
+    for first, second in zip(runs[::2], runs[1::2]):
+        grid = first["name"].split("_")[0]
+        both_complete = all(run["summary"]["completed_requested_duration"] for run in (first, second))
+        indexed = [{round(r["elapsed"], 9): r for r in run["records"] if r["elapsed"] >= 0.5}
+                   for run in (first, second)]
+        common = indexed[0].keys() & indexed[1].keys()
+        elapsed = max(common, default=None)
+        limits = dict(front_displacement=0.02, latent=0.02, sensible=0.15)
+        differences = {key: None for key in limits}
+        if elapsed is not None:
+            a, b = [accuracy(index[elapsed], run["properties"]["h_lv"])
+                    for index, run in zip(indexed, (first, second))]
+            for key in limits:
+                if None not in [*a[key], *b[key]]:
+                    differences[key] = max(abs(x - y) for x, y in zip(a[key], b[key]))
+        alignment[grid] = dict(
+            comparison_elapsed=elapsed, matched_time_differences=differences,
+            five_second_checks={key: val is not None and val <= limits[key]
+                                for key, val in differences.items()} if both_complete else None,
+        )
+    return alignment
 
 
 def main():
@@ -164,21 +192,8 @@ def main():
             runs.append(run)
             save("milestone_3.json", payload)
             run["summary"] = summarize(run)
-            print(run["name"], run["cpu_seconds"], run["summary"]["checks"], flush=True)
-    alignment = {}
-    for first, second in zip(runs[::2], runs[1::2]):
-        grid = first["name"].split("_")[0]
-        a, b = [run["summary"]["final_accuracy"] for run in (first, second)]
-        differences = {
-            key: max(abs(x - y) for x, y in zip(a[key], b[key]))
-            if key in a and key in b and None not in [*a[key], *b[key]] else None
-            for key in ("front_displacement", "latent", "sensible")
-        }
-        limits = dict(front_displacement=0.02, latent=0.02, sensible=0.15)
-        alignment[grid] = dict(differences=differences,
-                               checks={key: val is not None and val <= limits[key]
-                                       for key, val in differences.items()})
-    save("milestone_3.json", dict(payload, alignment=alignment))
+            print(run["name"], run["cpu_seconds"], run["summary"]["checks_through_terminal_state"], flush=True)
+    save("milestone_3.json", dict(payload, alignment=compare_alignments(runs)))
 
 
 if __name__ == "__main__":
