@@ -73,3 +73,33 @@ def test_crossing_a_thermal_cell_does_not_cool_below_saturation():
     assert steps[-1]["temperature_min_seen"] >= 0.0
     assert steps[-1]["crossings"] == 2
     np.testing.assert_allclose(steps[-1]["physical_energy_residual"], 0, atol=1e-11)
+
+
+@pytest.fixture(scope="module")
+def repeated_crossing_run():
+    from src.mirrored_stefan import MirroredStefanOptions
+
+    return benchmark(nx=800, dt=0.00003125, duration=1.24,
+                     wall_options=MirroredStefanOptions(track_cell_crossings=True))
+
+
+def test_repeated_crossings_are_recorded_on_both_halves(repeated_crossing_run):
+    records = repeated_crossing_run["records"]
+    crossings = [record for record in records if record.get("cell_crossings")]
+    assert len(crossings) == 2
+    for i, record in enumerate(crossings, start=1):
+        left, right = record["cell_crossings"]
+        assert (left["side"], right["side"]) == (0, 1)
+        assert left["cell"] == right["cell"] == records[0]["vapour_cells"][0] + i - 1
+        assert left["direction"] == right["direction"] == 1
+        assert record["crossings"] == 2
+        assert record["phase_symmetry"] < 1e-11
+        assert record["temperature_symmetry"] < 1e-9
+        np.testing.assert_allclose(record["mass_residual"], 0, atol=1e-12)
+        np.testing.assert_allclose(record["physical_energy_residual"], 0, atol=1e-8)
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError,
+                   reason="The M2 thermal stencil cools newly activated vapour below saturation")
+def test_repeated_crossings_preserve_temperature_bounds(repeated_crossing_run):
+    assert repeated_crossing_run["records"][-1]["temperature_min_seen"] >= -1e-8
