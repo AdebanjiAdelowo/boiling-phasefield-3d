@@ -1,0 +1,986 @@
+{
+ "provenance": {
+  "commit": "2e39132f20d1b82b273bf5301a06c763ef1dbb9c",
+  "branch": "research/heat-flux-closure",
+  "dirty": false,
+  "python": "3.12.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "description": "Targeted coarse-A diagnostic of the first M3 negative-temperature update.",
+ "setup": "Identical coarse A solver; observe every step and retain transition and first breach windows.",
+ "units": "Fluxes are W/m\u00b2, temperature relative to saturation is K, and distance is m.",
+ "run": {
+  "name": "coarse_A_local_balance",
+  "properties": {
+   "ndim": 2,
+   "Nx": 800,
+   "Ny": 2,
+   "Nz": 1,
+   "Lx": 0.4,
+   "Ly": 0.001,
+   "Lz": 0.01,
+   "dt": 0.000125,
+   "t_end": 1.8,
+   "save_every": 1,
+   "rho_l": 1.0,
+   "rho_v": 1.0,
+   "mu_l": 0.01,
+   "mu_v": 0.01,
+   "sigma": 0.0,
+   "k_l": 0.005,
+   "k_v": 0.005,
+   "Cp_l": 200.0,
+   "Cp_v": 200.0,
+   "h_lv": 10000.0,
+   "T_sat": 0.0,
+   "T_wall": 10.0,
+   "eps": 0.0007500000000000001,
+   "gamma": 0.00028202695229189215,
+   "mode": "heat_flux",
+   "mdot_surf": 0.1
+  },
+  "t0": 30.0,
+  "closure": "probe",
+  "latent": "interface",
+  "mobility_factor": 1.0,
+  "initial_probe_rate": 0.00028202695229189215,
+  "speed_scale": 0.00028202695229189215,
+  "eps_over_dx": 1.5,
+  "requested_duration": 1.8,
+  "completed_duration": 1.8,
+  "cpu_seconds": 6.139092,
+  "records": [
+   {
+    "time": 30.0,
+    "elapsed": 0.0,
+    "front": [
+     0.01678452293144041,
+     0.01678452293144041
+    ],
+    "front_exact": 0.016783528512516358,
+    "front_relative_error": [
+     5.9249693728633805e-05,
+     5.9249693728633805e-05
+    ],
+    "displacement_relative_error": [
+     null,
+     null
+    ],
+    "crossings": 2,
+    "vapour_cells": [
+     34,
+     34
+    ],
+    "temperature_range": [
+     0.0,
+     9.846369531860471
+    ],
+    "phase_symmetry": 0.0,
+    "temperature_symmetry": 0.0,
+    "wrap_phase_jump": 0.0,
+    "wrap_temperature_jump": 0.0,
+    "exact_wall_heat": 0.0,
+    "exact_latent_heat": 0.0,
+    "exact_sensible_change": 0.0,
+    "rate": [
+     0.00028351461943045556,
+     0.00028351461943045556
+    ],
+    "mass_change": [
+     0.0,
+     0.0
+    ],
+    "mass_input": [
+     0.0,
+     0.0
+    ],
+    "mass_residual": [
+     0.0,
+     0.0
+    ],
+    "sensible_change": [
+     0.0,
+     0.0
+    ],
+    "wall_heat": [
+     0.0,
+     0.0
+    ],
+    "interface_heat": [
+     0.0,
+     0.0
+    ],
+    "legacy_heat": [
+     0.0,
+     0.0
+    ],
+    "saturation_remap_heat": [
+     0.0,
+     0.0
+    ],
+    "energy_update_residual": [
+     0.0,
+     0.0
+    ],
+    "physical_energy_residual": [
+     0.0,
+     0.0
+    ],
+    "cell_x": 0.01675,
+    "cell_temperature": 0.018761074749670925,
+    "flux_fraction": 0.06904586288081774,
+    "conduction_in": 2.8060517280403907,
+    "assigned_latent_out": 0.1957551153790246,
+    "interface_heat_flux": 2.8351461943045555,
+    "predicted_temperature_next": 0.022023945515497634,
+    "exact_cell_temperature": 0.018761074749670925
+   },
+   {
+    "time": 31.626625,
+    "elapsed": 1.626625,
+    "front": [
+     0.017249986816863076,
+     0.017249986816863072
+    ],
+    "front_exact": 0.017232530979393916,
+    "front_relative_error": [
+     0.0010129584267123996,
+     0.0010129584267121981
+    ],
+    "displacement_relative_error": [
+     0.03666220067694237,
+     0.0366622006769346
+    ],
+    "crossings": 2,
+    "vapour_cells": [
+     34,
+     34
+    ],
+    "temperature_range": [
+     0.0,
+     9.84911007970069
+    ],
+    "phase_symmetry": 0.0,
+    "temperature_symmetry": 0.0,
+    "wrap_phase_jump": 0.0,
+    "wrap_temperature_jump": 0.0,
+    "exact_wall_heat": 4.932045475090055,
+    "exact_latent_heat": 4.490024668775579,
+    "exact_sensible_change": 0.442020806314499,
+    "status": "complete",
+    "rate": [
+     0.00029004321093608986,
+     0.00029004321093608986
+    ],
+    "mass_change": [
+     0.0004786711753865143,
+     0.0004786711753865143
+    ],
+    "mass_input": [
+     0.0004786711753869073,
+     0.0004786711753869073
+    ],
+    "mass_residual": [
+     -3.9302328752599536e-16,
+     -3.9302328752599536e-16
+    ],
+    "sensible_change": [
+     0.15841824988329734,
+     0.15841824988329734
+    ],
+    "wall_heat": [
+     4.945130003752423,
+     4.945130003752423
+    ],
+    "interface_heat": [
+     4.786711753869104,
+     4.786711753869104
+    ],
+    "legacy_heat": [
+     0.0,
+     0.0
+    ],
+    "saturation_remap_heat": [
+     0.0,
+     0.0
+    ],
+    "energy_update_residual": [
+     -2.1316282072803006e-14,
+     -2.1316282072803006e-14
+    ],
+    "physical_energy_residual": [
+     -3.9825920339353615e-12,
+     -3.9825920339353615e-12
+    ],
+    "gamma": 0.00028202695229189215,
+    "phase_diffusion_number": 0.00010576010710945958,
+    "thermal_diffusion_number": 0.012500000000000002,
+    "phase_face_number": 0.00028202695229189215,
+    "max_source_step": 1.2636832998766958e-05,
+    "temperature_min_seen": 0.0,
+    "temperature_max_seen": 9.84911007970069,
+    "vapour_temperature_min_seen": 0.018761074749670925,
+    "phase_min_seen": 1.1260596919754955e-106,
+    "phase_max_seen": 0.9999999997395704,
+    "phase_clipping": 0.0,
+    "velocity_rescaling": 0.0,
+    "cell_crossings": [],
+    "first_bound_violation": null,
+    "cell_x": 0.01675,
+    "cell_temperature": 0.028952262630441143,
+    "flux_fraction": 0.9999736337261457,
+    "conduction_in": 2.89207871852361,
+    "assigned_latent_out": 2.9003559320550636,
+    "interface_heat_flux": 2.900432405650167,
+    "predicted_temperature_next": 0.028941916113526825,
+    "exact_cell_temperature": 0.26360466394406856
+   },
+   {
+    "time": 31.62675,
+    "elapsed": 1.6267500000000001,
+    "front": [
+     0.017250023732749333,
+     0.017250023732749333
+    ],
+    "front_exact": 0.01723256503399576,
+    "front_relative_error": [
+     0.0010131224643070804,
+     0.0010131224643070804
+    ],
+    "displacement_relative_error": [
+     0.03666579229519695,
+     0.03666579229519695
+    ],
+    "crossings": 2,
+    "vapour_cells": [
+     35,
+     35
+    ],
+    "temperature_range": [
+     0.0,
+     9.849110214415084
+    ],
+    "phase_symmetry": 0.0,
+    "temperature_symmetry": 0.0,
+    "wrap_phase_jump": 0.0,
+    "wrap_temperature_jump": 0.0,
+    "exact_wall_heat": 4.932419546186124,
+    "exact_latent_heat": 4.4903652147940125,
+    "exact_sensible_change": 0.4420543313921428,
+    "status": "complete",
+    "rate": [
+     0.0002900432405650167,
+     0.0002900432405650167
+    ],
+    "mass_change": [
+     0.0004787074307915848,
+     0.0004787074307915848
+    ],
+    "mass_input": [
+     0.000478707430791978,
+     0.000478707430791978
+    ],
+    "mass_residual": [
+     -3.931859178518682e-16,
+     -3.931859178518682e-16
+    ],
+    "sensible_change": [
+     0.15843292063334147,
+     0.15843292063334147
+    ],
+    "wall_heat": [
+     4.945507228553171,
+     4.945507228553171
+    ],
+    "interface_heat": [
+     4.787074307919811,
+     4.787074307919811
+    ],
+    "legacy_heat": [
+     0.0,
+     0.0
+    ],
+    "saturation_remap_heat": [
+     0.0,
+     0.0
+    ],
+    "energy_update_residual": [
+     -1.865174681370263e-14,
+     -1.865174681370263e-14
+    ],
+    "physical_energy_residual": [
+     -3.9817038555156614e-12,
+     -3.9817038555156614e-12
+    ],
+    "gamma": 0.00028202695229189215,
+    "phase_diffusion_number": 0.00010576010710945958,
+    "thermal_diffusion_number": 0.012500000000000002,
+    "phase_face_number": 0.00028202695229189215,
+    "max_source_step": 1.2636832998766958e-05,
+    "temperature_min_seen": 0.0,
+    "temperature_max_seen": 9.849110214415084,
+    "vapour_temperature_min_seen": 0.0,
+    "phase_min_seen": 1.1260596919754955e-106,
+    "phase_max_seen": 0.9999999997395709,
+    "phase_clipping": 0.0,
+    "velocity_rescaling": 0.0,
+    "cell_crossings": [
+     {
+      "side": 0,
+      "cell": 34,
+      "direction": 1,
+      "cell_distance": 0.01725,
+      "phase_before": 0.4999957440912168,
+      "phase_after": 0.5000075794437631,
+      "temperature_before": 0.0,
+      "temperature_after": 0.0
+     },
+     {
+      "side": 1,
+      "cell": 34,
+      "direction": 1,
+      "cell_distance": 0.01725,
+      "phase_before": 0.4999957440912168,
+      "phase_after": 0.5000075794437631,
+      "temperature_before": 0.0,
+      "temperature_after": 0.0
+     }
+    ],
+    "first_bound_violation": null,
+    "cell_x": 0.01725,
+    "cell_temperature": 0.0,
+    "flux_fraction": 4.7465498662041605e-05,
+    "conduction_in": 0.2894191611352682,
+    "assigned_latent_out": 0.0001376704862537046,
+    "interface_heat_flux": 2.9004327381859016,
+    "predicted_temperature_next": 0.00036160186331126815,
+    "exact_cell_temperature": 0.0
+   },
+   {
+    "time": 31.626875,
+    "elapsed": 1.626875,
+    "front": [
+     0.017250060791110286,
+     0.017250060791110286
+    ],
+    "front_exact": 0.017232599088530306,
+    "front_relative_error": [
+     0.001013294772905287,
+     0.001013294772905287
+    ],
+    "displacement_relative_error": [
+     0.03666970078978493,
+     0.03666970078978493
+    ],
+    "crossings": 2,
+    "vapour_cells": [
+     35,
+     35
+    ],
+    "temperature_range": [
+     0.0,
+     9.849110349128642
+    ],
+    "phase_symmetry": 0.0,
+    "temperature_symmetry": 0.0,
+    "wrap_phase_jump": 0.0,
+    "wrap_temperature_jump": 0.0,
+    "exact_wall_heat": 4.932793616542974,
+    "exact_latent_heat": 4.490705760139477,
+    "exact_sensible_change": 0.44208785640354265,
+    "status": "complete",
+    "rate": [
+     0.00029004327381859017,
+     0.00029004327381859017
+    ],
+    "mass_change": [
+     0.00047874368620081514,
+     0.00047874368620081514
+    ],
+    "mass_input": [
+     0.0004787436862012053,
+     0.0004787436862012053
+    ],
+    "mass_residual": [
+     -3.9015015176890877e-16,
+     -3.9015015176890877e-16
+    ],
+    "sensible_change": [
+     0.1584475910050287,
+     0.1584475910050287
+    ],
+    "wall_heat": [
+     4.9458844530171335,
+     4.9458844530171335
+    ],
+    "interface_heat": [
+     4.787436862012084,
+     4.787436862012084
+    ],
+    "legacy_heat": [
+     0.0,
+     0.0
+    ],
+    "saturation_remap_heat": [
+     0.0,
+     0.0
+    ],
+    "energy_update_residual": [
+     -2.042810365310288e-14,
+     -2.042810365310288e-14
+    ],
+    "physical_energy_residual": [
+     -3.9532821460852574e-12,
+     -3.9532821460852574e-12
+    ],
+    "gamma": 0.00028202695229189215,
+    "phase_diffusion_number": 0.00010576010710945958,
+    "thermal_diffusion_number": 0.012500000000000002,
+    "phase_face_number": 0.00028202695229189215,
+    "max_source_step": 1.2636832998766958e-05,
+    "temperature_min_seen": 0.0,
+    "temperature_max_seen": 9.849110349128642,
+    "vapour_temperature_min_seen": 0.0,
+    "phase_min_seen": 1.1260596919754955e-106,
+    "phase_max_seen": 0.9999999997395713,
+    "phase_clipping": 0.0,
+    "velocity_rescaling": 0.0,
+    "cell_crossings": [],
+    "first_bound_violation": null,
+    "cell_x": 0.01725,
+    "cell_temperature": 0.0003616018633112683,
+    "flux_fraction": 0.00012158222057180857,
+    "conduction_in": 0.28208531916150253,
+    "assigned_latent_out": 0.00035265244783823553,
+    "interface_heat_flux": 2.9005264600341207,
+    "predicted_temperature_next": 0.0007137676967033488,
+    "exact_cell_temperature": 0.0
+   },
+   {
+    "time": 31.795625,
+    "elapsed": 1.795625,
+    "front": [
+     0.017300025871689398,
+     0.017300025871689398
+    ],
+    "front_exact": 0.017278511503049074,
+    "front_relative_error": [
+     0.0012451517387089058,
+     0.0012451517387089058
+    ],
+    "displacement_relative_error": [
+     0.041455868401026885,
+     0.041455868401026885
+    ],
+    "crossings": 2,
+    "vapour_cells": [
+     35,
+     35
+    ],
+    "temperature_range": [
+     0.0,
+     9.849291796990698
+    ],
+    "phase_symmetry": 0.0,
+    "temperature_symmetry": 0.0,
+    "wrap_phase_jump": 0.0,
+    "wrap_temperature_jump": 0.0,
+    "exact_wall_heat": 5.437116271722339,
+    "exact_latent_heat": 4.949829905327164,
+    "exact_sensible_change": 0.4872863663951712,
+    "status": "complete",
+    "rate": [
+     0.0002917712511757438,
+     0.0002917712511757438
+    ],
+    "mass_change": [
+     0.0005280845452442888,
+     0.0005280845452442888
+    ],
+    "mass_input": [
+     0.0005280845452446866,
+     0.0005280845452446866
+    ],
+    "mass_residual": [
+     -3.977937770849316e-16,
+     -3.977937770849316e-16
+    ],
+    "sensible_change": [
+     0.17398546595772402,
+     0.17398546595772402
+    ],
+    "wall_heat": [
+     5.454830918404632,
+     5.454830918404632
+    ],
+    "interface_heat": [
+     5.280845452446891,
+     5.280845452446891
+    ],
+    "legacy_heat": [
+     0.0,
+     0.0
+    ],
+    "saturation_remap_heat": [
+     0.0,
+     0.0
+    ],
+    "energy_update_residual": [
+     -1.687538997430238e-14,
+     -1.687538997430238e-14
+    ],
+    "physical_energy_residual": [
+     -4.019895527562767e-12,
+     -4.019895527562767e-12
+    ],
+    "gamma": 0.00028202695229189215,
+    "phase_diffusion_number": 0.00010576010710945958,
+    "thermal_diffusion_number": 0.012500000000000002,
+    "phase_face_number": 0.00028202695229189215,
+    "max_source_step": 1.2636832998766958e-05,
+    "temperature_min_seen": 0.0,
+    "temperature_max_seen": 9.849291796990698,
+    "vapour_temperature_min_seen": 0.0,
+    "phase_min_seen": 1.1260596919754955e-106,
+    "phase_max_seen": 0.9999999997402351,
+    "phase_clipping": 0.0,
+    "velocity_rescaling": 0.0,
+    "cell_crossings": [],
+    "first_bound_violation": null,
+    "cell_x": 0.01725,
+    "cell_temperature": 2.335821475887369e-05,
+    "flux_fraction": 0.1000517433787905,
+    "conduction_in": 0.2809175416017361,
+    "assigned_latent_out": 0.29192168476845776,
+    "interface_heat_flux": 2.917707127433632,
+    "predicted_temperature_next": 9.603035800471619e-06,
+    "exact_cell_temperature": 0.015496239736775053
+   },
+   {
+    "time": 31.795749999999998,
+    "elapsed": 1.79575,
+    "front": [
+     0.017300062490674253,
+     0.017300062490674253
+    ],
+    "front_exact": 0.017278545467027062,
+    "front_relative_error": [
+     0.0012453029503120975,
+     0.0012453029503120975
+    ],
+    "displacement_relative_error": [
+     0.04145838750800679,
+     0.04145838750800679
+    ],
+    "crossings": 2,
+    "vapour_cells": [
+     35,
+     35
+    ],
+    "temperature_range": [
+     0.0,
+     9.849291931329237
+    ],
+    "phase_symmetry": 0.0,
+    "temperature_symmetry": 0.0,
+    "wrap_phase_jump": 0.0,
+    "wrap_temperature_jump": 0.0,
+    "exact_wall_heat": 5.437489347365102,
+    "exact_latent_heat": 4.95016954510704,
+    "exact_sensible_change": 0.4873198022580958,
+    "status": "complete",
+    "rate": [
+     0.0002917707127433632,
+     0.0002917707127433632
+    ],
+    "mass_change": [
+     0.0005281210165833834,
+     0.0005281210165833834
+    ],
+    "mass_input": [
+     0.0005281210165837795,
+     0.0005281210165837795
+    ],
+    "mass_residual": [
+     -3.9605905360895477e-16,
+     -3.9605905360895477e-16
+    ],
+    "sensible_change": [
+     0.17399752307431626,
+     0.17399752307431626
+    ],
+    "wall_heat": [
+     5.455207688912155,
+     5.455207688912155
+    ],
+    "interface_heat": [
+     5.28121016583782,
+     5.28121016583782
+    ],
+    "legacy_heat": [
+     0.0,
+     0.0
+    ],
+    "saturation_remap_heat": [
+     0.0,
+     0.0
+    ],
+    "energy_update_residual": [
+     -1.865174681370263e-14,
+     -1.865174681370263e-14
+    ],
+    "physical_energy_residual": [
+     -4.0039083160081645e-12,
+     -4.0039083160081645e-12
+    ],
+    "gamma": 0.00028202695229189215,
+    "phase_diffusion_number": 0.00010576010710945958,
+    "thermal_diffusion_number": 0.012500000000000002,
+    "phase_face_number": 0.00028202695229189215,
+    "max_source_step": 1.2636832998766958e-05,
+    "temperature_min_seen": 0.0,
+    "temperature_max_seen": 9.849291931329237,
+    "vapour_temperature_min_seen": 0.0,
+    "phase_min_seen": 1.1260596919754955e-106,
+    "phase_max_seen": 0.9999999997402356,
+    "phase_clipping": 0.0,
+    "velocity_rescaling": 0.0,
+    "cell_crossings": [],
+    "first_bound_violation": null,
+    "cell_x": 0.01725,
+    "cell_temperature": 9.60303580047141e-06,
+    "flux_fraction": 0.10012498134850038,
+    "conduction_in": 0.2811308761539756,
+    "assigned_latent_out": 0.29213483302516224,
+    "interface_heat_flux": 2.917701747262674,
+    "predicted_temperature_next": -4.151910288511915e-06,
+    "exact_cell_temperature": 0.01551467180107835
+   },
+   {
+    "time": 31.795875,
+    "elapsed": 1.795875,
+    "front": [
+     0.017300099109158265,
+     0.017300099109158265
+    ],
+    "front_exact": 0.017278579430938287,
+    "front_relative_error": [
+     0.0012454541362032102,
+     0.0012454541362032102
+    ],
+    "displacement_relative_error": [
+     0.04146090539808234,
+     0.04146090539808234
+    ],
+    "crossings": 2,
+    "vapour_cells": [
+     35,
+     35
+    ],
+    "temperature_range": [
+     -4.151910288511567e-06,
+     9.849292065668003
+    ],
+    "phase_symmetry": 0.0,
+    "temperature_symmetry": 0.0,
+    "wrap_phase_jump": 0.0,
+    "wrap_temperature_jump": 0.0,
+    "exact_wall_heat": 5.4378624222745655,
+    "exact_latent_heat": 4.950509184219292,
+    "exact_sensible_change": 0.48735323805529873,
+    "status": "complete",
+    "rate": [
+     0.0002917701747262674,
+     0.0002917701747262674
+    ],
+    "mass_change": [
+     0.0005281574878552228,
+     0.0005281574878552228
+    ],
+    "mass_input": [
+     0.0005281574878556203,
+     0.0005281574878556203
+    ],
+    "mass_residual": [
+     -3.9746851643318593e-16,
+     -3.9746851643318593e-16
+    ],
+    "sensible_change": [
+     0.17400958052758497,
+     0.17400958052758497
+    ],
+    "wall_heat": [
+     5.455584459083831,
+     5.455584459083831
+    ],
+    "interface_heat": [
+     5.281574878556228,
+     5.281574878556228
+    ],
+    "legacy_heat": [
+     0.0,
+     0.0
+    ],
+    "saturation_remap_heat": [
+     0.0,
+     0.0
+    ],
+    "energy_update_residual": [
+     -1.865174681370263e-14,
+     -1.865174681370263e-14
+    ],
+    "physical_energy_residual": [
+     -4.0181191707233666e-12,
+     -4.0181191707233666e-12
+    ],
+    "gamma": 0.00028202695229189215,
+    "phase_diffusion_number": 0.00010576010710945958,
+    "thermal_diffusion_number": 0.012500000000000002,
+    "phase_face_number": 0.00028202695229189215,
+    "max_source_step": 1.2636832998766958e-05,
+    "temperature_min_seen": -4.151910288511567e-06,
+    "temperature_max_seen": 9.849292065668003,
+    "vapour_temperature_min_seen": -4.151910288511567e-06,
+    "phase_min_seen": 1.1260596919754955e-106,
+    "phase_max_seen": 0.999999999740236,
+    "phase_clipping": 0.0,
+    "velocity_rescaling": 0.0,
+    "cell_crossings": [],
+    "first_bound_violation": {
+     "elapsed": 1.795875,
+     "metric": "temperature_min",
+     "cell": 365,
+     "value": -4.151910288511567e-06,
+     "x": -0.01725
+    },
+    "cell_x": 0.01725,
+    "cell_temperature": -4.151910288511567e-06,
+    "flux_fraction": 0.10019821831652583,
+    "conduction_in": 0.2813442076903722,
+    "assigned_latent_out": 0.29234797798640544,
+    "interface_heat_flux": 2.917696371235656,
+    "predicted_temperature_next": -1.7906623158553094e-05,
+    "exact_cell_temperature": 0.01553310376347028
+   },
+   {
+    "time": 31.796,
+    "elapsed": 1.796,
+    "front": [
+     0.017300135727141563,
+     0.017300135727141563
+    ],
+    "front_exact": 0.01727861339478275,
+    "front_relative_error": [
+     0.0012456052963898266,
+     0.0012456052963898266
+    ],
+    "displacement_relative_error": [
+     0.041463422071764455,
+     0.041463422071764455
+    ],
+    "crossings": 2,
+    "vapour_cells": [
+     35,
+     35
+    ],
+    "temperature_range": [
+     -1.7906623158553162e-05,
+     9.849292200006996
+    ],
+    "phase_symmetry": 0.0,
+    "temperature_symmetry": 0.0,
+    "wrap_phase_jump": 0.0,
+    "wrap_temperature_jump": 0.0,
+    "exact_wall_heat": 5.4382354964506705,
+    "exact_latent_heat": 4.950848822663917,
+    "exact_sensible_change": 0.48738667378677647,
+    "status": "complete",
+    "rate": [
+     0.0002917696371235656,
+     0.0002917696371235656
+    ],
+    "mass_change": [
+     0.0005281939590598625,
+     0.0005281939590598625
+    ],
+    "mass_input": [
+     0.0005281939590602607,
+     0.0005281939590602607
+    ],
+    "mass_residual": [
+     -3.982274579539258e-16,
+     -3.982274579539258e-16
+    ],
+    "sensible_change": [
+     0.17402163831701145,
+     0.17402163831701145
+    ],
+    "wall_heat": [
+     5.455961228919661,
+     5.455961228919661
+    ],
+    "interface_heat": [
+     5.281939590602632,
+     5.281939590602632
+    ],
+    "legacy_heat": [
+     0.0,
+     0.0
+    ],
+    "saturation_remap_heat": [
+     0.0,
+     0.0
+    ],
+    "energy_update_residual": [
+     -1.7763568394002505e-14,
+     -1.7763568394002505e-14
+    ],
+    "physical_energy_residual": [
+     -4.0252245980809676e-12,
+     -4.0252245980809676e-12
+    ],
+    "gamma": 0.00028202695229189215,
+    "phase_diffusion_number": 0.00010576010710945958,
+    "thermal_diffusion_number": 0.012500000000000002,
+    "phase_face_number": 0.00028202695229189215,
+    "max_source_step": 1.2636832998766958e-05,
+    "temperature_min_seen": -1.7906623158553162e-05,
+    "temperature_max_seen": 9.849292200006996,
+    "vapour_temperature_min_seen": -1.7906623158553162e-05,
+    "phase_min_seen": 1.1260596919754955e-106,
+    "phase_max_seen": 0.9999999997402366,
+    "phase_clipping": 0.0,
+    "velocity_rescaling": 0.0,
+    "cell_crossings": [],
+    "first_bound_violation": {
+     "elapsed": 1.795875,
+     "metric": "temperature_min",
+     "cell": 365,
+     "value": -4.151910288511567e-06,
+     "x": -0.01725
+    },
+    "cell_x": 0.01725,
+    "cell_temperature": -1.7906623158553162e-05,
+    "flux_fraction": 0.10027145428312097,
+    "conduction_in": 0.2815575362107813,
+    "assigned_latent_out": 0.29256111965296394,
+    "interface_heat_flux": 2.917690999343686,
+    "predicted_temperature_next": -3.166110246128149e-05,
+    "exact_cell_temperature": 0.015551535623949064
+   },
+   {
+    "time": 31.8,
+    "elapsed": 1.8,
+    "front": [
+     0.017301307238982384,
+     0.017301307238982384
+    ],
+    "front_exact": 0.017279700202557813,
+    "front_relative_error": [
+     0.0012504288946733697,
+     0.0012504288946733697
+    ],
+    "displacement_relative_error": [
+     0.04154331638469144,
+     0.04154331638469144
+    ],
+    "crossings": 2,
+    "vapour_cells": [
+     35,
+     35
+    ],
+    "temperature_range": [
+     -0.0004579322626666941,
+     9.849296498978585
+    ],
+    "phase_symmetry": 0.0,
+    "temperature_symmetry": 0.0,
+    "wrap_phase_jump": 0.0,
+    "wrap_temperature_jump": 0.0,
+    "exact_wall_heat": 5.45017348290891,
+    "exact_latent_heat": 4.9617169004145465,
+    "exact_sensible_change": 0.4884565824943614,
+    "status": "complete",
+    "rate": [
+     0.00029175264742857873,
+     0.00029175264742857873
+    ],
+    "mass_change": [
+     0.0005293610024308219,
+     0.0005293610024308219
+    ],
+    "mass_input": [
+     0.0005293610024312228,
+     0.0005293610024312228
+    ],
+    "mass_residual": [
+     -4.00829543167891e-16,
+     -4.00829543167891e-16
+    ],
+    "sensible_change": [
+     0.17440766202330593,
+     0.17440766202330593
+    ],
+    "wall_heat": [
+     5.468017686335573,
+     5.468017686335573
+    ],
+    "interface_heat": [
+     5.293610024312252,
+     5.293610024312252
+    ],
+    "legacy_heat": [
+     0.0,
+     0.0
+    ],
+    "saturation_remap_heat": [
+     0.0,
+     0.0
+    ],
+    "energy_update_residual": [
+     -1.509903313490213e-14,
+     -1.509903313490213e-14
+    ],
+    "physical_energy_residual": [
+     -4.047429058573471e-12,
+     -4.047429058573471e-12
+    ],
+    "gamma": 0.00028202695229189215,
+    "phase_diffusion_number": 0.00010576010710945958,
+    "thermal_diffusion_number": 0.012500000000000002,
+    "phase_face_number": 0.00028202695229189215,
+    "max_source_step": 1.2636832998766958e-05,
+    "temperature_min_seen": -0.0004579322626666941,
+    "temperature_max_seen": 9.849296498978585,
+    "vapour_temperature_min_seen": -0.0004579322626666941,
+    "phase_min_seen": 1.1260596919754955e-106,
+    "phase_max_seen": 0.9999999997402523,
+    "phase_clipping": 0.0,
+    "velocity_rescaling": 0.0,
+    "cell_crossings": [],
+    "first_bound_violation": {
+     "elapsed": 1.795875,
+     "metric": "temperature_min",
+     "cell": 365,
+     "value": -4.151910288511567e-06,
+     "x": -0.01725
+    },
+    "cell_x": 0.01725,
+    "cell_temperature": -0.0004579322626666941,
+    "flux_fraction": 0.10261447796476382,
+    "conduction_in": 0.28838245569323984,
+    "assigned_latent_out": 0.29937991798436653,
+    "interface_heat_flux": 2.9175212301637283,
+    "predicted_temperature_next": -0.00047167909053060246,
+    "exact_cell_temperature": 0.016141301355652615,
+    "rate_on_final_fields": [
+     0.00029175212301637285,
+     0.00029175212301637285
+    ]
+   }
+  ]
+ }
+}
