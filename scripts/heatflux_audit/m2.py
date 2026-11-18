@@ -13,9 +13,9 @@ from src.stefan1d import StefanReference
 
 
 def benchmark(nx=200, duration=0.5, dt=0.0005, width=1.5, mobility=1.0,
-              closure="probe", latent="interface", name="combined", *, save_every=None):
+              closure="probe", latent="interface", name="combined", *, save_every=None,
+              start_time=30.0, wall_options=None, observe=None):
     """Start at the M1 similarity state and record both half-domain budgets."""
-    start_time = 30.0
     p = stefan_params(2 * nx, lx=0.4, ny=2, dt=dt, t_end=duration,
                       eps=width * 0.2 / nx, sigma=0.0)
     p.save_every = save_every if save_every is not None else max(1, round(0.05 / dt))
@@ -57,7 +57,7 @@ def benchmark(nx=200, duration=0.5, dt=0.0005, width=1.5, mobility=1.0,
             if records and t > 0 and pos is not None and records[0]["front"][i] is not None
             else None for i, pos in enumerate(positions)
         ]
-        records.append(dict(
+        sample = dict(
             time=start_time + t, elapsed=t, front=positions, front_exact=exact,
             front_relative_error=front_relative_error,
             displacement_relative_error=front_displacement_error,
@@ -72,7 +72,10 @@ def benchmark(nx=200, duration=0.5, dt=0.0005, width=1.5, mobility=1.0,
             exact_latent_heat=reference.latent_energy(start_time, start_time + t),
             exact_sensible_change=reference.stored_energy(start_time + t) - reference.stored_energy(start_time),
             **{k: v.tolist() if isinstance(v, np.ndarray) else v for k, v in budgets.items()},
-        ))
+        )
+        if observe is not None:
+            sample.update(observe(p, reference, x, phi, temperature, sample))
+        records.append(sample)
 
     def callback(step, t, state):
         record(t, state)
@@ -85,7 +88,7 @@ def benchmark(nx=200, duration=0.5, dt=0.0005, width=1.5, mobility=1.0,
     record(0.0, initial)
     start_cpu = process_time()
     result = run_2d(p, phi0, T0=T0, callback=callback, heat_flux_closure=closure,
-                    mirrored_stefan=MirroredStefanOptions(latent))
+                    mirrored_stefan=wall_options or MirroredStefanOptions(latent))
     cpu_seconds = process_time() - start_cpu
     # During the step, the rate is evaluated on the old fields.
     if result["budgets"]["status"] == "complete":

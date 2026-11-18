@@ -11,6 +11,8 @@ class MirroredStefanOptions:
     # In the comparison mode, keep the same wall and thermal control volumes,
     # replace the interfacial sink by the historical source-free AC sink.
     latent_treatment: str = "interface"
+    track_cell_crossings: bool = False
+    energy_residual_limit: float | None = None
 
 
 class MirroredStefan:
@@ -59,6 +61,7 @@ class MirroredStefan:
         self.min_vapour_temperature = float(T[hot].min()) if np.any(hot) else p.T_sat
         self.max_source_step = 0.0
         self.status = "complete"
+        self.cell_crossings = []
 
     def halves(self, field):
         return field[0, :self.split][::-1], field[0, self.split:]
@@ -73,11 +76,12 @@ class MirroredStefan:
 
     def step(self, phi, T, mdot):
         p = self.p
+        self.cell_crossings = []
         new_phase, new_temperature = np.empty_like(phi), np.empty_like(T)
         halves = zip(self.halves(phi), self.halves(T), self.halves(mdot),
                      self.halves(new_phase), self.halves(new_temperature))
         contributions = []
-        for a, temp, rate, a_next, temp_next in halves:
+        for side, (a, temp, rate, a_next, temp_next) in enumerate(halves):
             vapour = a >= 0.5
             count = np.count_nonzero(vapour)
             if not 4 <= count < a.size - 3 or not np.all(vapour[:count]):
@@ -106,6 +110,14 @@ class MirroredStefan:
             cold = a_next < 0.5
             remap_heat = self.rho_cp * p.dx * np.sum(p.T_sat - temp_next[cold])
             temp_next[cold] = p.T_sat
+            if self.options.track_cell_crossings:
+                for cell in np.flatnonzero(vapour == cold):
+                    self.cell_crossings.append(dict(
+                        side=side, cell=int(cell), direction=-1 if cold[cell] else 1,
+                        cell_distance=(cell + 0.5) * p.dx,
+                        phase_before=float(a[cell]), phase_after=float(a_next[cell]),
+                        temperature_before=float(temp[cell]), temperature_after=float(temp_next[cell]),
+                    ))
             contributions.append((p.dt * total_rate, p.dt * q_wall,
                                   p.dt * q_interface, legacy_heat, remap_heat))
 

@@ -82,11 +82,19 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
             if phi_new is not phi:
                 phi, T = phi_new, T_new
                 t = (step + 1) * p.dt
-            stopped = wall.status != "complete"
-            if callback is not None and (step % p.save_every == 0 or stopped or step + 1 == n_steps):
-                callback(step, t, dict(phi=phi, ux=ux, uy=uy, T=T, pres=pres,
-                                       budgets=wall.diagnostics(phi, T, mdot_vol)))
-            if stopped:
+            index = step + 1 if wall.options.track_cell_crossings else step
+            sample = (index % p.save_every == 0 or step in (0, n_steps - 1)
+                      or wall.status != "complete" or wall.cell_crossings)
+            limit = wall.options.energy_residual_limit
+            if sample and (callback is not None or limit is not None):
+                budgets = wall.diagnostics(phi, T, mdot_vol)
+                if limit is not None and np.max(np.abs(budgets["physical_energy_residual"])) > limit:
+                    wall.status = budgets["status"] = "stopped: physical energy residual limit"
+                if wall.options.track_cell_crossings:
+                    budgets["cell_crossings"] = wall.cell_crossings
+                if callback is not None:
+                    callback(step, t, dict(phi=phi, ux=ux, uy=uy, T=T, pres=pres, budgets=budgets))
+            if wall.status != "complete":
                 break
             continue
 
