@@ -65,6 +65,7 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
         rate_for = partial(rate_for, probe_cells=2.0)
     n_steps = int(round(p.t_end / p.dt))
     t = 0.0
+    first_bound_violation = None
 
     print(f"2-D boiling simulation  |  grid {p.Nx}×{p.Ny}  |  "
           f"dt={p.dt:.2e} s  |  {n_steps} steps  |  mode='{p.mode}'")
@@ -82,6 +83,19 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
             if phi_new is not phi:
                 phi, T = phi_new, T_new
                 t = (step + 1) * p.dt
+            if wall.options.track_cell_crossings and first_bound_violation is None:
+                tol = 1e-8
+                checks = ((wall.min_temperature < p.T_sat - tol, T, np.argmin, "temperature_min"),
+                          (wall.max_temperature > p.T_wall + tol, T, np.argmax, "temperature_max"),
+                          (wall.min_phase < -tol, phi, np.argmin, "phase_min"),
+                          (wall.max_phase > 1 + tol, phi, np.argmax, "phase_max"))
+                for exceeded, field, extremum, metric in checks:
+                    if exceeded:
+                        cell = int(extremum(field[0]))
+                        first_bound_violation = dict(elapsed=t, metric=metric, cell=cell,
+                                                     value=float(field[0, cell]),
+                                                     x=(cell + 0.5 - wall.split) * p.dx)
+                        break
             index = step + 1 if wall.options.track_cell_crossings else step
             sample = (index % p.save_every == 0 or step in (0, n_steps - 1)
                       or wall.status != "complete" or wall.cell_crossings)
@@ -92,6 +106,7 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
                     wall.status = budgets["status"] = "stopped: physical energy residual limit"
                 if wall.options.track_cell_crossings:
                     budgets["cell_crossings"] = wall.cell_crossings
+                    budgets["first_bound_violation"] = first_bound_violation
                 if callback is not None:
                     callback(step, t, dict(phi=phi, ux=ux, uy=uy, T=T, pres=pres, budgets=budgets))
             if wall.status != "complete":

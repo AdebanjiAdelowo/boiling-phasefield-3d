@@ -94,7 +94,7 @@ def summarize(run):
                     first_breach[name] = dict(elapsed=record["elapsed"], front=record["front"], error=values)
 
     def max_abs(key):
-        return max(abs(value) for r in records for value in r[key])
+        return max(float(np.max(np.abs(r[key]))) for r in records)
 
     crossing_rows = [r for r in records if r["cell_crossings"]]
     events = [event for r in crossing_rows for event in r["cell_crossings"]]
@@ -107,14 +107,14 @@ def summarize(run):
     # Stored input rates come from the state one step before the sample.
     rate_deviation = [max(abs(np.asarray(r["rate"]) / (ref.rho * ref.speed(r["time"] - p["dt"])) - 1))
                       for r in records]
-    front_symmetry = max(abs(r["front"][0] - r["front"][1]) for r in records
-                         if all(f is not None for f in r["front"]))
+    front_symmetry = max((abs(r["front"][0] - r["front"][1]) for r in records
+                          if all(f is not None for f in r["front"])), default=None)
     energy_residual = max_abs("physical_energy_residual")
     update_residual = max_abs("energy_update_residual")
     phase_residual = max_abs("mass_residual")
     checks.update(
         energy_and_mass=energy_residual <= 1e-8 and update_residual <= 1e-8 and phase_residual <= 1e-12,
-        reflection=front_symmetry <= 1e-11 and max_abs("phase_symmetry") <= 1e-11
+        reflection=front_symmetry is not None and front_symmetry <= 1e-11 and max_abs("phase_symmetry") <= 1e-11
                    and max_abs("temperature_symmetry") <= 1e-9 and paired,
         geometry=all(r["crossings"] == 2 and all(f is not None for f in r["front"])
                      and not (r["phase_clipping"] or r["velocity_rescaling"]) for r in records),
@@ -152,12 +152,18 @@ def main():
     start_b = float(start_a * ((front_a + 0.000125) / front_a) ** 2)
     options = MirroredStefanOptions(track_cell_crossings=True, energy_residual_limit=1e-5)
     runs = []
+    payload = dict(
+        protocol="docs/audit/MILESTONE_3_PROTOCOL.md",
+        rates="Stored step input rates are evaluated at the preceding state; frozen diagnostics use sampled state.",
+        runs=runs,
+    )
     for grid, nx, dt in (("coarse", 400, 0.000125), ("fine", 800, 0.00003125)):
         for alignment, start in (("A", start_a), ("B", start_b)):
             run = benchmark(nx=nx, dt=dt, duration=5.0, start_time=start, observe=observe,
                             name=f"{grid}_{alignment}", wall_options=options)
-            run["summary"] = summarize(run)
             runs.append(run)
+            save("milestone_3.json", payload)
+            run["summary"] = summarize(run)
             print(run["name"], run["cpu_seconds"], run["summary"]["checks"], flush=True)
     alignment = {}
     for first, second in zip(runs[::2], runs[1::2]):
@@ -172,11 +178,7 @@ def main():
         alignment[grid] = dict(differences=differences,
                                checks={key: val is not None and val <= limits[key]
                                        for key, val in differences.items()})
-    save("milestone_3.json", dict(
-        protocol="docs/audit/MILESTONE_3_PROTOCOL.md",
-        rates="Stored step input rates are evaluated at the preceding state; frozen diagnostics use sampled state.",
-        runs=runs, alignment=alignment,
-    ))
+    save("milestone_3.json", dict(payload, alignment=alignment))
 
 
 if __name__ == "__main__":
