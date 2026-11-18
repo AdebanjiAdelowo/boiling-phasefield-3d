@@ -1,0 +1,184 @@
+{
+ "provenance": {
+  "commit": "f04b458724d441fd51224c7de10aa7fe78e32eb4",
+  "branch": "research/heat-flux-closure",
+  "dirty": false,
+  "python": "3.12.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "description": "D1: does the library closure integrate to the exact vaporisation rate?\n\nEvaluates `src.energy.mdot_from_heatflux_2d` on EXACT fields (similarity temperature,\nequilibrium tanh phase field at the exact front) and compares the vapour volume\nproduction rate per unit area, integral(mdot_vol) dx / rho_v, with the exact front\nspeed d(delta)/dt.  No time stepping is involved, so any discrepancy belongs to the\nclosure itself (gradient estimate x localisation kernel), not to the coupled dynamics.\n\nTwo temperature fields are tested:\n  'clamped'   : T = T_sat where phi < 0.5 (what run_2d actually feeds the closure)\n  'unclamped' : the similarity profile with T = T_sat for x >= delta (sharp kink)\nand two kernels for the surface-to-volume conversion:\n  'eq'   : phi(1 - phi)/eps   (what the library uses, Roccon Eq. 2 approximation)\n  'grad' : |grad phi|          (Eq. 2 exact form; used by src/stefan1d.py)\nThe integral is restricted to |x - delta| < min(10 eps, delta/2) so the periodic wrap (vapour at\nx = 0 against liquid at x = L) is excluded; the wrap contribution is reported separately.\nThe front position is swept over 16 sub-cell offsets because the closure is grid-point.\n\nRun:  python scripts/heatflux_audit/closure_unit.py\n",
+ "t_nominal": 30.0,
+ "eps_over_dx": 1.5,
+ "rows": [
+  {
+   "N": 50,
+   "dx": 0.004,
+   "T": "clamped",
+   "eq_mean": 0.17346789894162468,
+   "eq_min": 0.1720238304886976,
+   "eq_max": 0.17583792352254937,
+   "grad_mean": 0.16769978696583093,
+   "grad_min": 0.1664619843498266,
+   "grad_max": 0.1698328906497169,
+   "wrap_mean": -0.17800665315348568,
+   "nodes_nonzero": 3
+  },
+  {
+   "N": 100,
+   "dx": 0.002,
+   "T": "clamped",
+   "eq_mean": 0.1717203963913244,
+   "eq_min": 0.17016628617918506,
+   "eq_max": 0.1747949277696721,
+   "grad_mean": 0.16610299402403833,
+   "grad_min": 0.1647615501870607,
+   "grad_max": 0.16876670573607663,
+   "wrap_mean": -0.023382379853259264,
+   "nodes_nonzero": 5
+  },
+  {
+   "N": 200,
+   "dx": 0.001,
+   "T": "clamped",
+   "eq_mean": 0.16872567095102964,
+   "eq_min": 0.1671588780190804,
+   "eq_max": 0.17182924356398127,
+   "grad_mean": 0.16318899425364353,
+   "grad_min": 0.1618332375630054,
+   "grad_max": 0.16589837717506406,
+   "wrap_mean": -0.0001895133252043926,
+   "nodes_nonzero": 2
+  },
+  {
+   "N": 400,
+   "dx": 0.0005,
+   "T": "clamped",
+   "eq_mean": 0.1663371775360993,
+   "eq_min": 0.1647761547984967,
+   "eq_max": 0.1693593138628233,
+   "grad_mean": 0.16081537784311306,
+   "grad_min": 0.1594652186960972,
+   "grad_max": 0.16344500718382576,
+   "wrap_mean": 1.3024197032803625e-07,
+   "nodes_nonzero": 2
+  },
+  {
+   "N": 800,
+   "dx": 0.00025,
+   "T": "clamped",
+   "eq_mean": 0.16503565509552934,
+   "eq_min": 0.1634765204260425,
+   "eq_max": 0.16803161720823656,
+   "grad_mean": 0.15951681547014995,
+   "grad_min": 0.15816853518256171,
+   "grad_max": 0.1621203695898081,
+   "wrap_mean": 9.730219791587611e-08,
+   "nodes_nonzero": 16
+  },
+  {
+   "N": 50,
+   "dx": 0.004,
+   "T": "unclamped",
+   "eq_mean": 0.17346789894162468,
+   "eq_min": 0.1720238304886976,
+   "eq_max": 0.17583792352254937,
+   "grad_mean": 0.16769978696583093,
+   "grad_min": 0.1664619843498266,
+   "grad_max": 0.1698328906497169,
+   "wrap_mean": -0.17800665315348568,
+   "nodes_nonzero": 3
+  },
+  {
+   "N": 100,
+   "dx": 0.002,
+   "T": "unclamped",
+   "eq_mean": 0.1717203963913244,
+   "eq_min": 0.17016628617918506,
+   "eq_max": 0.1747949277696721,
+   "grad_mean": 0.16610299402403833,
+   "grad_min": 0.1647615501870607,
+   "grad_max": 0.16876670573607663,
+   "wrap_mean": -0.023382379853259264,
+   "nodes_nonzero": 5
+  },
+  {
+   "N": 200,
+   "dx": 0.001,
+   "T": "unclamped",
+   "eq_mean": 0.16872567095102964,
+   "eq_min": 0.1671588780190804,
+   "eq_max": 0.17182924356398127,
+   "grad_mean": 0.16318899425364353,
+   "grad_min": 0.1618332375630054,
+   "grad_max": 0.16589837717506406,
+   "wrap_mean": -0.0001895133252043926,
+   "nodes_nonzero": 2
+  },
+  {
+   "N": 400,
+   "dx": 0.0005,
+   "T": "unclamped",
+   "eq_mean": 0.1663371775360993,
+   "eq_min": 0.1647761547984967,
+   "eq_max": 0.1693593138628233,
+   "grad_mean": 0.16081537784311306,
+   "grad_min": 0.1594652186960972,
+   "grad_max": 0.16344500718382576,
+   "wrap_mean": 1.3024197032803625e-07,
+   "nodes_nonzero": 2
+  },
+  {
+   "N": 800,
+   "dx": 0.00025,
+   "T": "unclamped",
+   "eq_mean": 0.16503565509552934,
+   "eq_min": 0.1634765204260425,
+   "eq_max": 0.16803161720823656,
+   "grad_mean": 0.15951681547014995,
+   "grad_min": 0.15816853518256171,
+   "grad_max": 0.1621203695898081,
+   "wrap_mean": 9.730219791587611e-08,
+   "nodes_nonzero": 16
+  }
+ ],
+ "eps_sweep": [
+  {
+   "eps_over_dx": 1.0,
+   "eq_mean": 0.24296987986899193,
+   "eq_min": 0.23770714626675402,
+   "eq_max": 0.2527427817548061,
+   "predicted": 0.25
+  },
+  {
+   "eps_over_dx": 1.5,
+   "eq_mean": 0.1663371775360993,
+   "eq_min": 0.1647761547984967,
+   "eq_max": 0.1693593138628233,
+   "predicted": 0.16666666666666666
+  },
+  {
+   "eps_over_dx": 2.0,
+   "eq_mean": 0.12633062607864465,
+   "eq_min": 0.1256711792362004,
+   "eq_max": 0.12764026744314516,
+   "predicted": 0.125
+  },
+  {
+   "eps_over_dx": 3.0,
+   "eq_mean": 0.08544663070161095,
+   "eq_min": 0.085250064532756,
+   "eq_max": 0.0858572941081676,
+   "predicted": 0.08333333333333333
+  },
+  {
+   "eps_over_dx": 4.0,
+   "eq_mean": 0.06470252102986038,
+   "eq_min": 0.06461895761666361,
+   "eq_max": 0.0648868230992285,
+   "predicted": 0.0625
+  }
+ ]
+}
