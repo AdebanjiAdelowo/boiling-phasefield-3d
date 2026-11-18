@@ -9,11 +9,13 @@ import numpy as np
 from .params import SimParams
 from .phase_field import ac_rhs_2d, ac_rhs_3d, mdot_volumetric
 from .flow import ns_step_2d, ns_step_3d
-from .energy import energy_rhs_2d, energy_rhs_3d, mdot_from_heatflux_2d
+from .energy import energy_rhs_2d, energy_rhs_3d, mdot_from_heatflux_2d, mdot_from_probes_2d
+from .mirrored_stefan import MirroredStefan
 
 
 def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
-           callback=None, superheated_phase='vapour'):
+           callback=None, superheated_phase='vapour', *,
+           heat_flux_closure='legacy', mirrored_stefan=None):
     """
     2-D boiling simulation.
 
@@ -27,17 +29,29 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
                         state = dict(phi, ux, uy, T, pres)
     superheated_phase : 'vapour' or 'liquid' — which phase is superheated
                         (controls which phase is held at T_sat)
+    heat_flux_closure : 'legacy' or 'probe'; selects the rate in heat_flux mode
+    mirrored_stefan   : optional MirroredStefanOptions for the motionless,
+                        transversely uniform wall-bounded benchmark
 
     Returns
     -------
     dict with final fields {'phi', 'ux', 'uy', 'T', 'pres', 't'}
     """
+    rates = {"legacy": mdot_from_heatflux_2d, "probe": mdot_from_probes_2d}
+    if heat_flux_closure not in rates:
+        raise ValueError("Unknown 2-D heat-flux closure")
+    if mirrored_stefan is not None and (p.mode != "heat_flux" or superheated_phase != "vapour"):
+        raise ValueError("Mirrored Stefan requires vapour-driven heat_flux mode")
+
     phi  = phi0.copy()
     ux   = np.zeros_like(phi) if ux0 is None else ux0.copy()
     uy   = np.zeros_like(phi) if uy0 is None else uy0.copy()
     T    = np.full_like(phi, p.T_sat, dtype=float) if T0 is None else T0.copy()
     pres = np.zeros_like(phi)
 
+    wall = None
+    if mirrored_stefan is not None:
+        wall = MirroredStefan(p, phi, T, ux, uy, mirrored_stefan)
     n_steps = int(round(p.t_end / p.dt))
     t = 0.0
 
@@ -50,7 +64,20 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
         if p.mode == 'prescribed':
             mdot_vol = mdot_volumetric(phi, p.mdot_surf, p.eps)
         else:
-            mdot_vol = mdot_from_heatflux_2d(T, phi, p)
+            mdot_vol = rates[heat_flux_closure](T, phi, p)
+
+        if wall is not None:
+            phi_new, T_new = wall.step(phi, T, mdot_vol)
+            if phi_new is not phi:
+                phi, T = phi_new, T_new
+                t = (step + 1) * p.dt
+            stopped = wall.status != "complete"
+            if callback is not None and (step % p.save_every == 0 or stopped or step + 1 == n_steps):
+                callback(step, t, dict(phi=phi, ux=ux, uy=uy, T=T, pres=pres,
+                                       budgets=wall.diagnostics(phi, T, mdot_vol)))
+            if stopped:
+                break
+            continue
 
         # ── 2. Allen-Cahn (Eq. 14) ────────────────────────────────────────────
         A    = ac_rhs_2d(phi, ux, uy, mdot_vol, p)
@@ -87,7 +114,10 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
             callback(step, t, dict(phi=phi, ux=ux, uy=uy, T=T, pres=pres))
 
     print(f"Done.  t_final = {t:.6f} s")
-    return dict(phi=phi, ux=ux, uy=uy, T=T, pres=pres, t=t)
+    result = dict(phi=phi, ux=ux, uy=uy, T=T, pres=pres, t=t)
+    if wall is not None:
+        result["budgets"] = wall.diagnostics(phi, T, rates[heat_flux_closure](T, phi, p))
+    return result
 
 
 def run_3d(p: SimParams, phi0, ux0=None, uy0=None, uz0=None, T0=None,
