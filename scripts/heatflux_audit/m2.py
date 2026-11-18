@@ -7,7 +7,7 @@ from scipy.special import expit
 
 from ._common import save, stefan_params
 from src import run_2d
-from src.energy import mdot_from_probes_2d
+from src.energy import mdot_from_heatflux_2d, mdot_from_probes_2d
 from src.mirrored_stefan import MirroredStefanOptions
 from src.stefan1d import StefanReference
 
@@ -29,6 +29,12 @@ def benchmark(nx=200, duration=0.5, dt=0.0005, width=1.5, mobility=1.0,
     original_gamma = p.gamma
     p.gamma = original_gamma if mobility == "original" else mobility * speed_scale
 
+    if closure == "probe":
+        initial_selected_rate = mdot_from_probes_2d(T0, phi0, p, probe_cells=2.0)
+    else:
+        initial_selected_rate = mdot_from_heatflux_2d(T0, phi0, p)
+    initial_selected_rate = [p.dx * initial_selected_rate[0, :nx].sum(),
+                             p.dx * initial_selected_rate[0, nx:].sum()]
     records = []
 
     def record(t, state):
@@ -55,7 +61,9 @@ def benchmark(nx=200, duration=0.5, dt=0.0005, width=1.5, mobility=1.0,
             time=start_time + t, elapsed=t, front=positions, front_exact=exact,
             front_relative_error=front_relative_error,
             displacement_relative_error=front_displacement_error,
-            crossings=crossings.size, temperature_range=[temperature.min(), temperature.max()],
+            crossings=crossings.size,
+            vapour_cells=[int(midpoint[:nx].sum()), int(midpoint[nx:].sum())],
+            temperature_range=[temperature.min(), temperature.max()],
             phase_symmetry=np.max(np.abs(phi - phi[:, ::-1])),
             temperature_symmetry=np.max(np.abs(temperature - temperature[:, ::-1])),
             wrap_phase_jump=abs(phi[0, 0] - phi[0, -1]),
@@ -70,7 +78,7 @@ def benchmark(nx=200, duration=0.5, dt=0.0005, width=1.5, mobility=1.0,
         record(t, state)
 
     zero = [0.0, 0.0]
-    initial = dict(phi=phi0, T=T0, budgets=dict(rate=[initial_rate, initial_rate],
+    initial = dict(phi=phi0, T=T0, budgets=dict(rate=initial_selected_rate,
                    mass_change=zero, mass_input=zero, mass_residual=zero, sensible_change=zero,
                    wall_heat=zero, interface_heat=zero, legacy_heat=zero, saturation_remap_heat=zero,
                    energy_update_residual=zero, physical_energy_residual=zero))
@@ -79,8 +87,9 @@ def benchmark(nx=200, duration=0.5, dt=0.0005, width=1.5, mobility=1.0,
     result = run_2d(p, phi0, T0=T0, callback=callback, heat_flux_closure=closure,
                     mirrored_stefan=MirroredStefanOptions(latent))
     cpu_seconds = process_time() - start_cpu
-    # Final rate is evaluated on the final fields, unlike the advanced-step rate.
-    records[-1]["rate_on_final_fields"] = result["budgets"]["rate"].tolist()
+    # During the step, the rate is evaluated on the old fields.
+    if result["budgets"]["status"] == "complete":
+        records[-1]["rate_on_final_fields"] = result["budgets"]["rate"].tolist()
     return dict(
         name=name, properties=vars(p), t0=start_time, closure=closure, latent=latent,
         mobility_factor=mobility, initial_probe_rate=initial_rate,
@@ -92,13 +101,7 @@ def benchmark(nx=200, duration=0.5, dt=0.0005, width=1.5, mobility=1.0,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pilot", action="store_true")
-    parser.add_argument("--crossing", action="store_true")
     args = parser.parse_args()
-    if args.crossing:
-        save("milestone_2_cell_crossing.json", dict(runs=[
-            benchmark(nx=800, dt=0.00003125, save_every=32, name="face_transfer"),
-        ]))
-        return
     runs = [benchmark()]
     if not args.pilot:
         runs.extend([
@@ -107,14 +110,27 @@ def main():
             benchmark(mobility="original", name="original_mobility"),
             benchmark(closure="legacy", name="legacy_closure"),
             benchmark(latent="legacy", name="legacy_latent"),
+            benchmark(closure="legacy", latent="legacy", mobility="original", name="all_legacy_on_wall"),
+            benchmark(latent="legacy", mobility="original", name="probe_only_on_wall"),
         ])
+        if runs[0]["records"][-1]["status"] == "complete":
+            runs.extend([
+                benchmark(nx=400, dt=0.000125, name="refine_0.5mm"),
+                benchmark(nx=800, dt=0.00003125, name="refine_0.25mm"),
+                benchmark(dt=0.00025, name="half_dt"),
+                benchmark(width=1.0, name="width_1dx"),
+                benchmark(width=2.0, name="width_2dx"),
+            ])
     for run in runs:
         tail = run["records"][-1]
         print(run["name"], tail["status"], "t", tail["elapsed"], "front", tail["front"],
               "move error", tail["displacement_relative_error"], "Tmin", tail["temperature_min_seen"],
               "energy", tail["physical_energy_residual"], "cpu", run["cpu_seconds"])
     save("milestone_2_pilot.json" if args.pilot else "milestone_2.json",
-         dict(description=__doc__, runs=runs))
+         dict(description=__doc__,
+              rates="Each sampled rate after initialization is the most recent step's input. "
+                    "Other diagnostics describe the resulting state. Both halves are per wall area.",
+              runs=runs))
 
 
 if __name__ == "__main__":

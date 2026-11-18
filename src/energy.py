@@ -161,7 +161,7 @@ def mdot_from_heatflux_2d(T, phi, p):
     return mdot_vol
 
 
-def mdot_from_probes_2d(T, phi, p):
+def mdot_from_probes_2d(T, phi, p, *, probe_cells=1.0):
     """Experimental Eq. (12) closure on a uniform periodic cell-centred grid.
 
     Requires a resolved, approximately logistic signed-distance profile and
@@ -169,9 +169,13 @@ def mdot_from_probes_2d(T, phi, p):
     from liquid to vapour. Positive values denote evaporation. Returns
     kg/(m³ s), using the discrete |grad phi| localization in Eq. (2).
 
-    This can be called independently of the coupled integrator.
+    The first sample is probe_cells times the projected grid span away
+    from the interface. The second is another span farther into the phase.
     """
     from scipy.ndimage import map_coordinates
+
+    if not np.isfinite(probe_cells) or probe_cells < 1:
+        raise ValueError("Probe spacing must cover at least one projected grid span")
 
     # Invert the equilibrium logistic profile. The floor keeps the logit
     # finite in the bulk, outside the band where the reconstruction is used.
@@ -202,8 +206,10 @@ def mdot_from_probes_2d(T, phi, p):
             order=1, mode="grid-wrap",
         )
 
-    grad_v = (sample(2 * spacing) - sample(spacing)) / spacing
-    grad_l = (sample(-spacing) - sample(-2 * spacing)) / spacing
+    near = probe_cells * spacing
+    far = near + spacing
+    grad_v = (sample(far) - sample(near)) / spacing
+    grad_l = (sample(-near) - sample(-far)) / spacing
     kernel = np.hypot(grad_x_2d(phi, p.dx), grad_y_2d(phi, p.dy))
     rate = np.zeros(phi.shape, dtype=float)
     rate[active] = kernel[active] * (p.k_v * grad_v - p.k_l * grad_l) / p.h_lv

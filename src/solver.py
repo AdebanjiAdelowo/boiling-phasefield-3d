@@ -5,6 +5,8 @@ Time-stepping follows Roccon (2025) Section 2.5:
   2. Advance energy      T (explicit Euler)
   3. Advance Navier-Stokes  u via projection-correction
 """
+from functools import partial
+
 import numpy as np
 from .params import SimParams
 from .phase_field import ac_rhs_2d, ac_rhs_3d, mdot_volumetric
@@ -31,7 +33,10 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
                         (controls which phase is held at T_sat)
     heat_flux_closure : 'legacy' or 'probe'; selects the rate in heat_flux mode
     mirrored_stefan   : optional MirroredStefanOptions for the motionless,
-                        transversely uniform wall-bounded benchmark
+                        transversely uniform wall-bounded benchmark.
+                        This option handles wall and interfacial fluxes.
+                        The periodic path retains its legacy energy equation
+                        with either rate closure.
 
     Returns
     -------
@@ -51,7 +56,13 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
 
     wall = None
     if mirrored_stefan is not None:
+        phi = phi.astype(float, copy=False)
+        T = T.astype(float, copy=False)
         wall = MirroredStefan(p, phi, T, ux, uy, mirrored_stefan)
+    rate_for = rates[heat_flux_closure]
+    if wall is not None and heat_flux_closure == "probe":
+        # Sample upstream of the two cells sharing the latent heat flux.
+        rate_for = partial(rate_for, probe_cells=2.0)
     n_steps = int(round(p.t_end / p.dt))
     t = 0.0
 
@@ -64,7 +75,7 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
         if p.mode == 'prescribed':
             mdot_vol = mdot_volumetric(phi, p.mdot_surf, p.eps)
         else:
-            mdot_vol = rates[heat_flux_closure](T, phi, p)
+            mdot_vol = rate_for(T, phi, p)
 
         if wall is not None:
             phi_new, T_new = wall.step(phi, T, mdot_vol)
@@ -116,7 +127,8 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
     print(f"Done.  t_final = {t:.6f} s")
     result = dict(phi=phi, ux=ux, uy=uy, T=T, pres=pres, t=t)
     if wall is not None:
-        result["budgets"] = wall.diagnostics(phi, T, rates[heat_flux_closure](T, phi, p))
+        final_rate = rate_for(T, phi, p) if wall.status == "complete" else mdot_vol
+        result["budgets"] = wall.diagnostics(phi, T, final_rate)
     return result
 
 

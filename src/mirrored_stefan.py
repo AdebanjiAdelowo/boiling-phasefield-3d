@@ -20,17 +20,30 @@ class MirroredStefan:
         if (p.Nx < 8 or p.Nx % 2 or p.rho_v != p.rho_l
                 or p.Cp_v != p.Cp_l or p.sigma != 0
                 or np.any(ux) or np.any(uy)):
-            raise ValueError("Mirrored Stefan requires an even grid, matched density and heat capacity, and zero flow and surface tension")
+            raise ValueError(
+                "Mirrored Stefan requires an even grid, matched density and heat capacity, "
+                "and zero flow and surface tension"
+            )
         if phi.shape != (p.Ny, p.Nx) or T.shape != phi.shape:
             raise ValueError("Expected phase and temperature on the 2-D grid")
         if not np.all(phi == phi[0]) or not np.all(T == T[0]):
             raise ValueError("Mirrored Stefan requires transversely uniform fields")
+        if not np.isfinite(phi).all() or not np.isfinite(T).all():
+            raise ValueError("Mirrored Stefan requires finite initial fields")
+        if np.any(T[phi < 0.5] != p.T_sat):
+            raise ValueError("Initial liquid must be at saturation")
+        if p.dt <= 0 or p.gamma < 0 or p.eps / p.dx <= 0.5:
+            raise ValueError("Mirrored Stefan requires dt > 0, gamma >= 0 and eps/dx > 0.5")
         if options.latent_treatment not in ("interface", "legacy"):
             raise ValueError("Unknown mirrored Stefan latent treatment")
         self.p = p
         self.options = options
         self.split = p.Nx // 2
         self.rho_cp = p.rho_v * p.Cp_v
+        self.thermal_number = p.k_v * p.dt / (self.rho_cp * p.dx**2)
+        self.phase_face_number = 2 * p.gamma * p.dt / p.dx * (p.eps / p.dx + 0.5)
+        if self.thermal_number > 1 / 3 or self.phase_face_number > 1:
+            raise ValueError("Mirrored Stefan explicit wall or phase diffusion limit exceeded")
         self.initial_mass = self.mass(phi)
         self.initial_sensible = self.sensible(T)
         self.mass_input = np.zeros(2)
@@ -42,7 +55,9 @@ class MirroredStefan:
         self.max_temperature = float(T.max())
         self.min_phase = float(phi.min())
         self.max_phase = float(phi.max())
-        self.min_vapour_temperature = float(T[phi >= 0.5].min()) if np.any(phi >= 0.5) else p.T_sat
+        hot = phi >= 0.5
+        self.min_vapour_temperature = float(T[hot].min()) if np.any(hot) else p.T_sat
+        self.max_source_step = 0.0
         self.status = "complete"
 
     def halves(self, field):
@@ -65,7 +80,7 @@ class MirroredStefan:
         for a, temp, rate, a_next, temp_next in halves:
             vapour = a >= 0.5
             count = np.count_nonzero(vapour)
-            if not 3 <= count < a.size - 2 or not np.all(vapour[:count]):
+            if not 4 <= count < a.size - 3 or not np.all(vapour[:count]):
                 self.status = "stopped: interface geometry lost"
                 return phi, T
             phase_rhs = phase_rhs_1d(a, rate, p.gamma, p)
@@ -73,7 +88,11 @@ class MirroredStefan:
             total_rate = rate.sum() * p.dx
             q_wall = p.k_v * (p.T_wall - temp[0]) / (0.5 * p.dx)
             q_interface = p.h_lv * total_rate if self.options.latent_treatment == "interface" else 0.0
+            front_fraction = (a[count - 1] - 0.5) / (a[count - 1] - a[count])
             flux = np.r_[q_wall, -p.k_v * np.diff(temp[:count]) / p.dx, q_interface]
+            # Shift the sink by one cell into vapour and interpolate between
+            # the two upstream cell centres as the front travels.
+            flux[-2] += (1.0 - front_fraction) * q_interface
             temp_next[:] = temp
             temp_next[:count] += p.dt * (flux[:-1] - flux[1:]) / (self.rho_cp * p.dx)
             legacy_heat = 0.0
@@ -98,6 +117,7 @@ class MirroredStefan:
         self.interface_heat += interface_heat
         self.legacy_heat += legacy_heat
         self.saturation_remap_heat += remap_heat
+        self.max_source_step = max(self.max_source_step, float(np.max(np.abs(mdot))) * p.dt / p.rho_v)
         self.min_temperature = min(self.min_temperature, float(new_temperature.min()))
         self.max_temperature = max(self.max_temperature, float(new_temperature.max()))
         self.min_phase = min(self.min_phase, float(new_phase.min()))
@@ -113,6 +133,8 @@ class MirroredStefan:
             self.status = "stopped: phase left its physical range"
         elif self.min_temperature < p.T_sat - 0.01 * (p.T_wall - p.T_sat):
             self.status = "stopped: temperature undershoot"
+        elif self.max_temperature > p.T_wall + 0.01 * (p.T_wall - p.T_sat):
+            self.status = "stopped: wall temperature exceeded"
         return new_phase, new_temperature
 
     def diagnostics(self, phi, T, mdot):
@@ -134,7 +156,9 @@ class MirroredStefan:
             "physical_energy_residual": ds + self.p.h_lv * dm - self.wall_heat,
             "gamma": self.p.gamma,
             "phase_diffusion_number": self.p.gamma * self.p.eps * self.p.dt / self.p.dx**2,
-            "thermal_diffusion_number": self.p.k_v * self.p.dt / (self.rho_cp * self.p.dx**2),
+            "thermal_diffusion_number": self.thermal_number,
+            "phase_face_number": self.phase_face_number,
+            "max_source_step": self.max_source_step,
             "temperature_min_seen": self.min_temperature,
             "temperature_max_seen": self.max_temperature,
             "vapour_temperature_min_seen": self.min_vapour_temperature,
