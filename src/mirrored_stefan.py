@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .cutcell_stefan import CutCellStefan1D
+from .cutcell_stefan import SOURCE_KERNELS, CutCellStefan1D, source_kernel
 from .stefan1d import phase_rhs_1d
 
 
@@ -19,6 +19,9 @@ class MirroredStefanOptions:
     # operator that is NOT a discretisation of the diffuse Eqs. (9)-(11).
     thermal_operator: str = "legacy"
     cut_alpha_min: float = 0.5
+    # M5: localisation of the shared interface mass flux in the phase source.
+    # "central" reproduces M4 exactly; "logistic" uses phi (1 - phi).
+    cut_source_kernel: str = "central"
 
 
 class MirroredStefan:
@@ -41,6 +44,8 @@ class MirroredStefan:
         if options.thermal_operator not in ("legacy", "cutcell"):
             raise ValueError("Unknown mirrored Stefan thermal operator")
         self.cutcell = options.thermal_operator == "cutcell"
+        if options.cut_source_kernel not in SOURCE_KERNELS:
+            raise ValueError("Unknown cut-cell source kernel")
         if self.cutcell:
             if options.latent_treatment != "interface":
                 raise ValueError("The cut-cell operator owns the latent flux")
@@ -105,8 +110,7 @@ class MirroredStefan:
         for a, temp, out in zip(self.halves(phi), self.halves(T), self.halves(rate)):
             delta = p.dx * a.sum()
             fluxes = self.operator.fluxes(temp - p.T_sat, delta)
-            kernel = np.zeros_like(a)
-            kernel[1:-1] = np.abs(a[2:] - a[:-2])
+            kernel = source_kernel(a, self.options.cut_source_kernel)
             out[:] = fluxes.q_interface / p.h_lv * kernel / (p.dx * kernel.sum())
             pending.append((delta, fluxes))
         rate[:] = rate[0]

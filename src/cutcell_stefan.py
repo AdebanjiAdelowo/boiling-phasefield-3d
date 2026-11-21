@@ -160,3 +160,45 @@ def similarity_cell_averages(ref, dx, n, t):
         return ref.dT * (x - integral_erf / erf(ref.xi))
 
     return (antiderivative(hi) - antiderivative(lo)) / dx
+
+
+# ── M5 additions: standard initialisation and phase-source kernels ──────────
+# These do not alter CutCellStefan1D. They are the prospective M5 standard for
+# future cut-cell runs; the M3/M4 cell-centre arrays remain reproducible.
+
+INITIALIZATIONS = ("cell_average", "cell_centre")
+
+
+def mirrored_initial_temperature(p, ref, x, t, initialization="cell_average"):
+    """Initial temperature on the mirrored grid at similarity time t.
+
+    "cell_average" (M5 standard for cut-cell runs) gives the exact finite-volume
+    average of the similarity superheat over each full cell, zero beyond the
+    front. "cell_centre" gives the M3/M4 point values at cell centres.
+    """
+    if initialization == "cell_centre":
+        return ref.temperature(np.abs(x), t)
+    if initialization != "cell_average":
+        raise ValueError(f"initialization must be one of {INITIALIZATIONS}")
+    averages = similarity_cell_averages(ref, p.dx, p.Nx // 2, t)
+    return p.T_sat + averages[np.floor(np.abs(x) / p.dx).astype(int)]
+
+
+SOURCE_KERNELS = ("central", "logistic")
+
+
+def source_kernel(a, kind="central"):
+    """Unnormalised interface-localisation weights on a half array.
+
+    "central" is the M4 discrete |grad phi| weight |phi_{i+1} - phi_{i-1}|.
+    "logistic" is phi (1 - phi), the equilibrium form of Roccon Eq. (2); for a
+    translating sampled logistic it is proportional to the exact d(phi_i)/dt.
+    Callers normalise so that dx * sum(M) equals the interface mass flux.
+    """
+    if kind == "central":
+        w = np.zeros_like(a)
+        w[..., 1:-1] = np.abs(a[..., 2:] - a[..., :-2])
+        return w
+    if kind == "logistic":
+        return a * (1.0 - a)
+    raise ValueError(f"kind must be one of {SOURCE_KERNELS}")
