@@ -113,7 +113,8 @@ def cutcell_repeated_crossing_run():
     # 1.24 s legacy window, so this run extends to 1.3 s.
     return benchmark(nx=800, dt=0.00003125, duration=1.3,
                      wall_options=MirroredStefanOptions(track_cell_crossings=True,
-                                                        thermal_operator="cutcell"))
+                                                        thermal_operator="cutcell",
+                                                        cut_source_kernel="central"))
 
 
 def test_cutcell_repeated_crossings_preserve_temperature_bounds(cutcell_repeated_crossing_run):

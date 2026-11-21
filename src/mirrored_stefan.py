@@ -19,9 +19,12 @@ class MirroredStefanOptions:
     # operator that is NOT a discretisation of the diffuse Eqs. (9)-(11).
     thermal_operator: str = "legacy"
     cut_alpha_min: float = 0.5
-    # M5: localisation of the shared interface mass flux in the phase source.
-    # "central" reproduces M4 exactly; "logistic" uses phi (1 - phi).
-    cut_source_kernel: str = "central"
+    # Localisation of the shared interface mass flux in the cut-cell phase
+    # source. Default since M7: "logistic", the normalised phi (1 - phi)
+    # weight, verified (M6) only for the matched-density planar one-phase
+    # Stefan benchmark. "central" (|phi_{i+1} - phi_{i-1}|) reproduces M4-M6
+    # central-kernel results bit for bit. Ignored on the legacy pathway.
+    cut_source_kernel: str = "logistic"
 
 
 class MirroredStefan:

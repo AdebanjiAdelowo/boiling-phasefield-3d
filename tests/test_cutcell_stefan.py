@@ -114,7 +114,8 @@ def test_coupled_cutcell_short_run_is_symmetric_and_conservative():
     seen = []
     result = run_2d(p, phi, T0=T, heat_flux_closure="probe",
                     callback=lambda s, t, st: seen.append(st["budgets"]),
-                    mirrored_stefan=MirroredStefanOptions(thermal_operator="cutcell"))
+                    mirrored_stefan=MirroredStefanOptions(thermal_operator="cutcell",
+                                                          cut_source_kernel="central"))
     final = result["budgets"] if "budgets" in result else seen[-1]
     assert final["status"] == "complete"
     assert np.max(np.abs(final["physical_energy_residual"])) < 1e-11

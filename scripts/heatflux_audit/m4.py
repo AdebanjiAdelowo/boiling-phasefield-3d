@@ -256,7 +256,8 @@ def stage_replay():
 
     # (c) the M4 coupled trajectory to the same instant.
     cut = benchmark(nx=nx, dt=dt, duration=1.8, name="coarse_A_cutcell", save_every=every,
-                    wall_options=MirroredStefanOptions(track_cell_crossings=True, thermal_operator="cutcell"),
+                    wall_options=MirroredStefanOptions(track_cell_crossings=True, thermal_operator="cutcell",
+                                                       cut_source_kernel="central"),
                     observe=capture(cut_state, REPLAY_ELAPSED))
     Tc, phic = cut_state["T"], cut_state["phi"]
     theta_c = Tc[0, half:] - p.T_sat
@@ -324,7 +325,7 @@ def stage_study(include_sensitivity=True):
     front_a = REF.delta(start_a)
     start_b = float(start_a * ((front_a + 0.000125) / front_a) ** 2)
     options = MirroredStefanOptions(track_cell_crossings=True, energy_residual_limit=1e-5,
-                                    thermal_operator="cutcell")
+                                    thermal_operator="cutcell", cut_source_kernel="central")
     variants = [("primary_m3_initial_arrays", None)]
     if include_sensitivity:
         variants.append(("sensitivity_cell_average_start", cell_average_start))
