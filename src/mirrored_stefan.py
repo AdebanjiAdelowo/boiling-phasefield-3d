@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from .cutcell_stefan import CutCellStefan1D
 from .stefan1d import phase_rhs_1d
 
 
@@ -13,6 +14,11 @@ class MirroredStefanOptions:
     latent_treatment: str = "interface"
     track_cell_crossings: bool = False
     energy_residual_limit: float | None = None
+    # "legacy" keeps the M2 cell-centred thermal stencil. "cutcell" selects the
+    # experimental M4 sharp-interface moving cut-cell operator, a benchmark
+    # operator that is NOT a discretisation of the diffuse Eqs. (9)-(11).
+    thermal_operator: str = "legacy"
+    cut_alpha_min: float = 0.5
 
 
 class MirroredStefan:
@@ -32,7 +38,18 @@ class MirroredStefan:
             raise ValueError("Mirrored Stefan requires transversely uniform fields")
         if not np.isfinite(phi).all() or not np.isfinite(T).all():
             raise ValueError("Mirrored Stefan requires finite initial fields")
-        if np.any(T[phi < 0.5] != p.T_sat):
+        if options.thermal_operator not in ("legacy", "cutcell"):
+            raise ValueError("Unknown mirrored Stefan thermal operator")
+        self.cutcell = options.thermal_operator == "cutcell"
+        if self.cutcell:
+            if options.latent_treatment != "interface":
+                raise ValueError("The cut-cell operator owns the latent flux")
+            # Cells wholly beyond the conservative vapour volume are liquid.
+            for a, temp in zip(field_halves(phi, p.Nx // 2), field_halves(T, p.Nx // 2)):
+                beyond = p.dx * np.arange(a.size) >= p.dx * a.sum()
+                if np.any(temp[beyond] != p.T_sat):
+                    raise ValueError("Initial liquid must be at saturation")
+        elif np.any(T[phi < 0.5] != p.T_sat):
             raise ValueError("Initial liquid must be at saturation")
         if p.dt <= 0 or p.gamma < 0 or p.eps / p.dx <= 0.5:
             raise ValueError("Mirrored Stefan requires dt > 0, gamma >= 0 and eps/dx > 0.5")
@@ -40,12 +57,22 @@ class MirroredStefan:
             raise ValueError("Unknown mirrored Stefan latent treatment")
         self.p = p
         self.options = options
+        self.operator = CutCellStefan1D(
+            p.dx, p.k_v, p.rho_v * p.Cp_v, p.rho_v * p.h_lv, p.T_wall - p.T_sat,
+            alpha_min=options.cut_alpha_min) if self.cutcell else None
         self.split = p.Nx // 2
         self.rho_cp = p.rho_v * p.Cp_v
         self.thermal_number = p.k_v * p.dt / (self.rho_cp * p.dx**2)
         self.phase_face_number = 2 * p.gamma * p.dt / p.dx * (p.eps / p.dx + 0.5)
         if self.thermal_number > 1 / 3 or self.phase_face_number > 1:
             raise ValueError("Mirrored Stefan explicit wall or phase diffusion limit exceeded")
+        if self.cutcell and p.dt > self.operator.local_step_limit():
+            raise ValueError("Cut-cell interface control volume positivity limit exceeded")
+        self._pending = None
+        self.cut_events = dict(split=0, merge=0)
+        self.min_icv_temperature = np.inf
+        self.max_volume_mismatch = 0.0
+        self.max_front_volume_gap = 0.0
         self.initial_mass = self.mass(phi)
         self.initial_sensible = self.sensible(T)
         self.mass_input = np.zeros(2)
@@ -64,7 +91,27 @@ class MirroredStefan:
         self.cell_crossings = []
 
     def halves(self, field):
-        return field[0, :self.split][::-1], field[0, self.split:]
+        return field_halves(field, self.split)
+
+    def interface_rate(self, phi, T):
+        """Cut-cell mode: volumetric rate carrying the shared interface flux.
+
+        Per half, q_G / h_lv is distributed over |grad phi| so that dx sum(M)
+        equals the interface mass flux exactly.
+        """
+        p = self.p
+        rate = np.zeros_like(phi, dtype=float)
+        pending = []
+        for a, temp, out in zip(self.halves(phi), self.halves(T), self.halves(rate)):
+            delta = p.dx * a.sum()
+            fluxes = self.operator.fluxes(temp - p.T_sat, delta)
+            kernel = np.zeros_like(a)
+            kernel[1:-1] = np.abs(a[2:] - a[:-2])
+            out[:] = fluxes.q_interface / p.h_lv * kernel / (p.dx * kernel.sum())
+            pending.append((delta, fluxes))
+        rate[:] = rate[0]
+        self._pending = (id(phi), id(T), pending)
+        return rate
 
     def mass(self, phi):
         return self.p.rho_v * self.p.dx * np.array([v.sum() for v in self.halves(phi)])
@@ -75,6 +122,8 @@ class MirroredStefan:
         )
 
     def step(self, phi, T, mdot):
+        if self.cutcell:
+            return self._step_cutcell(phi, T, mdot)
         p = self.p
         self.cell_crossings = []
         new_phase, new_temperature = np.empty_like(phi), np.empty_like(T)
@@ -121,6 +170,58 @@ class MirroredStefan:
             contributions.append((p.dt * total_rate, p.dt * q_wall,
                                   p.dt * q_interface, legacy_heat, remap_heat))
 
+        return self._finish(phi, T, mdot, new_phase, new_temperature, contributions)
+
+    def _step_cutcell(self, phi, T, mdot):
+        """M4 path: conservative phase update and the shared cut-cell flux."""
+        p = self.p
+        self.cell_crossings = []
+        if self._pending is None or self._pending[:2] != (id(phi), id(T)):
+            self.interface_rate(phi, T)
+        pending = self._pending[2]
+        self._pending = None
+        new_phase, new_temperature = np.empty_like(phi), np.empty_like(T)
+        halves = zip(self.halves(phi), self.halves(T), self.halves(mdot),
+                     self.halves(new_phase), self.halves(new_temperature), pending)
+        contributions = []
+        for side, (a, temp, rate, a_next, temp_next, (delta, fluxes)) in enumerate(halves):
+            vapour = a >= 0.5
+            count = np.count_nonzero(vapour)
+            if not 4 <= count < a.size - 3 or not np.all(vapour[:count]):
+                self.status = "stopped: interface geometry lost"
+                return phi, T
+            a_next[:] = a + p.dt * phase_rhs_1d(a, rate, p.gamma, p)
+            total_rate = rate.sum() * p.dx
+            # The thermal cut follows the conservative phase-field vapour volume.
+            delta_new = p.dx * a_next.sum()
+            expected = delta + p.dt * fluxes.q_interface / (p.rho_v * p.h_lv)
+            self.max_volume_mismatch = max(self.max_volume_mismatch, abs(delta_new - expected))
+            theta, _, _, events = self.operator.advance(
+                temp - p.T_sat, delta, p.dt, delta_new=delta_new, fluxes=fluxes)
+            temp_next[:] = theta + p.T_sat
+            for key in events:
+                self.cut_events[key] += events[key]
+            self.min_icv_temperature = min(self.min_icv_temperature, fluxes.theta_icv)
+            midpoint = np.flatnonzero(a_next < 0.5)[0]
+            front = (midpoint - 1 + (a_next[midpoint - 1] - 0.5)
+                     / (a_next[midpoint - 1] - a_next[midpoint]) + 0.5) * p.dx
+            self.max_front_volume_gap = max(self.max_front_volume_gap, abs(front - delta_new))
+            cold = a_next < 0.5
+            if self.options.track_cell_crossings:
+                for cell in np.flatnonzero(vapour == cold):
+                    self.cell_crossings.append(dict(
+                        side=side, cell=int(cell), direction=-1 if cold[cell] else 1,
+                        cell_distance=(cell + 0.5) * p.dx,
+                        phase_before=float(a[cell]), phase_after=float(a_next[cell]),
+                        temperature_before=float(temp[cell]), temperature_after=float(temp_next[cell]),
+                    ))
+            q_interface = p.h_lv * total_rate
+            contributions.append((p.dt * total_rate, p.dt * fluxes.q_wall,
+                                  p.dt * q_interface, 0.0, 0.0))
+        return self._finish(phi, T, mdot, new_phase, new_temperature, contributions)
+
+    def _finish(self, phi, T, mdot, new_phase, new_temperature, contributions):
+        p = self.p
         new_phase[:] = new_phase[0]
         new_temperature[:] = new_temperature[0]
         mass_input, wall_heat, interface_heat, legacy_heat, remap_heat = np.asarray(contributions).T
@@ -178,4 +279,15 @@ class MirroredStefan:
             "phase_max_seen": self.max_phase,
             "phase_clipping": 0.0,
             "velocity_rescaling": 0.0,
+            **({"cut_events": dict(self.cut_events),
+                "icv_temperature_min_seen": self.min_icv_temperature,
+                "max_volume_flux_mismatch": self.max_volume_mismatch,
+                "max_front_volume_gap": self.max_front_volume_gap,
+                "vapour_volume": self.p.dx * np.array([v.sum() for v in self.halves(phi)])}
+               if self.cutcell else {}),
         }
+
+
+def field_halves(field, split):
+    """Left half reversed (wall first) and right half of the first row."""
+    return field[0, :split][::-1], field[0, split:]

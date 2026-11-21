@@ -14,7 +14,7 @@ from src.stefan1d import StefanReference
 
 def benchmark(nx=200, duration=0.5, dt=0.0005, width=1.5, mobility=1.0,
               closure="probe", latent="interface", name="combined", *, save_every=None,
-              start_time=30.0, wall_options=None, observe=None):
+              start_time=30.0, wall_options=None, observe=None, initial_temperature=None):
     """Start at the M1 similarity state and record both half-domain budgets."""
     p = stefan_params(2 * nx, lx=0.4, ny=2, dt=dt, t_end=duration,
                       eps=width * 0.2 / nx, sigma=0.0)
@@ -24,6 +24,9 @@ def benchmark(nx=200, duration=0.5, dt=0.0005, width=1.5, mobility=1.0,
     centred = (p.Ny, p.Nx)
     phi0 = np.broadcast_to(expit((reference.delta(start_time) - abs(x)) / p.eps), centred)
     T0 = np.broadcast_to(reference.temperature(abs(x), start_time), centred)
+    if initial_temperature is not None:
+        # Optional alternative initial temperature (M4 cell-average sensitivity).
+        T0 = np.broadcast_to(initial_temperature(p, reference, x, start_time), centred)
     initial_rate = np.sum(mdot_from_probes_2d(T0, phi0, p)[0, nx:]) * p.dx
     speed_scale = abs(initial_rate) / p.rho_v
     original_gamma = p.gamma
