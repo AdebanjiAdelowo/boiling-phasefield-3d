@@ -103,7 +103,7 @@ class AlignmentCoupling(PlanarCoupling):
         self.start = measure(self.phi, self.x, self.dx, self.eps)[0]
 
     def summary(self, numerical_position, exact_position, exact_displacement, dx):
-        summary = super().summary(numerical_position, exact_position, exact_displacement, dx)
+        summary = super().summary(numerical_position, exact_position, abs(exact_displacement), dx)
         final = measure(self.phi, self.x, self.dx, self.eps)[0]
         exact_start = exact_position - exact_displacement
         summary.update(estimators_initial=self.start.tolist(), estimators_final=final.tolist(),

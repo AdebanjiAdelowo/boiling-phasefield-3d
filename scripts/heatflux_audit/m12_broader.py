@@ -72,8 +72,7 @@ def run(reference, grid, offset, pilot=None):
         return
     exact = ref.front(HORIZON)
     displacement = exact-start
-    row = coupling.summary(s,exact,abs(displacement),dx)
-    # The inherited summary expects a positive displacement for its tolerances.
+    row = coupling.summary(s,exact,displacement,dx)
     reference_state = inventories(ref,faces,HORIZON)
     reference_interface = integrated(ref,HORIZON,True)
     reference_walls = integrated(ref,HORIZON,False)
