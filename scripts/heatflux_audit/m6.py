@@ -203,8 +203,10 @@ def metrics(run):
         phase_range=[f["phase_min_seen"], f["phase_max_seen"]],
         outward=s["outward_crossings"], inward=s["inward_crossings"],
         all_two_crossings=all(r["crossings"] == 2 for r in records),
-        clipping=max(r["phase_clipping"] for r in records), rescaling=max(r["velocity_rescaling"] for r in records),
-        remap_heat=max(abs(v) for r in records for v in r["saturation_remap_heat"]),
+        # Safeguard counters exist on advanced states; records[0] is the initial state.
+        clipping=max(r["phase_clipping"] for r in records[1:]),
+        rescaling=max(r["velocity_rescaling"] for r in records[1:]),
+        remap_heat=max(abs(v) for r in records[1:] for v in r["saturation_remap_heat"]),
         front_volume_gap_m=f["front"][1] - f["vapour_volume"][1], cpu_seconds=run["cpu_seconds"],
         max_rate_relative_error=s["max_rate_relative_error"],
     )
@@ -233,10 +235,12 @@ def stage_coupled():
     spent = sum(load(OUT)["residual_history"]["cpu_seconds"].values())
     k2_runs = coupled_set("logistic")
     k2_cpu = sum(r["cpu_seconds"] for r in k2_runs)
+    update("coupled_raw_K2", dict(note="Checkpoint before scoring.", runs=k2_runs))
     m4_reference = {r["name"]: r for r in load("milestone_4.json")["four_case_study"]["sensitivity_cell_average_start"]["runs"]}
     if 2 * k2_cpu <= BUDGET_K1_RERUN_S:          # measured K2 + projected K1 (protocol section 5)
         k1_runs = coupled_set("central")
         comparator = "K1 rerun under identical settings"
+        update("coupled_raw_K1", dict(note="Checkpoint before scoring.", runs=k1_runs))
     else:
         k1_runs = [m4_reference[r["name"]] for r in k2_runs]
         comparator = "frozen M4 sensitivity records (K1 rerun would exceed the 280 CPU s gate)"
@@ -267,7 +271,7 @@ def stage_coupled():
         cpu_seconds=dict(K2=k2_cpu, K1=sum(r["cpu_seconds"] for r in k1_runs) if reproduction else None,
                          residual_history=spent),
         cases=cases, alignment=align, N8=bool(n8), all_non_regression_pass=bool(all_n),
-        runs_K2=k2_runs, runs_K1=k1_runs if reproduction else "see milestone_4.json"))
+        runs="coupled_raw_K2 and coupled_raw_K1 sections" if reproduction else "coupled_raw_K2; K1 in milestone_4.json"))
     for name, c in cases.items():
         print(name, c["criteria"], {k: c["K2"][k] for k in ("e1_displacement", "latent", "sensible")},
               {k: c["K1"][k] for k in ("e1_displacement", "latent", "sensible")})
