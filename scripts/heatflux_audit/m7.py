@@ -140,7 +140,8 @@ def run_rows(grid, rows, duration=5.0, steps=None):
         t = np.array([smp["elapsed"] for smp in samples])
         late = t >= 0.5 - 1e-12
         out.append(dict(row, e1_final=float(series["e1"][-1]), e1_max_abs_late=float(np.max(np.abs(series["e1"][late]))),
-                        e2_max_abs=float(np.max(np.abs(series["e2"]))), e3_final=float(series["e3"][-1]),
+                        e2_max_abs=float(np.max(np.abs(series["e2"]))), e2_final=float(series["e2"][-1]),
+                        e3_final=float(series["e3"][-1]),
                         gap_final=float(series["gap"][-1]), width_ratio_final=float(series["width"][-1]),
                         distortion_final_m=float(series["distortion"][-1]),
                         phase_range=[float(series["pmin"].min()), float(series["pmax"].max())],
