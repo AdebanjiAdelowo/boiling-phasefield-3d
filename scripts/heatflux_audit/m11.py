@@ -77,7 +77,7 @@ def run(resolution, offset, limit=None, coupling=None):
         phase_heat = np.array([boundary_heat[0] - interface_heat[0], interface_heat[1] - boundary_heat[1]])
         sensible = np.sum(energy - initial, axis=1)
         latent = LATENT * (target - start_position)
-        max_global = max(max_global, abs(sensible.sum() + latent - np.diff(boundary_heat)[0] * -1
+        max_global = max(max_global, abs(sensible.sum() + latent - (boundary_heat[0] - boundary_heat[1])
                                          - (mismatch if state is None else 0)))
         max_phase = max(max_phase, *abs(sensible - phase_heat))
         max_local = max(max_local, step.local_residual)
@@ -123,7 +123,10 @@ def run(resolution, offset, limit=None, coupling=None):
                motion_mismatch=mismatch, latent_energy=LATENT * (s - start_position),
                latent_energy_max_error=latent_error, max_global_residual=max_global,
                max_phase_residual=max_phase, max_local_residual=max_local, minimum_speed=lowest_speed,
-               exact_displacement=exact_displacement, checks=checks)
+               exact_displacement=exact_displacement, checks=checks,
+               last_step_flux=list(step.interface_flux), last_step_reference_flux=exact_flux.tolist(),
+               last_step_stefan_speed=step.stefan_velocity,
+               last_step_reference_speed=ref.speed(start_time + (steps - 1) * dt))
     if state is None:
         checks["latent"] = latent_error <= 1e-11
     else:
@@ -159,7 +162,7 @@ def stage_a(cap):
         data["reference"] = audit
         data["reference_pass"] = (max(abs(audit["root_residual"]), abs(audit["jump_residual"]),
                                       *map(abs, audit["phase_balance_residual"])) <= 1e-11
-                                  and 0.2 <= audit["liquid_side_to_hot_side_flux_ratio"] <= 0.8)
+                                  and 0.2 <= audit["right_to_left_interface_flux_ratio"] <= 0.8)
         if not data["reference_pass"]:
             return
         pilot_start = process_time()

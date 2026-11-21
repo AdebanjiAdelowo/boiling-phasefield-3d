@@ -83,5 +83,5 @@ class NeumannReference:
         return dict(lambda_value=self.lam, root_residual=float(self.root_residual(self.lam)),
                     jump_residual=float(q1 - q2 - LATENT * self.speed(start)),
                     interface_temperature=[float(self.temperature(j, front, start)) for j in (0, 1)],
-                    phase_balance_residual=error.tolist(), liquid_side_to_hot_side_flux_ratio=float(q2 / q1),
+                    phase_balance_residual=error.tolist(), right_to_left_interface_flux_ratio=float(q2 / q1),
                     endpoint_trace_gap_from_far=[float(self.boundary(t)[1] - FAR) for t in (start, end)])

@@ -12,7 +12,7 @@ def test_neumann_jump_boundary_and_analytical_energy():
     assert abs(audit["root_residual"]) < 1e-11
     assert abs(audit["jump_residual"]) < 1e-11
     assert max(abs(x) for x in audit["phase_balance_residual"]) < 1e-11
-    assert 0.2 < audit["liquid_side_to_hot_side_flux_ratio"] < 0.8
+    assert 0.2 < audit["right_to_left_interface_flux_ratio"] < 0.8
     assert ref.boundary(0.6)[0] == WALL
     assert FAR < ref.boundary(0.6)[1] < 0
     assert ref.temperature(1, 100, 0.6) == FAR
