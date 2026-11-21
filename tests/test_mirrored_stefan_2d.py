@@ -103,3 +103,30 @@ def test_repeated_crossings_are_recorded_on_both_halves(repeated_crossing_run):
                    reason="The M2 thermal stencil cools newly activated vapour below saturation")
 def test_repeated_crossings_preserve_temperature_bounds(repeated_crossing_run):
     assert repeated_crossing_run["records"][-1]["temperature_min_seen"] >= -1e-8
+
+
+@pytest.fixture(scope="module")
+def cutcell_repeated_crossing_run():
+    from src.mirrored_stefan import MirroredStefanOptions
+
+    # The correct-rate front reaches its second centre at 1.2616 s, after the
+    # 1.24 s legacy window, so this run extends to 1.3 s.
+    return benchmark(nx=800, dt=0.00003125, duration=1.3,
+                     wall_options=MirroredStefanOptions(track_cell_crossings=True,
+                                                        thermal_operator="cutcell"))
+
+
+def test_cutcell_repeated_crossings_preserve_temperature_bounds(cutcell_repeated_crossing_run):
+    """M4 counterpart of the strict legacy failure above, on the same configuration."""
+    records = cutcell_repeated_crossing_run["records"]
+    crossings = [record for record in records if record.get("cell_crossings")]
+    assert len(crossings) == 2
+    for record in crossings:
+        assert [e["direction"] for e in record["cell_crossings"]] == [1, 1]
+        np.testing.assert_allclose(record["physical_energy_residual"], 0, atol=1e-8)
+    final = records[-1]
+    assert final["status"] == "complete"
+    assert final["temperature_min_seen"] >= -1e-8
+    assert final["vapour_temperature_min_seen"] > 0
+    assert final["saturation_remap_heat"] == [0.0, 0.0]
+    assert final["max_volume_flux_mismatch"] < 1e-15
