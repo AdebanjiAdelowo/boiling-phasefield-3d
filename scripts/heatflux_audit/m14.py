@@ -192,6 +192,12 @@ def run(grid,offset,limit=None,coupling_type=None):
             raise RuntimeError("Nonfinite state or gross imbalance")
     if limit is not None:
         return
+    # The last movement may land on a face at the terminal sample.
+    # Evaluate its flux without taking another thermal step in the trajectory.
+    if topology.pending_event is not None:
+        terminal = op.advance(state,s,s,dt,boundary[:,-1])
+        terminal_error = components(terminal.interface_flux)-components(q_ref[:,-1])
+        topology.attributes(terminal_error-previous_error)
     expected = ref.inventories(faces,HORIZON)
     denom = abs(expected).sum(axis=1)
     profile = abs(state-expected).sum(axis=1)/denom
