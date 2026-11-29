@@ -4161,5 +4161,134 @@
   }
  },
  "stage_C_pass": false,
- "stage_C_cpu": 117.976968
+ "stage_C_cpu": 117.976968,
+ "cpu_ledger": [
+  {
+   "item": "git_push_checks",
+   "cpu_seconds": 0.3,
+   "note": ""
+  },
+  {
+   "item": "W3_screen",
+   "cpu_seconds": 1.8,
+   "note": ""
+  },
+  {
+   "item": "pre_isolation_and_fits",
+   "cpu_seconds": 68.86,
+   "note": ""
+  },
+  {
+   "item": "note_and_checks",
+   "cpu_seconds": 0.5,
+   "note": ""
+  },
+  {
+   "item": "smoke18c",
+   "cpu_seconds": 1.97,
+   "note": ""
+  },
+  {
+   "item": "stage_S",
+   "cpu_seconds": 2.34,
+   "note": ""
+  },
+  {
+   "item": "stage_D",
+   "cpu_seconds": 7.89,
+   "note": ""
+  },
+  {
+   "item": "stage_P",
+   "cpu_seconds": 10.23,
+   "note": ""
+  },
+  {
+   "item": "stage_C",
+   "cpu_seconds": 118.66,
+   "note": ""
+  },
+  {
+   "item": "near_turn_inspection",
+   "cpu_seconds": 0.4,
+   "note": ""
+  },
+  {
+   "item": "new_tests",
+   "cpu_seconds": 3.96,
+   "note": ""
+  },
+  {
+   "item": "final_full_suite",
+   "cpu_seconds": 101.26,
+   "note": "145/3 1known_warning"
+  }
+ ],
+ "cpu_total": 318.17,
+ "cpu_ceiling": 750,
+ "baseline": {
+  "source": "archived M18b final suite at e84447f (not rerun)",
+  "passed": 139,
+  "xfailed": 3,
+  "warnings": 1
+ },
+ "final_regression": {
+  "passed": 145,
+  "xfailed": 3,
+  "warnings": 1,
+  "cpu_seconds": 101.26,
+  "new_tests": [
+   "tests/test_radial_phasefield.py"
+  ],
+  "warning": "known M18a IntegrationWarning, unchanged and visible"
+ },
+ "failed_criteria": [
+  {
+   "config": "W1",
+   "metric": "near_turn_net",
+   "criterion": "e(h) <= 3 e(h_min) (h/h_min)^1",
+   "max_ratio": 1.2923754454418903
+  },
+  {
+   "config": "W2",
+   "metric": "near_turn_net",
+   "criterion": "e(h) <= 3 e(h_min) (h/h_min)^1",
+   "max_ratio": 1.2093118425021385
+  }
+ ],
+ "posthoc_labelled": {
+  "note": "not used for the decision",
+  "near_turn_net_p2_K2_ratios": {
+   "W1": [
+    0.485,
+    0.549,
+    0.486,
+    0.491,
+    0.5
+   ],
+   "W2": [
+    0.453,
+    0.508,
+    0.495,
+    1.179,
+    0.5
+   ]
+  }
+ },
+ "decision": {
+  "recommendation": "NO-GO",
+  "rule": "MILESTONE_18C_PROTOCOL.md: any mandatory failure",
+  "failed": [
+   "near-turn net-flux asymptotic consistency, W1 and W2"
+  ],
+  "passed": [
+   "offset law",
+   "normalisation",
+   "drift gates",
+   "phase-only gates",
+   "all coupled exact checks",
+   "5 of 6 coupled accuracy metrics in both configurations"
+  ],
+  "next": "do not start the next milestone; resolve the near-turn net-flux criterion and the turn-at-merge-threshold effect first, subject to approval"
+ }
 }
