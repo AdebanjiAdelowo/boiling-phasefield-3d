@@ -2819,5 +2819,86 @@
   }
  },
  "stage_B_pass": true,
- "stage_B_cpu": 63.447991
+ "stage_B_cpu": 63.447991,
+ "cpu_ledger": [
+  {
+   "item": "baseline_suite",
+   "cpu_seconds": 97.83,
+   "note": "126/3"
+  },
+  {
+   "item": "dev18_ref_and_props",
+   "cpu_seconds": 0.45,
+   "note": ""
+  },
+  {
+   "item": "dev18_rerun",
+   "cpu_seconds": 1.39,
+   "note": ""
+  },
+  {
+   "item": "smoke18_v1",
+   "cpu_seconds": 1.45,
+   "note": ""
+  },
+  {
+   "item": "diag18_bounds",
+   "cpu_seconds": 2.0,
+   "note": ""
+  },
+  {
+   "item": "smoke18_v2",
+   "cpu_seconds": 1.63,
+   "note": ""
+  },
+  {
+   "item": "stage_A",
+   "cpu_seconds": 6.83,
+   "note": ""
+  },
+  {
+   "item": "stage_B",
+   "cpu_seconds": 63.98,
+   "note": ""
+  },
+  {
+   "item": "new_tests",
+   "cpu_seconds": 1.3,
+   "note": ""
+  },
+  {
+   "item": "final_full_suite",
+   "cpu_seconds": 86.51,
+   "note": "132/3"
+  },
+  {
+   "item": "warning_check",
+   "cpu_seconds": 1.36,
+   "note": ""
+  }
+ ],
+ "cpu_total": 264.73,
+ "cpu_ceiling": 500,
+ "baseline": {
+  "passed": 126,
+  "xfailed": 3,
+  "cpu_seconds": 97.83,
+  "commit": "0708f3c"
+ },
+ "final_regression": {
+  "passed": 132,
+  "xfailed": 3,
+  "cpu_seconds": 86.51,
+  "new_tests": [
+   "tests/test_radial_stefan.py"
+  ],
+  "warnings": 1,
+  "warning": "scipy IntegrationWarning from the reference-side quad (epsabs=1e-16) in m18.quad_inventories during the static identity test; identity still closes to 4.9e-12; Stage A was run with -W ignore"
+ },
+ "decision": {
+  "recommendation": "GO",
+  "failed_criteria": [],
+  "unexecuted_cases": [],
+  "next_scope": "M18b: independent forward radial Chebyshev-Radau reference with wall-forced motion, then phase-field coupling planning; subject to approval"
+ }
 }
