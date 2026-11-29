@@ -9,8 +9,13 @@ M16 started from `3d1ce61` on `research/heat-flux-closure` with a clean tree. Th
 | Commit | Content |
 |---|---|
 | `522b947` | Derivation, protocol and code, frozen before any production comparison |
-| next two commits | Two code fixes that do not affect criteria: JSON non-finite values; a list/tuple comparison |
-| following commits | Evidence for stages A, C, D, E and F, in order |
+| `81ce32b` | Code fix that does not affect criteria: JSON non-finite values |
+| `1034af9` | Stage A evidence |
+| `4cb59af` | Stage C evidence |
+| `18f01bb` | Code fix that does not affect criteria: list/tuple sign comparison |
+| `decbde2` | Stage D evidence |
+| `b0a566d` | Stage E evidence |
+| `caf3a16` | Stage F evidence, post-processing, tests and this report |
 
 Supporting documents: [Derivation](MILESTONE_16_DERIVATION.md) · [Protocol](MILESTONE_16_PROTOCOL.md) · [Evidence](../../scripts/heatflux_audit/results/milestone_16.json)
 
