@@ -49,9 +49,24 @@ DIAGNOSTIC = PRINCIPAL
 SECONDARY_CONFIGS = (KC4, AD, SL, SH)
 
 
+def finite(x):
+    """JSON-safe copy: non-finite floats become the strings "inf", "-inf" or "nan"."""
+    if isinstance(x, dict):
+        return {k: finite(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [finite(v) for v in x]
+    if isinstance(x, (float, np.floating)):
+        return float(x) if np.isfinite(x) else str(float(x))
+    if isinstance(x, np.integer):
+        return int(x)
+    if isinstance(x, np.bool_):
+        return bool(x)
+    return x
+
+
 def save(data):
     temp = OUT.with_suffix(".tmp")
-    temp.write_text(json.dumps(data, indent=1, default=float, allow_nan=False) + "\n")
+    temp.write_text(json.dumps(finite(data), indent=1, default=float, allow_nan=False) + "\n")
     os.replace(temp, OUT)
 
 
