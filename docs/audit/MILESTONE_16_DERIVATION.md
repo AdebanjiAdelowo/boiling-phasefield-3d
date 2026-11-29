@@ -35,7 +35,7 @@ The interface motion therefore depends on the conductivities only through the wa
 
 **Consequence 1 (screened).** Changing $(k_2,C_2)$ at fixed $\alpha_2$ leaves the interface trajectory exactly unchanged. Changing $k_2$ alone is indistinguishable from changing $C_2$ alone at the same $\alpha_2$. The reference-only screen confirmed this:
 
-- $k=(1,4)$, $C=(2,6)$ reproduced the B0 turns exactly.
+- $k=(1,4)$, $C=(2,6)$ reproduced the B0 turns. A later test measured the trajectories as equal within $3\times10^{-12}$ m at `rtol` $=10^{-10}$, the level expected from the differing adaptive step sequences.
 - $k=(1,4)$, $C=(2,3)$ and $k=(1,2)$, $C=(2,1.5)$ share $\alpha_2=4/3$.
 
 A meaningful conductivity-contrast case must therefore act through the temperature-specified liquid wall. The case `KC4` changes $(k_1,C_1)$ from $(1,2)$ to $(0.5,1)$. That holds $\alpha$ and both Stefan numbers fixed and raises $k_2/k_1$ from 2 to 4. The effective liquid forcing $k_1A/q^0_1$ is halved.
