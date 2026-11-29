@@ -494,7 +494,8 @@ def campaign(stage, cap):
             ref = R.solve(cfg)
             q = data["stage_A"][n]
             turns = ref.turns()
-            same = ([(e["sign_before"], e["sign_after"]) for e in turns] == q["physical"]["signs"] and all(
+            same = ([[e["sign_before"], e["sign_after"]] for e in turns] == [list(x) for x in q["physical"]["signs"]]
+                    and len(turns) == len(q["physical"]["turns"]) and all(
                 abs(a["time"] - b["time"]) <= 1e-12 and abs(a["position"] - b["position"]) <= 1e-12
                 for a, b in zip(turns, q["physical"]["turns"])))
             if not (q["passed"] and same):
