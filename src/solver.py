@@ -17,7 +17,7 @@ from .mirrored_stefan import MirroredStefan
 
 def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
            callback=None, superheated_phase='vapour', *,
-           heat_flux_closure='legacy', mirrored_stefan=None):
+           heat_flux_closure='legacy', mirrored_stefan=None, planar_cutcell=None):
     """
     2-D boiling simulation.
 
@@ -37,11 +37,22 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
                         This option handles wall and interfacial fluxes.
                         The periodic path retains its legacy energy equation
                         with either rate closure.
+    planar_cutcell    : optional PlanarCutCellOptions (src.planar_heatflux, M19,
+                        experimental). Selects a separate opt-in route for a
+                        transversely uniform planar vapour front with a hot wall
+                        at x = 0 and saturated liquid to x = Lx, using the planar
+                        two-sided cut-cell operator. Matched densities only.
+                        None (default) leaves this function unchanged.
 
     Returns
     -------
     dict with final fields {'phi', 'ux', 'uy', 'T', 'pres', 't'}
     """
+    if planar_cutcell is not None:
+        if mirrored_stefan is not None or heat_flux_closure != "legacy":
+            raise ValueError("planar_cutcell cannot be combined with mirrored_stefan or a closure choice")
+        from .planar_heatflux import run_planar_cutcell
+        return run_planar_cutcell(p, phi0, ux0, uy0, T0, superheated_phase, planar_cutcell, callback)
     rates = {"legacy": mdot_from_heatflux_2d, "probe": mdot_from_probes_2d}
     if heat_flux_closure not in rates:
         raise ValueError("Unknown 2-D heat-flux closure")
