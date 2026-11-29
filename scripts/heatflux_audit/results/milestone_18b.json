@@ -5206,5 +5206,92 @@
  },
  "stage_C_principal_pass": true,
  "stage_C_pass": true,
- "stage_C_cpu": 86.479309
+ "stage_C_cpu": 86.479309,
+ "cpu_ledger": [
+  {
+   "item": "baseline_suite",
+   "cpu_seconds": 80.2,
+   "note": "132/3 1warning"
+  },
+  {
+   "item": "dev_line_source_recovery",
+   "cpu_seconds": 0.99,
+   "note": ""
+  },
+  {
+   "item": "screen18b_v1_quadratic_IC_inadmissible",
+   "cpu_seconds": 7.48,
+   "note": ""
+  },
+  {
+   "item": "screen18b_v2_log_IC",
+   "cpu_seconds": 6.24,
+   "note": ""
+  },
+  {
+   "item": "screen18b_v3_W2_amplitude",
+   "cpu_seconds": 2.7,
+   "note": ""
+  },
+  {
+   "item": "quadrature_investigation_dev",
+   "cpu_seconds": 0.58,
+   "note": ""
+  },
+  {
+   "item": "smoke18b_geo_N16",
+   "cpu_seconds": 2.13,
+   "note": ""
+  },
+  {
+   "item": "stage_A",
+   "cpu_seconds": 13.87,
+   "note": ""
+  },
+  {
+   "item": "stage_C",
+   "cpu_seconds": 86.89,
+   "note": ""
+  },
+  {
+   "item": "switch_inspection",
+   "cpu_seconds": 0.6,
+   "note": ""
+  },
+  {
+   "item": "new_tests",
+   "cpu_seconds": 1.53,
+   "note": ""
+  },
+  {
+   "item": "final_full_suite",
+   "cpu_seconds": 80.12,
+   "note": "139/3 1known_warning"
+  }
+ ],
+ "cpu_total": 283.33,
+ "cpu_ceiling": 750,
+ "baseline": {
+  "passed": 132,
+  "xfailed": 3,
+  "warnings": 1,
+  "cpu_seconds": 80.2,
+  "commit": "53a5a85"
+ },
+ "final_regression": {
+  "passed": 139,
+  "xfailed": 3,
+  "warnings": 1,
+  "cpu_seconds": 80.12,
+  "new_tests": [
+   "tests/test_radial_forward_reference.py"
+  ],
+  "warning": "known M18a IntegrationWarning from m18.quad_inventories (epsabs=1e-16); shown, not suppressed; M18b investigation: not quadrature-limited"
+ },
+ "decision": {
+  "recommendation": "GO",
+  "failed_criteria": [],
+  "unexecuted_cases": [],
+  "next_scope": "M18c: radial conservative Allen-Cahn phase-only verification, then coupling; design in MILESTONE_18C_RADIAL_PHASEFIELD_PROPOSAL.md; subject to approval"
+ }
 }
