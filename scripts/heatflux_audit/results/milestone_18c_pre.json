@@ -1,0 +1,968 @@
+{
+ "provenance": {
+  "commit": "e84447f806374c93a0cc6e432791fa9a0537671a",
+  "branch": "research/heat-flux-closure",
+  "dirty": false,
+  "python": "3.12.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "W3_reference": {
+  "config": {
+   "name": "W3",
+   "role": "curvature isolation: W1 geometry (s0 = 0.6) with W2 forcing (A = 0.4)",
+   "r_in": 0.2,
+   "r_out": 1.2,
+   "start": 0.6,
+   "curvature0": 1.6666666666666667,
+   "horizon": 1.1,
+   "amplitude": 0.4,
+   "latent": 4.0,
+   "flux0": [
+    3.0,
+    2.0
+   ],
+   "initial_flows": [
+    1.7999999999999998,
+    1.2
+   ],
+   "speed0": 0.25,
+   "log_coefficient": [
+    -1.7999999999999998,
+    -0.6
+   ],
+   "curve": [
+    0.75,
+    0.1875
+   ],
+   "wall0": [
+    2.097502119602597,
+    -0.3483883083359672
+   ],
+   "wall_rate": [
+    -0.7499999999999997,
+    0.375
+   ],
+   "stefan": [
+    1.0487510598012986,
+    0.2612912312519754
+   ],
+   "required_reversals": 2
+  },
+  "spatial_differences": {
+   "24": {
+    "position": 9.869882688917642e-14,
+    "flow": 6.567413279867651e-12,
+    "jump": 8.324230194034499e-12,
+    "heat": 7.134293156241256e-13,
+    "turn_time": 2.0183854587685346e-13,
+    "turn_position": 8.271161533457416e-14,
+    "inventory": 6.716849298982197e-15
+   },
+   "32": {
+    "position": 5.573319583618286e-14,
+    "flow": 1.566968776955946e-12,
+    "jump": 2.0519141941122143e-12,
+    "heat": 5.772049505026189e-13,
+    "turn_time": 9.986456106503283e-14,
+    "turn_position": 3.83026943495679e-14,
+    "inventory": 2.8171909249863347e-15
+   }
+  },
+  "temporal_differences": {
+   "1e-10": {
+    "position": 1.981192987443592e-12,
+    "flow": 3.3300473489816795e-11,
+    "jump": 3.5713210166932186e-11,
+    "heat": 7.367217946807614e-12,
+    "turn_time": 3.35143024443596e-12,
+    "turn_position": 1.3623546735175296e-12,
+    "inventory": 1.3454515279676116e-13
+   },
+   "1e-11": {
+    "position": 2.495781359357352e-13,
+    "flow": 6.226352766702803e-12,
+    "jump": 8.08419997611054e-12,
+    "heat": 2.369437979155009e-12,
+    "turn_time": 1.3160583733906606e-12,
+    "turn_position": 5.10702591327572e-15,
+    "inventory": 2.0219936835985663e-14
+   }
+  },
+  "uncertainty": {
+   "position": 2.495781359357352e-13,
+   "flow": 6.226352766702803e-12,
+   "jump": 8.08419997611054e-12,
+   "heat": 2.369437979155009e-12,
+   "turn_time": 1.3160583733906606e-12,
+   "turn_position": 3.83026943495679e-14,
+   "inventory": 2.0219936835985663e-14
+  },
+  "uncertainty_limits": {
+   "position": 1e-07,
+   "flow": 1e-06,
+   "jump": 1e-06,
+   "heat": 1e-07,
+   "turn_time": 1e-05,
+   "turn_position": 1e-07,
+   "inventory": 1e-08
+  },
+  "physical": {
+   "turns": [
+    {
+     "time": 0.4766721375581002,
+     "position": 0.6680052688719587,
+     "sign_before": 1,
+     "sign_after": -1,
+     "slope": -1.3050220856181127
+    },
+    {
+     "time": 0.7343781287639229,
+     "position": 0.6625971539280686,
+     "sign_before": -1,
+     "sign_after": 1,
+     "slope": 1.1410333705663689
+    }
+   ],
+   "signs": [
+    [
+     1,
+     -1
+    ],
+    [
+     -1,
+     1
+    ]
+   ],
+   "sampled_sign_changes": 2,
+   "min_abs_jump_outside_windows": 0.027177452718215145,
+   "min_turn_slope": 1.1410333705663689,
+   "position_range": [
+    0.6,
+    0.6910539435581184
+   ],
+   "min_flows": [
+    1.0775707060988895,
+    1.0092557554161865
+   ],
+   "wall_range": [
+    [
+     1.2800717356217695,
+     -0.40807141199542796
+    ],
+    [
+     2.1149325035834248,
+     -0.2887052046765064
+    ]
+   ],
+   "pde_residual": 1.3919877339674258e-07,
+   "phase_sign_error": 0.0,
+   "stefan_residual": 1.2138347237067304e-09,
+   "saturation": 1.4432899320127035e-15,
+   "energy_residual": 1.2501943924547732e-12,
+   "phase_residual": 1.1216028106275644e-12,
+   "radau_steps": 1301,
+   "passed": true
+  },
+  "passed": true
+ },
+ "warnings": {
+  "count": 0,
+  "kinds": []
+ },
+ "rows": {
+  "W1": [
+   {
+    "grid": 32,
+    "dr": 0.03125,
+    "source": "archived M18b",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.0048085752513616535,
+    "accumulated_heat": 0.0002448688542771027,
+    "reversal_timing": 0.00013659377877606182,
+    "profile": 0.0003201450464592922,
+    "reversal_error_s": [
+     0.00013659377877606182,
+     0.00012194252516617432
+    ],
+    "curvature_cell": [
+     0.052083333333333336,
+     0.04672563093463623
+    ],
+    "max_switch_jump": 0.004072615154553594,
+    "min_positivity_margin": 0.20178098355181628,
+    "max_energy_residual": 5.58487446827155e-15
+   },
+   {
+    "grid": 45,
+    "dr": 0.022222222222222223,
+    "source": "new (M18c pre-work)",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.0036462617246764816,
+    "accumulated_heat": 0.00012449322518925943,
+    "reversal_timing": 7.031558574355223e-05,
+    "profile": 0.00016161517619600008,
+    "reversal_error_s": [
+     6.797358475618687e-05,
+     7.031558574355223e-05
+    ],
+    "curvature_cell": [
+     0.03703703703703704,
+     0.03322711533129687
+    ],
+    "max_switch_jump": 0.003164857665946874,
+    "min_positivity_margin": 0.20113648382184923,
+    "max_energy_residual": 8.898426700348905e-15
+   },
+   {
+    "grid": 64,
+    "dr": 0.015625,
+    "source": "archived M18b",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.002775713492269536,
+    "accumulated_heat": 6.109984700286564e-05,
+    "reversal_timing": 3.6169960401677415e-05,
+    "profile": 8.002822749372297e-05,
+    "reversal_error_s": [
+     3.6169960401677415e-05,
+     3.046818030538745e-05
+    ],
+    "curvature_cell": [
+     0.026041666666666668,
+     0.023362815467318113
+    ],
+    "max_switch_jump": 0.0021632629537460257,
+    "min_positivity_margin": 0.2008931641981906,
+    "max_energy_residual": 1.652119806521031e-14
+   },
+   {
+    "grid": 90,
+    "dr": 0.011111111111111112,
+    "source": "new (M18c pre-work)",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.001837527353737922,
+    "accumulated_heat": 3.097784759265032e-05,
+    "reversal_timing": 1.8222162738668057e-05,
+    "profile": 4.0426699030470575e-05,
+    "reversal_error_s": [
+     1.8222162738668057e-05,
+     1.5854200982712285e-05
+    ],
+    "curvature_cell": [
+     0.01851851851851852,
+     0.016613557665648437
+    ],
+    "max_switch_jump": 0.0016269750752100354,
+    "min_positivity_margin": 0.20059394179317258,
+    "max_energy_residual": 1.8150901314188846e-14
+   },
+   {
+    "grid": 128,
+    "dr": 0.0078125,
+    "source": "archived M18b",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.0015523061620755754,
+    "accumulated_heat": 1.5320305771782117e-05,
+    "reversal_timing": 8.58133051390153e-06,
+    "profile": 2.0019753112948295e-05,
+    "reversal_error_s": [
+     8.58133051390153e-06,
+     8.060292041034423e-06
+    ],
+    "curvature_cell": [
+     0.013020833333333334,
+     0.011681407733659057
+    ],
+    "max_switch_jump": 0.0011626871447374398,
+    "min_positivity_margin": 0.20041368390644587,
+    "max_energy_residual": 3.210986028933868e-14
+   }
+  ],
+  "W2": [
+   {
+    "grid": 32,
+    "dr": 0.03125,
+    "source": "archived M18b",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.006839501270301382,
+    "accumulated_heat": 0.00016610433650143808,
+    "reversal_timing": 0.0001542791928806908,
+    "profile": 0.0005782765678622287,
+    "reversal_error_s": [
+     0.0001542791928806908,
+     0.00015117751532367496
+    ],
+    "curvature_cell": [
+     0.10416666666666667,
+     0.08625209223498372
+    ],
+    "max_switch_jump": 0.002348209275772395,
+    "min_positivity_margin": 0.20322404671709626,
+    "max_energy_residual": 6.983061589908857e-15
+   },
+   {
+    "grid": 45,
+    "dr": 0.022222222222222223,
+    "source": "new (M18c pre-work)",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.0035882319091169244,
+    "accumulated_heat": 8.31266486633897e-05,
+    "reversal_timing": 9.380118531143733e-05,
+    "profile": 0.0002812719491939491,
+    "reversal_error_s": [
+     8.281072991617178e-05,
+     9.380118531143733e-05
+    ],
+    "curvature_cell": [
+     0.07407407407407408,
+     0.06133482114487731
+    ],
+    "max_switch_jump": 0.0014303834428360807,
+    "min_positivity_margin": 0.20231868999708924,
+    "max_energy_residual": 4.085300890979693e-15
+   },
+   {
+    "grid": 64,
+    "dr": 0.015625,
+    "source": "archived M18b",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.0024042876256760567,
+    "accumulated_heat": 4.089582060734509e-05,
+    "reversal_timing": 4.4721555292781545e-05,
+    "profile": 0.00013940535785302605,
+    "reversal_error_s": [
+     4.449782971094329e-05,
+     4.4721555292781545e-05
+    ],
+    "curvature_cell": [
+     0.052083333333333336,
+     0.04312604611749186
+    ],
+    "max_switch_jump": 0.0009983609388558579,
+    "min_positivity_margin": 0.2018767202667695,
+    "max_energy_residual": 2.1972373464955453e-15
+   },
+   {
+    "grid": 90,
+    "dr": 0.011111111111111112,
+    "source": "new (M18c pre-work)",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.0018231308622745398,
+    "accumulated_heat": 2.0752447872252056e-05,
+    "reversal_timing": 2.6651119667264744e-05,
+    "profile": 6.975808276356738e-05,
+    "reversal_error_s": [
+     2.2727418860113424e-05,
+     2.6651119667264744e-05
+    ],
+    "curvature_cell": [
+     0.03703703703703704,
+     0.030667410572438655
+    ],
+    "max_switch_jump": 0.0007814935685009905,
+    "min_positivity_margin": 0.2010308814916092,
+    "max_energy_residual": 1.032719848764567e-14
+   },
+   {
+    "grid": 128,
+    "dr": 0.0078125,
+    "source": "archived M18b",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.0013878567461330729,
+    "accumulated_heat": 1.0224868619068683e-05,
+    "reversal_timing": 1.1225671415870941e-05,
+    "profile": 3.467616200978184e-05,
+    "reversal_error_s": [
+     1.1140007750987113e-05,
+     1.1225671415870941e-05
+    ],
+    "curvature_cell": [
+     0.026041666666666668,
+     0.02156302305874593
+    ],
+    "max_switch_jump": 0.0005325614341792351,
+    "min_positivity_margin": 0.20079794831490594,
+    "max_energy_residual": 9.530282785814512e-15
+   }
+  ],
+  "W3": [
+   {
+    "grid": 32,
+    "dr": 0.03125,
+    "source": "new (M18c pre-work)",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.0048085752513616535,
+    "accumulated_heat": 0.00020627063331846163,
+    "reversal_timing": 0.0001565832147849,
+    "profile": 0.000311317988950733,
+    "reversal_error_s": [
+     0.0001565832147849,
+     0.00010587501301118074
+    ],
+    "curvature_cell": [
+     0.052083333333333336,
+     0.045220782387984215
+    ],
+    "max_switch_jump": 0.004114011836233722,
+    "min_positivity_margin": 0.2015642672258393,
+    "max_energy_residual": 4.6950290877312284e-15
+   },
+   {
+    "grid": 45,
+    "dr": 0.022222222222222223,
+    "source": "new (M18c pre-work)",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.0036462617246764816,
+    "accumulated_heat": 0.000104002781956547,
+    "reversal_timing": 7.792599260580957e-05,
+    "profile": 0.0001556287342500762,
+    "reversal_error_s": [
+     7.792599260580957e-05,
+     5.483337428591195e-05
+    ],
+    "curvature_cell": [
+     0.03703703703703704,
+     0.03215700080923322
+    ],
+    "max_switch_jump": 0.0031667609571230937,
+    "min_positivity_margin": 0.20148966464070062,
+    "max_energy_residual": 1.5723520033726623e-14
+   },
+   {
+    "grid": 64,
+    "dr": 0.015625,
+    "source": "new (M18c pre-work)",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.002775713492269536,
+    "accumulated_heat": 5.151549990778381e-05,
+    "reversal_timing": 3.895926772579106e-05,
+    "profile": 7.701925268479037e-05,
+    "reversal_error_s": [
+     3.895926772579106e-05,
+     2.6426208150742703e-05
+    ],
+    "curvature_cell": [
+     0.026041666666666668,
+     0.022610391193992108
+    ],
+    "max_switch_jump": 0.002167751624231995,
+    "min_positivity_margin": 0.20080235721775463,
+    "max_energy_residual": 1.1621197168638908e-14
+   },
+   {
+    "grid": 90,
+    "dr": 0.011111111111111112,
+    "source": "new (M18c pre-work)",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.001837527353737922,
+    "accumulated_heat": 2.597267312776097e-05,
+    "reversal_timing": 1.9418195827902718e-05,
+    "profile": 3.893655417700641e-05,
+    "reversal_error_s": [
+     1.9418195827902718e-05,
+     1.3696466425017206e-05
+    ],
+    "curvature_cell": [
+     0.01851851851851852,
+     0.01607850040461661
+    ],
+    "max_switch_jump": 0.001627000818382962,
+    "min_positivity_margin": 0.20060018068374574,
+    "max_energy_residual": 2.899446633307379e-14
+   },
+   {
+    "grid": 128,
+    "dr": 0.0078125,
+    "source": "new (M18c pre-work)",
+    "checks": {
+     "flux": true,
+     "signs": true,
+     "reversal": true,
+     "integrated": true,
+     "energy": true,
+     "profile": true,
+     "sensible": true,
+     "bounded": true,
+     "positivity": true,
+     "crossing": true,
+     "topology": true
+    },
+    "pointwise_flux": 0.0015523061620755754,
+    "accumulated_heat": 1.2864483926677828e-05,
+    "reversal_timing": 9.711639054388321e-06,
+    "profile": 1.930250314001665e-05,
+    "reversal_error_s": [
+     9.711639054388321e-06,
+     7.16472219652875e-06
+    ],
+    "curvature_cell": [
+     0.013020833333333334,
+     0.011305195596996054
+    ],
+    "max_switch_jump": 0.001162687155132236,
+    "min_positivity_margin": 0.20046142069870465,
+    "max_energy_residual": 2.4973448466527118e-14
+   }
+  ]
+ },
+ "fits": {
+  "W1": {
+   "pointwise_flux": {
+    "order": 0.8498474643387808,
+    "stderr": 0.05487569855338522,
+    "ci95": [
+     0.6752085002276975,
+     1.024486428449864
+    ],
+    "r2": 0.9876461931652147,
+    "n": 5,
+    "h_range": [
+     0.0078125,
+     0.03125
+    ]
+   },
+   "accumulated_heat": {
+    "order": 2.0007673660214964,
+    "stderr": 0.0027923908293796705,
+    "ci95": [
+     1.991880732143629,
+     2.009653999899364
+    ],
+    "r2": 0.9999941564342797,
+    "n": 5,
+    "h_range": [
+     0.0078125,
+     0.03125
+    ]
+   },
+   "reversal_timing": {
+    "order": 1.986733259993767,
+    "stderr": 0.027504511836358297,
+    "ci95": [
+     1.8992016279215165,
+     2.0742648920660174
+    ],
+    "r2": 0.9994253540169478,
+    "n": 5,
+    "h_range": [
+     0.0078125,
+     0.03125
+    ]
+   },
+   "profile": {
+    "order": 1.9995195041273701,
+    "stderr": 0.0009202301151846199,
+    "ci95": [
+     1.99659092119729,
+     2.0024480870574504
+    ],
+    "r2": 0.9999993645775237,
+    "n": 5,
+    "h_range": [
+     0.0078125,
+     0.03125
+    ]
+   }
+  },
+  "W2": {
+   "pointwise_flux": {
+    "order": 1.1151647239987603,
+    "stderr": 0.13037591639753868,
+    "ci95": [
+     0.7002503705614358,
+     1.5300790774360848
+    ],
+    "r2": 0.9606100801997726,
+    "n": 5,
+    "h_range": [
+     0.0078125,
+     0.03125
+    ]
+   },
+   "accumulated_heat": {
+    "order": 2.009174550165699,
+    "stderr": 0.0039408149447478285,
+    "ci95": [
+     1.9966331182049795,
+     2.0217159821264183
+    ],
+    "r2": 0.9999884587462803,
+    "n": 5,
+    "h_range": [
+     0.0078125,
+     0.03125
+    ]
+   },
+   "reversal_timing": {
+    "order": 1.8761901913059815,
+    "stderr": 0.09297654652251242,
+    "ci95": [
+     1.5802973243473732,
+     2.17208305826459
+    ],
+    "r2": 0.9926864798683382,
+    "n": 5,
+    "h_range": [
+     0.0078125,
+     0.03125
+    ]
+   },
+   "profile": {
+    "order": 2.0261076428657323,
+    "stderr": 0.012674860554447527,
+    "ci95": [
+     1.9857705797242446,
+     2.06644470600722
+    ],
+    "r2": 0.9998826098600663,
+    "n": 5,
+    "h_range": [
+     0.0078125,
+     0.03125
+    ]
+   }
+  },
+  "W3": {
+   "pointwise_flux": {
+    "order": 0.8498474643387808,
+    "stderr": 0.05487569855338522,
+    "ci95": [
+     0.6752085002276975,
+     1.024486428449864
+    ],
+    "r2": 0.9876461931652147,
+    "n": 5,
+    "h_range": [
+     0.0078125,
+     0.03125
+    ]
+   },
+   "accumulated_heat": {
+    "order": 2.001526677046649,
+    "stderr": 0.0013959731334184152,
+    "ci95": [
+     1.9970840675059263,
+     2.005969286587372
+    ],
+    "r2": 0.9999985406751589,
+    "n": 5,
+    "h_range": [
+     0.0078125,
+     0.03125
+    ]
+   },
+   "reversal_timing": {
+    "order": 2.0052914139195477,
+    "stderr": 0.0077930380714339295,
+    "ci95": [
+     1.9804904887021775,
+     2.030092339136918
+    ],
+    "r2": 0.9999546935342563,
+    "n": 5,
+    "h_range": [
+     0.0078125,
+     0.03125
+    ]
+   },
+   "profile": {
+    "order": 2.004365787104087,
+    "stderr": 0.00430335700508672,
+    "ci95": [
+     1.9906705845029322,
+     2.0180609897052424
+    ],
+    "r2": 0.9999861714692463,
+    "n": 5,
+    "h_range": [
+     0.0078125,
+     0.03125
+    ]
+   }
+  }
+ },
+ "isolation": {
+  "32": {
+   "pointwise_flux": {
+    "W2_over_W1": 1.4223550454710316,
+    "W3_over_W1_forcing": 1.0,
+    "W2_over_W3_curvature": 1.4223550454710316
+   },
+   "accumulated_heat": {
+    "W2_over_W1": 0.6783399913876684,
+    "W3_over_W1_forcing": 0.8423718644309011,
+    "W2_over_W3_curvature": 0.8052737989367069
+   },
+   "reversal_timing": {
+    "W2_over_W1": 1.1294745211904802,
+    "W3_over_W1_forcing": 1.1463422140301849,
+    "W2_over_W3_curvature": 0.9852856392853202
+   },
+   "profile": {
+    "W2_over_W1": 1.8062955346577854,
+    "W3_over_W1_forcing": 0.9724279428771935,
+    "W2_over_W3_curvature": 1.8575109321862626
+   }
+  },
+  "45": {
+   "pointwise_flux": {
+    "W2_over_W1": 0.9840851206135769,
+    "W3_over_W1_forcing": 1.0,
+    "W2_over_W3_curvature": 0.9840851206135769
+   },
+   "accumulated_heat": {
+    "W2_over_W1": 0.6677202597733117,
+    "W3_over_W1_forcing": 0.8354091702455129,
+    "W2_over_W3_curvature": 0.7992733184591209
+   },
+   "reversal_timing": {
+    "W2_over_W1": 1.3340027579879568,
+    "W3_over_W1_forcing": 1.108232147706388,
+    "W2_over_W3_curvature": 1.2037214050763883
+   },
+   "profile": {
+    "W2_over_W1": 1.7403807972392045,
+    "W3_over_W1_forcing": 0.962958664607934,
+    "W2_over_W3_curvature": 1.807326587530936
+   }
+  },
+  "64": {
+   "pointwise_flux": {
+    "W2_over_W1": 0.8661872460439761,
+    "W3_over_W1_forcing": 1.0,
+    "W2_over_W3_curvature": 0.8661872460439761
+   },
+   "accumulated_heat": {
+    "W2_over_W1": 0.6693277088799754,
+    "W3_over_W1_forcing": 0.8431363159611135,
+    "W2_over_W3_curvature": 0.7938546783114081
+   },
+   "reversal_timing": {
+    "W2_over_W1": 1.2364280965789374,
+    "W3_over_W1_forcing": 1.0771166817197921,
+    "W2_over_W3_curvature": 1.1479054382527794
+   },
+   "profile": {
+    "W2_over_W1": 1.741952336304841,
+    "W3_over_W1_forcing": 0.962401081428817,
+    "W2_over_W3_curvature": 1.8100066281291713
+   }
+  },
+  "90": {
+   "pointwise_flux": {
+    "W2_over_W1": 0.9921652913443184,
+    "W3_over_W1_forcing": 1.0,
+    "W2_over_W3_curvature": 0.9921652913443184
+   },
+   "accumulated_heat": {
+    "W2_over_W1": 0.6699125176526369,
+    "W3_over_W1_forcing": 0.8384273003500456,
+    "W2_over_W3_curvature": 0.7990108592276833
+   },
+   "reversal_timing": {
+    "W2_over_W1": 1.462566219470214,
+    "W3_over_W1_forcing": 1.0656361764729845,
+    "W2_over_W3_curvature": 1.3724817641898932
+   },
+   "profile": {
+    "W2_over_W1": 1.7255448611074833,
+    "W3_over_W1_forcing": 0.9631395862338152,
+    "W2_over_W3_curvature": 1.7915833652471054
+   }
+  },
+  "128": {
+   "pointwise_flux": {
+    "W2_over_W1": 0.8940612232559725,
+    "W3_over_W1_forcing": 1.0,
+    "W2_over_W3_curvature": 0.8940612232559725
+   },
+   "accumulated_heat": {
+    "W2_over_W1": 0.6674063018964984,
+    "W3_over_W1_forcing": 0.839701512379239,
+    "W2_over_W3_curvature": 0.7948137428089734
+   },
+   "reversal_timing": {
+    "W2_over_W1": 1.3081504549540013,
+    "W3_over_W1_forcing": 1.1317171665461108,
+    "W2_over_W3_curvature": 1.1558987471634343
+   },
+   "profile": {
+    "W2_over_W1": 1.732097384725196,
+    "W3_over_W1_forcing": 0.9641728862046882,
+    "W2_over_W3_curvature": 1.7964593378510356
+   }
+  }
+ },
+ "all_checks_pass": true,
+ "cpu_seconds": 67.364796
+}
