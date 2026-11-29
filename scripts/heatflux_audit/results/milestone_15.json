@@ -17323,5 +17323,95 @@
   }
  ],
  "stage_C_pass": true,
- "stage_C_cpu": 111.89936300000001
+ "stage_C_cpu": 111.89936300000001,
+ "cpu_ledger": [
+  {
+   "item": "baseline_full_suite",
+   "cpu_seconds": 68.82,
+   "note": "113 passed, 3 strict xfail at 2bcbebd"
+  },
+  {
+   "item": "explore_neumann_recovery",
+   "cpu_seconds": 0.55,
+   "note": "reference-only development"
+  },
+  {
+   "item": "explore_screen_failed_brentq_rtol",
+   "cpu_seconds": 0.55,
+   "note": "failed run: brentq rtol below floor; tolerance fixed"
+  },
+  {
+   "item": "explore_wall_schedule_screen",
+   "cpu_seconds": 1.88,
+   "note": "reference-only A x period screen, documented in derivation"
+  },
+  {
+   "item": "dev_reference_qualification",
+   "cpu_seconds": 3.09,
+   "note": "reference-only, before protocol freeze"
+  },
+  {
+   "item": "smoke_and_timing_estimate",
+   "cpu_seconds": 0.93,
+   "note": "truncated 400-step runs, no comparison metrics"
+  },
+  {
+   "item": "m14_series_tail_review",
+   "cpu_seconds": 0.35,
+   "note": "M14 coefficient-norm tail for independent review"
+  },
+  {
+   "item": "stage_A",
+   "cpu_seconds": 3.05,
+   "note": "formal qualification"
+  },
+  {
+   "item": "stage_B",
+   "cpu_seconds": 53.11,
+   "note": "includes requalification and pilot"
+  },
+  {
+   "item": "stage_C",
+   "cpu_seconds": 112.33,
+   "note": "includes requalification and pilot"
+  },
+  {
+   "item": "m15_tests_development",
+   "cpu_seconds": 3.77,
+   "note": "new tests only"
+  },
+  {
+   "item": "final_full_suite",
+   "cpu_seconds": 72.95,
+   "note": "120 passed, 3 strict xfail"
+  }
+ ],
+ "cpu_total": 321.38,
+ "cpu_ceiling": 600,
+ "baseline": {
+  "passed": 113,
+  "xfailed": 3,
+  "cpu_seconds": 68.82,
+  "commit": "2bcbebd"
+ },
+ "final_regression": {
+  "passed": 120,
+  "xfailed": 3,
+  "cpu_seconds": 72.95,
+  "new_tests": [
+   "tests/test_forward_reference.py",
+   "tests/test_m15_coupled.py"
+  ],
+  "xfail": [
+   "test_heat_flux_closure.py::test_legacy_stefan_rate_matches_analytical_rate",
+   "test_heat_flux_closure.py::test_legacy_source_closes_constant_property_energy_budget",
+   "test_mirrored_stefan_2d.py::test_repeated_crossings_preserve_temperature_bounds"
+  ]
+ },
+ "decision": {
+  "recommendation": "GO",
+  "failed_criteria": [],
+  "unexecuted_stages": [],
+  "next_scope": "Matched-density planar robustness across material ratios and Stefan numbers with an independently solved forward reference, subject to approval"
+ }
 }
