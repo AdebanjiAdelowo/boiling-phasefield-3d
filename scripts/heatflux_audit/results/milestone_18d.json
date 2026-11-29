@@ -7396,5 +7396,58 @@
   "item_b_no_defect": false,
   "decision": "NO-GO"
  },
- "cpu_seconds": 340.602771
+ "cpu_seconds": 340.602771,
+ "cpu_ledger": [
+  {
+   "item": "readme_repro_phase0_baseline",
+   "cpu_seconds": 18.03,
+   "note": "worktree 2745546 case baseline t_end 40"
+  },
+  {
+   "item": "grid_threshold_scan",
+   "cpu_seconds": 0.3,
+   "note": ""
+  },
+  {
+   "item": "m18d_smoke",
+   "cpu_seconds": 2.5,
+   "note": ""
+  },
+  {
+   "item": "m18d_run",
+   "cpu_seconds": 341.47,
+   "note": ""
+  },
+  {
+   "item": "final_suite",
+   "cpu_seconds": 88.55,
+   "note": "149/3/1"
+  },
+  {
+   "item": "pushes_edits_estimate",
+   "cpu_seconds": 0.5,
+   "note": ""
+  }
+ ],
+ "cpu_total": 451.35,
+ "cpu_ceiling": 750,
+ "baseline": {
+  "source": "M18c final suite (archived)",
+  "passed": 145,
+  "xfailed": 3,
+  "warnings": 1
+ },
+ "final_regression": {
+  "passed": 149,
+  "xfailed": 3,
+  "warnings": 1,
+  "new_tests": [
+   "tests/test_m18d_threshold.py"
+  ]
+ },
+ "decision": {
+  "M18d": "NO-GO",
+  "reason": "threshold sweep classified as defect requiring a fix (A = 3.13 W1 N=66; 4.76 W2 N=74 > 3)",
+  "M19": "independent; protocol written, not executed; GO to execute subject to approval"
+ }
 }
