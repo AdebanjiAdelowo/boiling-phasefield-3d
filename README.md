@@ -290,7 +290,7 @@ result = run_3d(p, phi0)
    these has been generalised to `run_2d` / `run_3d`, and the dedicated solver is not evidence that they work:
    the library `energy.py` still uses the nested central-difference operator, a grid-point closure and a
    latent-heat source `S_t` that does not match Roccon Eq. 11, and an extruded Stefan problem run through
-   `run_2d(mode='heat_flux')` still fails (5.7 % at t = 28 s, 24 % at t = 40 s, with T undershoot to −0.97 K).
+   `run_2d(mode='heat_flux')` still fails (reconstructed: −25.5 % at t = 28 s, +23.6 % at t = 40 s, minimum temperature −39.0 K; see the Verification status table).
 
 3. **Periodic boundary conditions only.**
    The pressure FFT solver assumes periodicity on all boundaries. Wall-bounded
