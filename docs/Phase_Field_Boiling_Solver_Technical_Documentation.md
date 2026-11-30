@@ -2618,6 +2618,65 @@ below the boundedness bound ($\gamma_c<0.5$ for $\varepsilon^*=1.5$) a trace of 
 
 \newpage
 
+
+## The opt-in planar cut-cell route
+
+The general `run_2d(mode='heat_flux')` path still fails the Stefan benchmark with its default settings. A reconstruction of the extruded run gives $-25.5\,\%$ interface-position error at $t=28$ s, $+23.6\,\%$ at $t=40$ s and a minimum temperature of $-39.0$ K. A separate, opt-in route now reproduces the benchmark in a deliberately narrow setting. It is selected with
+
+```python
+from src.planar_heatflux import PlanarCutCellOptions, stefan_initial_state
+phi0, T0 = stefan_initial_state(p, t0)          # exact cell averages at age t0
+result = run_2d(p, phi0, T0=T0, planar_cutcell=PlanarCutCellOptions())
+```
+
+and leaves every default unchanged.
+
+**Method.** Each row of the grid is advanced independently, and the rows are required to be identical, so the physics is one-dimensional. Each step does the following:
+
+1. **Thermal update.** A conservative moving cut-cell operator (`src/two_sided_stefan.py`, built on `src/cutcell_stefan.py`) advances the sensible energy. Cut cells thinner than half a cell are merged with their neighbour. A Dirichlet conductance to the saturated interface supplies a single interface flux $q_\Gamma=2k\theta_\Gamma/V$, which drives both the latent heat and the phase source. The hot wall is a Dirichlet face at $x=0$, and the liquid is held at $T_{\text{sat}}$ out to $x=L_x$.
+2. **Phase update.** The phase field follows the conservative Allen–Cahn update `phase_rhs_1d`, with zero flux at both ends, and a normalised logistic source $\propto\phi(1-\phi)$ whose integral equals the computed rate $\dot s=q_\Gamma/(\rho_v h_{lv})$.
+3. **Coupling.** The thermal interface position is the phase-mass front $s=\Delta x\sum_i\phi_i$.
+
+The grid-point closure, the volumetric latent source $S_T$ and the periodic wrap are not used, and nothing is clipped or rescaled.
+
+**Input convention.** `phi0` and `T0` are cell averages on $[i\Delta x,(i+1)\Delta x]$. Fields sampled at the nodes $x=i\Delta x$ put the front about half a cell ahead, which gives about $3\,\%$ front error at $t=28$ s for $N_x=200$.
+
+**Scope.** The route is verified only for:
+
+- a planar interface, laterally uniform
+- a superheated vapour against saturated liquid
+- matched densities, no flow and no surface tension
+- the Roccon §3.2 property set ($\text{St}=0.2$)
+- one mobility, $\gamma=0.1$ m/s
+
+The route refuses unequal densities, nonzero velocity, surface tension and non-uniform rows.
+
+**Results.** The runs use $L_x=0.2$ m, $N_y=4$ and $\Delta t=5\times10^{-4}(\Delta x/1\text{ mm})^2$ s, starting at $t_0=24.7$ s.
+
+| $N_x$ | $\Delta x$ (mm) | Front max error (m) | Wall heat | Latent | Sensible |
+|---:|---:|---:|---:|---:|---:|
+| 100 | 2.000 | $1.33\times10^{-6}$ | $1.44\times10^{-4}$ | $2.84\times10^{-4}$ | $1.27\times10^{-3}$ |
+| 141 | 1.418 | $6.45\times10^{-7}$ | $7.28\times10^{-5}$ | $1.44\times10^{-4}$ | $6.47\times10^{-4}$ |
+| 200 | 1.000 | $3.17\times10^{-7}$ | $3.64\times10^{-5}$ | $7.64\times10^{-5}$ | $3.70\times10^{-4}$ |
+| 283 | 0.707 | $1.57\times10^{-7}$ | $1.80\times10^{-5}$ | $3.77\times10^{-5}$ | $1.82\times10^{-4}$ |
+| 400 | 0.500 | $7.56\times10^{-8}$ | $9.00\times10^{-6}$ | $1.79\times10^{-5}$ | $8.12\times10^{-5}$ |
+
+The heat errors are relative errors at $t=40$ s. The fitted orders are 2.06 (front), 2.00 (wall heat), 1.98 (latent) and 1.95 (sensible).
+
+**Checks on every run.**
+
+- The minimum temperature never fell below $T_{\text{sat}}$.
+- Energy and phase mass closed to round-off.
+- The front never reversed.
+
+**Comparison with the default path.** With the parameters of the failing default-path case ($N_x=200$, $\Delta t=5\times10^{-4}$ s, $\gamma=0.1$ m/s), the front error is $+0.0012\,\%$ at $t=28$ s and $+0.0016\,\%$ at $t=40$ s.
+
+**Open points.**
+
+- **Pointwise flux.** The convergence order of the pointwise interface flux is an unresolved diagnostic. The peak error is set by short transients at initialisation and at cell regroupings, and it does not refine cleanly, while all accumulated quantities converge at second order.
+- **Regrouping near reversals.** The same regrouping rule showed a bounded local amplification of the flux error at interface reversals in radially symmetric tests (known defect KD-1, documented on the research branch). The verified planar benchmark has no reversals.
+- **Out of scope.** Curved interfaces, unequal-density phase change, pressure-projection compatibility and 3D heat-flux boiling remain outside the verified scope.
+
 # Limitations
 
 This section consolidates the known limitations, combining those documented in the

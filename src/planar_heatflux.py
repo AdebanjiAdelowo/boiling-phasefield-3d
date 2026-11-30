@@ -11,14 +11,21 @@ normalised logistic source driven by the computed interface flux jump. The therm
 each row follows its phase-mass front s = dx * sum(phi). The legacy grid-point closure, the
 legacy latent source S_t and the periodic wrap are not used. Nothing is clipped or rescaled.
 
+Input contract: phi0 and T0 must be CELL AVERAGES on the cells [i dx, (i+1) dx], with T0 equal to
+T_sat beyond the vapour front; the initial front is s0 = dx * sum(phi0). Use `stefan_initial_state`
+to build the exact cell-averaged similarity state. Pitfall: node-sampled fields at x = i dx (for
+example 0.5 (1 - tanh((x - delta)/(2 eps))) and the similarity temperature evaluated at the nodes)
+read as cell averages put the front about half a cell ahead, roughly a 3 % front error at t = 28 s
+for Nx = 200 in the Roccon (2025) Sec. 3.2 benchmark.
+
 Temperatures are full-cell averages (T_sat in liquid cells), as in the M4 representation.
 """
 from dataclasses import dataclass
 
 import numpy as np
 
-from .cutcell_stefan import source_kernel
-from .stefan1d import phase_rhs_1d
+from .cutcell_stefan import similarity_cell_averages, source_kernel
+from .stefan1d import StefanReference, phase_rhs_1d
 from .two_sided_stefan import TwoSidedStefan1D
 
 
@@ -26,6 +33,30 @@ from .two_sided_stefan import TwoSidedStefan1D
 class PlanarCutCellOptions:
     gamma: float | None = None          # Allen-Cahn mobility [m/s]; None uses SimParams.gamma
     record_times: tuple = ()            # elapsed times [s] at which to record diagnostics
+
+
+def stefan_initial_state(p, t0):
+    """Exact cell-averaged initial state (phi0, T0) of the planar one-phase Stefan problem at age t0.
+
+    Uses StefanReference(p): T0 = T_sat + exact full-cell averages of the similarity superheat, and
+    phi0 = cell averages of the logistic 1 / (1 + exp((x - c) / eps)), with c chosen by bisection so
+    that dx * sum(phi0) equals delta(t0). Both are repeated over the p.Ny identical rows.
+    """
+    ref = StefanReference(p)
+    nx, dx = p.Nx, p.dx
+    d0 = float(ref.delta(t0))
+    faces = dx * np.arange(nx + 1)
+
+    def averages(c):
+        return np.diff(-p.eps * np.logaddexp(0, (c - faces) / p.eps)) / dx
+
+    lo, hi = d0 - 5 * dx, d0 + 5 * dx
+    for _ in range(200):
+        c = (lo + hi) / 2
+        lo, hi = (c, hi) if dx * averages(c).sum() < d0 else (lo, c)
+    phi = averages((lo + hi) / 2)
+    T = p.T_sat + similarity_cell_averages(ref, dx, nx, t0)
+    return np.repeat(phi[None, :], p.Ny, axis=0), np.repeat(T[None, :], p.Ny, axis=0)
 
 
 def _validate(p, phi0, ux0, uy0, T0, superheated_phase):

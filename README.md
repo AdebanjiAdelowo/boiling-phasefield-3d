@@ -177,9 +177,10 @@ experimental data, which has not been done here); **failed/unresolved**.
 |---|---|---|
 | Bubble growth at prescribed vaporisation rate | 2-D | Agrees with R(t) = R₀ + (ṁ/ρᵥ)t and the error **decreases systematically under grid refinement** (final-radius error 10.4, 2.8, 1.0 % at N = 32, 64, 128). The previously documented *second-order* rate is **not currently reproduced and is under re-evaluation**; no order is claimed (docs Section 11.1, "Re-evaluation"). The 2-D bubble path is unchanged by this work (bit-identical, protected by a golden-value test) |
 | Stefan problem, matched densities, one superheated phase (St = 0.2) | 1-D, **dedicated solver** `src/stefan1d.py` | The dedicated 1-D Stefan solver reproduces the analytical benchmark with first-order spatial convergence, reaching 0.079 % interface-position error at Δx = 0.125 mm and t = 250 s (1.14, 0.61, 0.32, 0.16, 0.08 % for Δx = 2 → 0.125 mm). Mass and energy budget diagnostics verified. The analytic reference was itself verified independently. Matched densities only |
-| **General multiphase heat-flux pathway** (`run_2d(mode='heat_flux')` with default settings, library `energy.py`) | 2-D | **Not verified: does not reproduce the analytical Stefan benchmark.** The Phase 0 reconstruction of an extruded Stefan run gives −25.5 % front error at t = 28 s, +23.7 % at 40 s, a minimum temperature of −39 K and a fragmented interface ([Phase 0 audit](docs/audit/PHASEFIELD_CONTINUATION_BASELINE.md) §5.2). Earlier quoted figures of 5.7 %, 24 % and −0.97 K could not be reproduced. The legacy closure and latent source remain encoded as strict expected test failures |
+| **General multiphase heat-flux pathway** (`run_2d(mode='heat_flux')`, library `energy.py`) | 2-D | **Not verified: does not reproduce the analytical Stefan benchmark.** `src/stefan1d.py` does not resolve its issues. A reconstructed extruded-Stefan run through `run_2d(mode='heat_flux')` with default settings gives −25.5 % interface-position error at t = 28 s, +23.6 % at t = 40 s, and a minimum temperature of −39.0 K. These values come from the library code at commit `f04b458` (the `src/` of this branch) driven by [`scripts/heatflux_audit/extruded_stefan.py` at commit `2745546`](https://github.com/AdebanjiAdelowo/boiling-phasefield-3d/blob/2745546/scripts/heatflux_audit/extruded_stefan.py). That script is on the `research/heat-flux-closure` branch, not on `main`. It was run with `python scripts/heatflux_audit/extruded_stefan.py --t-end 40` (case `baseline`: N = 200, Lx = 0.2 m, Ny = 4, Δt = 5×10⁻⁴ s, start from the similarity solution at t₀ = 24.7 s, other `SimParams` defaults including γ = 0.1 m/s). The figures previously quoted here (5.7 % at t = 28 s, 24 % at t = 40 s, −0.97 K) could not be reproduced, because no script or configuration for them was recorded |
 | Conservative cut-cell thermal operator, one-sided, coupled to the phase field (opt-in `thermal_operator="cutcell"`) | planar, transversely uniform 2-D grid | **Verified for the matched-density one-phase Stefan benchmark (St = 0.2).** Energy conserved to round-off with no temperature undershoot over repeated cell crossings; latent, sensible and wall heat within 0.0035 %, 0.032 % and 0.0003 % at 0.5 mm over 5 s ([M4](docs/audit/MILESTONE_4_REPORT.md) to [M9](docs/audit/MILESTONE_9_REPORT.md)) |
 | Two-sided cut-cell thermal operator (`src/two_sided_stefan.py`) with phase-field coupling through the audit driver in `scripts/heatflux_audit/` | 1-D planar | **Verified for matched-density planar two-phase Stefan problems** against analytical (Neumann, travelling-wave), inversely constructed and independently solved forward references: advancing, solidifying, and up to six emerging reversals over 3.1 s, for the tested material and Stefan-number configurations only. Accumulated heat, front position and reversal timing refine at about second order on these benchmarks; instantaneous interface flux peaks are first order ([summary](docs/audit/PLANAR_STEFAN_VERIFICATION_SUMMARY.md)) |
+| Opt-in planar cut-cell route (`run_2d(..., planar_cutcell=PlanarCutCellOptions())`, `src/planar_heatflux.py`) | 2-D grid, laterally uniform (rows identical, so effectively 1-D physics through `run_2d`) | **Verified against the analytical Stefan benchmark in this scope only:** planar, laterally uniform, vapour superheated with saturated liquid, matched densities, no flow, no surface tension, one property set (Roccon §3.2, St = 0.2) and one mobility (γ = 0.1 m/s). Front position, wall heat, latent heat and sensible heat converge at second order on 5 grids (Δx = 2 to 0.5 mm), and the temperature bound holds exactly (no value below T_sat). With the parameters of the default-path case above (N = 200, Δt = 5×10⁻⁴ s, t₀ = 24.7 s), the front error is about 0.001 % at t = 28 s and at t = 40 s, against −25.5 % and +23.6 % on the default path. Inputs must be cell averages; `stefan_initial_state` builds them, and node-sampled fields put the front about half a cell ahead (about 3 % at t = 28 s). This route does not verify the general 2-D heat-flux pathway |
 | Spherical bubble, prescribed vaporisation rate | 3-D | **3-D solver verified, not physically validated.** Verified: Poisson manufactured-solution convergence, projection convergence, phase-mass identity, and 2-D/3-D extruded consistency along all three axes (which found and fixed missing 3-D variable-viscosity terms). A sphere-volume consistency check (≈ 0.1 %) is flat in N and is **not** a convergence result. No physical 3-D boiling benchmark has been run |
 | 3-D heat-flux mode | 3-D | Not implemented (`run_3d` raises `NotImplementedError`) |
 
@@ -243,7 +244,7 @@ python examples/stefan_1d.py
 pytest tests/ -v
 ```
 
-Runs in about one and a half minutes. Expected result: 126 passed and 3 strict expected failures. The expected failures encode defects of the legacy heat-flux path that remain unresolved.
+Runs in about one and a half minutes. Expected result: 164 passed and 3 strict expected failures. The expected failures encode defects of the legacy heat-flux path that remain unresolved.
 
 ---
 
@@ -294,8 +295,8 @@ result = run_3d(p, phi0)
    these has been generalised to `run_2d` / `run_3d`, and the dedicated solver is not evidence that they work:
    the library `energy.py` still uses the nested central-difference operator, a grid-point closure and a
    latent-heat source `S_t` that does not match Roccon Eq. 11, and an extruded Stefan problem run through
-   `run_2d(mode='heat_flux')` still fails (Phase 0 reconstruction: −25.5 % at t = 28 s, +23.7 % at t = 40 s,
-   minimum T −39 K). The verified planar cut-cell operator is a separate, opt-in sharp-interface discretisation.
+   `run_2d(mode='heat_flux')` still fails (reconstructed: −25.5 % at t = 28 s, +23.6 % at t = 40 s,
+   minimum temperature −39.0 K). The verified planar cut-cell operator is a separate, opt-in sharp-interface discretisation.
    It matches Roccon's diffuse-interface thermal equations only through integrated mass and energy identities,
    and it has been verified only for matched-density planar problems ([limitations](docs/audit/PLANAR_VERIFICATION_LIMITATIONS.md)).
 
@@ -333,6 +334,13 @@ result = run_3d(p, phi0)
 
 8. **First-order accuracy, matched densities.** The Stefan solver converges at first order in Δx
    (staircase saturation clamp, explicit Euler), and has only been run with ρᵥ = ρₗ.
+
+9. **Known defect KD-1 (cut-cell regrouping near interface reversals).** In radially symmetric test runs on the
+   research branch, the cut-cell regrouping rule amplified the local net interface-flux error by up to 4.8 times
+   when the interface reversed with two regroupings inside the reversal window (absolute error at most
+   2.4×10⁻⁴ W/(m·rad)); integrated quantities were unaffected. The planar route uses the same regrouping rule, but
+   its verified benchmark front only advances. See
+   [KNOWN_DEFECTS.md at commit `1c47aeb`](https://github.com/AdebanjiAdelowo/boiling-phasefield-3d/blob/1c47aeb829791a14e0c79dddcf60312c5e380e6d/docs/audit/KNOWN_DEFECTS.md).
 
 ---
 
