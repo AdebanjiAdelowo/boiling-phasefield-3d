@@ -215,3 +215,47 @@ Before each stage, I check free disk space and memory pressure. I project each s
 - **Report:** `docs/audit/MILESTONE_20_REPORT.md`, with the stage outcome, every gate value, regrouping logs, CPU used and the F1 finding.
 - **Stage 2 only:** `src/open_projection.py` and its tests.
 - **README:** no changes in M20.
+
+---
+
+## Amendment A (committed before any Stage 1 run; supersedes the sections above where they conflict)
+
+**A0. Status.**
+
+- **Stage 1 is approved; Stage 2 is on hold.**
+- **F1 is resolved as a defect: [KD-2](KNOWN_DEFECTS.md).**
+  - The existing projection implements Roccon's Eq. 3 verbatim. Integrated across a planar interface, Eq. 3 gives the jump of $\rho u$ as $\dot m''(1-r)$. That is correct when vapour leaves the domain (Roccon §3.1) and short by a factor $\rho_l/\rho_v$ when liquid is displaced (Roccon §3.2 and M20).
+  - The diagnostic at $r=0.1$ gives an Eq. 3 integral of $0.0990$ of the exact value, and a projected $u_l$ of $0.0861$ of the exact value.
+- **Mapping for M20.** $\dot m''=\rho_v\dot s$ (vapour at rest); $\dot m'''=\dot m''\,w/(\Delta x\sum w)$, the M19 normalised kernel; the volume source is $S_V=\dot m'''(1/\rho_v-1/\rho_l)$. Stage 1 does not use `flow.py` at all.
+
+**A1 (item 2a). Prescribed liquid velocity inside the diffuse interface: the kernel profile, not a sharp step.**
+
+- **Definition.** On x-faces $f=0,\dots,N_x$, $u_f=U(t^n)\,C_f$ with $C_f=\sum_{i<f}w_i/\sum_iw_i$ and $U(t)=(1-r)\,\dot s_{\text{exact}}(t)$ (Roccon Eq. 28). Here $w=\phi(1-\phi)$ is the same pre-update kernel that carries the phase source in that step and row. Hence $C_0=0$ (vapour wall), $C_{N_x}=1$ (outlet), and the discrete divergence $(u_{f+1}-u_f)/\Delta x=U\,w_i/(\Delta x\sum w)$ is exactly $S_V$ evaluated with the exact rate.
+- **Why this profile.**
+  - (i) It satisfies the volume constraint $\nabla\cdot\mathbf u=S_V$ cell by cell, which KD-2 identifies as the correct form for liquid displacement. It is **not** consistent with Eq. 3's $\nabla\cdot(\rho\mathbf u)$, which is the defect.
+  - (ii) For laterally uniform rows, it is exactly what the Stage 2 MAC projection would produce from the same source. So Stage 1 isolates the advective effect of the very field Stage 2 will compute.
+  - (iii) A sharp step at the cut-cell front $s$ would put the whole divergence in one face. No diffuse source or projection can produce that, and it would advect half of the profile at $U$ and half at 0. That is a modelling artefact, not a property of the physics.
+- **Velocity in the vapour tail.** On the vapour side, $u$ is small but not zero ($\propto$ the kernel tail). The thermal operator ignores velocity (conduction only), so this affects only $\phi$. $\max|u|$ for $x<s-6\varepsilon$ is reported.
+- **Gate D3 refers to this choice.** The distortion it bounds is the response of the conservative Allen–Cahn profile to a velocity that rises from about 0 to $U$ across the kernel width, a few $\varepsilon$. That is the basis of the $\tfrac14U/\gamma$ estimate. The bound $\Delta D\le U_{\max}/\gamma$ is unchanged. No sharp-step run is made.
+
+**A2 (item 2b). Which front the gates use, and why D2 is compatible with distortion.**
+
+- **The gated front is the phase-mass front $s=\Delta x\sum\phi$ of row 0.** It is also the cut-cell thermal front: the route moves the thermal geometry to $s$ every step, so the two are the same number. The $\phi=\tfrac12$ (half-height) crossing is **reported only**; its offset from $s$ is part of the D3 diagnostics.
+- **Why $s$ and the temperatures do not depend on the distortion.**
+  - Per step, $s^{n+1}=s^n+\Delta t\,\dot s^n$ plus round-off: the advection telescopes (wall flux 0, outlet flux at most $2\times10^{-27}$), and the source is normalised, $\Delta x\sum\dot m'''=\rho_v\dot s$, for any $\phi$ shape.
+  - $\dot s^n$ comes from the thermal pre-step, which uses only the sensible energies and $s$.
+  - So distortion changes where in $\phi$ the vapour sits, but not how much there is. The thermal state is a function of the $s$ history alone.
+- **D2 is therefore stated on $s$, the thermal state and the regrouping log only.** $\phi$, $w$ and the half-height front are excluded, because they do depend on $r$ through the distortion. Its primary and fallback rules are unchanged.
+
+**A3. Execution order (replaces §3.4 and §7 where they conflict).**
+
+1. **D1 first.** Run $r=1$ on all five grids with the M20 harness. Then:
+   - (a) Every stored M19 refinement metric in `results/milestone_19.json` must be reproduced with exact float equality. That covers front, wall, latent and sensible errors, pointwise and RMS flux, temperature extremes, energy, impulse and mass residuals, and the full regrouping log.
+   - (b) At $N_x\in\{100,141\}$, the final $\phi$ and $T$ arrays and the front trace must be bitwise equal to a fresh `run_2d(..., planar_cutcell=...)`.
+   - **Stop immediately if D1 fails.**
+2. **R1–R4**, the reference qualification.
+3. **A 400-step pilot** at $N_x=400$, $r=10^{-3}$. Projection with $1.5\times$ headroom plus a 110 s suite reserve must fit the 900 s ceiling.
+4. **$r=0.1$ and $r=10^{-3}$** on all five grids, with gates T1–T12 and D2–D3.
+5. New tests and the full suite.
+
+**A4. CPU accounting.** The F1 diagnostic used 0.3 CPU s and is outside the Stage 1 ceiling. The Stage 1 ceiling of 900 CPU s covers steps 1–5. If a step's own cost exceeds the remaining ceiling, the stage stops and is left PENDING with the exact command.
