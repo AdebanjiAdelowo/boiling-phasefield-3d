@@ -4,12 +4,15 @@
 
 Protocol: [MILESTONE_20_PROTOCOL.md](MILESTONE_20_PROTOCOL.md), Amendment A. Harness: `scripts/heatflux_audit/m20.py`. Results: `scripts/heatflux_audit/results/milestone_20_stage1.json`.
 
-## F1 (resolved before Stage 1): known defect KD-2
+## F1 (resolved before Stage 1): known limitation KD-2 (wording revised after review)
 
-- The existing projection implements Roccon's Eq. 3, $\nabla\cdot(\rho\mathbf u)=\dot m'''(1-\rho_v/\rho_l)$, verbatim.
-- Integrated across a planar interface, it is correct when vapour leaves the domain (Roccon §3.1). It is short by a factor $\rho_l/\rho_v$ when liquid is displaced, which is the case in Roccon §3.2 and in M20.
-- The diagnostic at $r=0.1$ gives an Eq. 3 integral of 0.0990 of the exact value and a projected $u_l$ of 0.0861 of the exact value. The domain integral of the projected divergence is 0 (zero mode removed).
-- The details, and the classification of which README claims are affected, are in [KNOWN_DEFECTS.md](KNOWN_DEFECTS.md#kd-2-expansion-source-scaling-of-the-existing-projection-f1-m20).
+- **What the code does.** It applies Roccon's Eq. 3, $\nabla\cdot(\rho\mathbf u)=\dot m'''(1-\rho_v/\rho_l)$, in a momentum projection, with $\dot m'''$ normalised to the surface rate.
+- **Derivation.** Integrated across a planar interface, $\nabla\cdot(\rho\mathbf u)$ gives the jump $[\rho u]$:
+  - when vapour is displaced through the boundary, the jump is $\dot m''(1-r)$, which the source matches;
+  - when liquid is displaced through an outlet, the jump is $\dot m''(1-r)/r$, so the source is short by a factor $\rho_l/\rho_v$. This is the M20 case.
+- **This is a limitation of this code's use of the equation.** The paper's own §3.2 setup may differ: whether the flow was solved, the densities, the frame, or the boundary treatment. That has not been determined.
+- **Diagnostic** at $r=0.1$ with the existing code: the source integral is 0.0990 of the exact jump, the projected $u_l$ is 0.0861 of exact, and the domain integral of the projected divergence is 0 (zero mode removed).
+- **Details** are in [KNOWN_DEFECTS.md](KNOWN_DEFECTS.md), KD-2, together with which README claims exercise the scaling.
 
 ## Stage 1 gate table (execution order A3)
 

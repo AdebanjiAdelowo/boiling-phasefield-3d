@@ -63,8 +63,11 @@ def logistic_averages(p, s):
     return averages((lo + hi) / 2)
 
 
-def run(p, phi0, T0f, ref, record_times):
-    """The M19 route loop plus prescribed-velocity advection (Amendment A1)."""
+def run(p, phi0, T0f, ref, record_times, outlet_flux=True):
+    """The M19 route loop plus prescribed-velocity advection (Amendment A1).
+
+    `outlet_flux=False` zeroes the phase flux through the outlet face; it is used only by the
+    labelled D2-cause diagnostic (m20_diag.py), never by a gated run (Amendment B keeps the flux)."""
     ratio = p.rho_v / p.rho_l
     ny, nx = phi0.shape
     dx, dt = p.dx, p.dt
@@ -100,6 +103,8 @@ def run(p, phi0, T0f, ref, record_times):
     liquid_nonzero = None
     u_tail = 0.0
     max_energy = max_mass = max_impulse = 0.0
+    max_energy_B = max_impulse_B = 0.0           # Amendment B: outlet latent outflow booked
+    trace_out = np.zeros(n_steps + 1)
     for step in range(n_steps):
         Uvel = float(speeds[step])
         for r in range(ny):
@@ -113,7 +118,7 @@ def run(p, phi0, T0f, ref, record_times):
                 F = np.empty(nx + 1)
                 F[0] = 0.0
                 F[1:-1] = 0.5 * (phi[r][:-1] + phi[r][1:]) * uf[1:-1]
-                F[-1] = phi[r][-1] * uf[-1]
+                F[-1] = phi[r][-1] * uf[-1] if outlet_flux else 0.0
                 rhs = rhs - (F[1:] - F[:-1]) / dx
                 outflow[r] += dt * F[-1]
                 if r == 0:
@@ -148,6 +153,9 @@ def run(p, phi0, T0f, ref, record_times):
         max_energy = max(max_energy, float(np.max(np.abs(energy))))
         max_mass = max(max_mass, float(np.max(np.abs(dx * (phi.sum(axis=1) - m0) - injected + outflow))))
         max_impulse = max(max_impulse, float(np.max(np.abs(impulse))))
+        max_energy_B = max(max_energy_B, float(np.max(np.abs(energy + latent * outflow))))
+        max_impulse_B = max(max_impulse_B, float(np.max(np.abs(impulse + latent * outflow))))
+        trace_out[step + 1] = outflow[0]
         if step + 1 in record:
             crossings = [int(np.count_nonzero(np.diff(row >= 0.5))) for row in phi]
             i = int(np.flatnonzero(np.diff(phi[0] >= 0.5))[0]) if crossings[0] == 1 else None
@@ -160,6 +168,7 @@ def run(p, phi0, T0f, ref, record_times):
                                 sensible=float(E[0].sum() - E0[0].sum()), tmin=tmin, tmax=tmax,
                                 distortion=float(np.max(np.abs(phi[0] - logistic_averages(p, float(s[0]))))),
                                 phi_min=float(phi.min()), phi_max=float(phi.max()),
+                                far_phi=float(np.max(phi[0][(np.arange(nx) + 0.5) * dx >= s[0] + 20 * p.eps], initial=0.0)),
                                 E_row0=E[0].copy()))
     T = p.T_sat + E[:, 0, :] / (cap[0] * dx)
     diag = dict(steps=n_steps, gamma=gamma, records=records, regroupings=regroup, reversals=reversals,
@@ -169,7 +178,8 @@ def run(p, phi0, T0f, ref, record_times):
                 rows_identical=bool(np.all(phi == phi[:1]) and np.all(E == E[:1])),
                 trace_interface_flux=trace_q, trace_front=trace_s, initial_front=float(s0[0]),
                 liquid_nonzero=liquid_nonzero, outlet_phase_outflow=float(outflow[0]), u_max=float(np.max(speeds)),
-                u_vapour_tail_max=u_tail)
+                u_vapour_tail_max=u_tail, max_energy_residual_B=max_energy_B, max_impulse_B=max_impulse_B,
+                trace_outflow=trace_out)
     return dict(phi=phi, T=T, planar_cutcell=diag)
 
 
@@ -296,22 +306,59 @@ def d2(p, ref, a, b, front_err):
                 pass_=bool(primary or fallback))
 
 
+
+# ------------------------------------------------------- Amendment B (written after the Stage 1 stop)
+def thermal_exact_B(p, ref, res, met):
+    """T1' with the outlet latent outflow booked; the unbooked residuals move to met['unbooked']."""
+    ex = thermal_exact(p, ref, res, met)
+    d = res["planar_cutcell"]
+    n = d["steps"]
+    latent = p.rho_v * p.h_lv
+    o_max = float(np.max(d["trace_outflow"]))
+    X = d["energy_scale"] + latent * o_max
+    met["unbooked"] = dict(energy=ex.pop("energy"), impulse=ex.pop("impulse"),
+                           max_energy_residual=d["max_energy_residual"], max_impulse=d["max_impulse"])
+    met["booked"] = dict(max_energy_residual_B=d["max_energy_residual_B"], max_impulse_B=d["max_impulse_B"],
+                         bound=4 * n * U * X, outflow_final=float(d["trace_outflow"][-1]))
+    ex["energy_B"] = bool(d["max_energy_residual_B"] <= 4 * n * U * X)
+    ex["impulse_B"] = bool(d["max_impulse_B"] <= 4 * n * U * X)
+    return ex
+
+
+def d2_B(p, ref, a, b, front_err):
+    """D2': the front compared after adding back the outlet outflow; T bound widened by 2 G0 max|ds|."""
+    g = d2(p, ref, a, b, front_err)
+    da, db = a["planar_cutcell"], b["planar_cutcell"]
+    ds = db["trace_front"] - da["trace_front"]
+    g["max_front_diff_plus_outflow"] = float(np.max(np.abs(ds + db["trace_outflow"])))
+    G0 = p.rho_v * p.h_lv * float(ref.speed(T0)) / p.k_v
+    g["G0"] = G0
+    g["bound_T"] = g["bound_T"] + 2 * G0 * float(np.max(np.abs(ds)))
+    g["primary"] = bool(g["same_regroup_steps"] and g["max_front_diff_plus_outflow"] <= g["bound_s"]
+                        and g["max_T_diff"] <= g["bound_T"])
+    g["pass_"] = bool(g["primary"] or g["fallback"])
+    return g
+
+
 def distortion(a, b):
     ra, rb = a["planar_cutcell"]["records"], b["planar_cutcell"]["records"]
     return float(max(abs(x["distortion"] - y["distortion"]) for x, y in zip(ra, rb)))
 
 
-def main(cap):
+def main(cap, amendment="A"):
+    exact_fn = thermal_exact_B if amendment == "B" else thermal_exact
+    d2_fn = d2_B if amendment == "B" else d2
+    out_path = OUT.with_name("milestone_20_stage1prime.json") if amendment == "B" else OUT
     start = process_time()
     signal.signal(signal.SIGPROF, lambda *_: (_ for _ in ()).throw(TimeoutError("CPU ceiling reached")))
     signal.setitimer(signal.ITIMER_PROF, cap)
-    data = dict(provenance=provenance(), protocol="MILESTONE_20_PROTOCOL.md Amendment A, Stage 1",
+    data = dict(provenance=provenance(), protocol=f"MILESTONE_20_PROTOCOL.md Amendment {amendment}, Stage 1{chr(8242) if amendment == 'B' else ''}",
                 grids=GRIDS, ratios=list(RHO_L), cpu_ceiling=cap, ledger=[])
 
     def save():
-        tmp = OUT.with_suffix(".tmp")
+        tmp = out_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(data, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)) + "\n")
-        os.replace(tmp, OUT)
+        os.replace(tmp, out_path)
 
     def ledger(item, t0):
         data["ledger"].append(dict(item=item, cpu_seconds=process_time() - t0))
@@ -344,7 +391,7 @@ def main(cap):
                                                and np.array_equal(dd["trace_interface_flux"],
                                                                   res["planar_cutcell"]["trace_interface_flux"]))
                 g["pass"] = bool(not diff and g.get("arrays_bitwise", True))
-                met["exact_checks"] = thermal_exact(p, ref, res, met)       # T8 added after the D1 comparison
+                met["exact_checks"] = exact_fn(p, ref, res, met)           # T8 (and B) added after the D1 comparison
                 d1["grids"][str(nx)] = g
                 data["D1"] = d1
                 save()
@@ -387,7 +434,8 @@ def main(cap):
                 for nx in GRIDS:
                     p, ref, phi0, T0f, res = case(nx, ratio)
                     met = m19.metrics(p, ref, res)
-                    met["exact_checks"] = thermal_exact(p, ref, res, met)
+                    met["exact_checks"] = exact_fn(p, ref, res, met)
+                    met["far_phi_max"] = max(r["far_phi"] for r in res["planar_cutcell"]["records"])
                     d = res["planar_cutcell"]
                     met["u_max"], met["u_vapour_tail_max"] = d["u_max"], d["u_vapour_tail_max"]
                     met["outlet_phase_outflow"] = d["outlet_phase_outflow"]
@@ -396,7 +444,7 @@ def main(cap):
                     met["half_height_offset_max"] = max(abs(r["half_height"] - r["front"]) for r in d["records"]
                                                         if r["half_height"] is not None)
                     base = runs[(nx, 1.0)]
-                    gate = d2(p, ref, base[2], res, met["front"])
+                    gate = d2_fn(p, ref, base[2], res, met["front"])
                     dD = distortion(base[2], res)
                     rows[ratio].append(met)
                     runs[(nx, ratio)] = (p, ref, None, met)
@@ -450,6 +498,8 @@ def main(cap):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--cpu-cap", type=float, required=True)
-    d = main(ap.parse_args().cpu_cap)
+    ap.add_argument("--amendment", choices=("A", "B"), default="A")
+    a = ap.parse_args()
+    d = main(a.cpu_cap, a.amendment)
     print(json.dumps({k: d.get(k) for k in ("D1", "pilot", "gate_summary", "decision_runs", "stopped", "cpu_seconds",
                                             "warnings")}, indent=1, default=str))

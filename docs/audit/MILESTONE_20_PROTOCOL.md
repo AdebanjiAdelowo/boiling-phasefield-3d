@@ -259,3 +259,46 @@ Before each stage, I check free disk space and memory pressure. I project each s
 5. New tests and the full suite.
 
 **A4. CPU accounting.** The F1 diagnostic used 0.3 CPU s and is outside the Stage 1 ceiling. The Stage 1 ceiling of 900 CPU s covers steps 1–5. If a step's own cost exceeds the remaining ceiling, the stage stops and is left PENDING with the exact command.
+
+---
+
+## Amendment B (WRITTEN AFTER THE STAGE 1 FAILURE; committed before any Stage 1′ run)
+
+**B0. Status and provenance.**
+
+- This amendment was written after Stage 1 stopped (§7.3), with knowledge of its values:
+  - at $r=0.1$, $N_x=100$: energy residual $1.672\times10^{-9}$ and impulse $1.671\times10^{-9}$ J/m²;
+  - D2 temperature difference $5.9\times10^{-11}$ K against a bound of $3.4\times10^{-11}$ K.
+- **Stage 1 remains NO-GO as recorded and is not re-scored.** Stage 1′ is a new, complete run under this amendment.
+- Option (b) of the Stage 1 report is adopted. Option (a), zero phase flux at the outlet, is **not** adopted. It appears only as a labelled counterfactual in `m20_diag.py`.
+- A0's description of F1 is superseded by the revised [KD-2](KNOWN_DEFECTS.md): it is a limitation of this code's use of Roccon Eq. 3 when liquid is displaced through an outlet. Whether the paper's setup differs has not been determined.
+
+**B1. T1′: outlet latent outflow booked.**
+
+- **Definitions.** Per row, $O(t^n)=\sum_{m<n}\Delta t\,F^m_{N_x}$ is the accumulated phase volume that left through the outlet ($F_{N_x}=\phi_{N_x-1}u_{N_x}$, unchanged from A1). $L=\rho_vh_{lv}$.
+- **Gated residuals.**
+  - Energy: $R_E=\big(\sum E+Ls\big)-\big(\sum E_0+Ls_0\big)-W+L\,O$, where $W$ is the accumulated wall heat.
+  - Impulse: $R_I=I+L\,O$, where $I$ is the accumulated `motion_mismatch`. That is $L(s^{n+1}-s^n)-\Delta t\,[q]$, so the outflow contributes exactly $-L\,\Delta t\,F_{N_x}$ per step.
+- **Bounds.** $\max_n|R_E|\le4nuX'$ and $\max_n|R_I|\le4nuX'$, with $X'=X+L\max_nO$.
+- The unbooked residuals (the Stage 1 T1 quantities) are reported in every run, not gated.
+
+**B2. D2′: invariance in $r$ with the outflow accounted for.**
+
+- **Primary** (requires identical regrouping step sequences):
+  - **Front.** $\max_n\big|s_r-s_1+O_r\big|\le4\,n\,N_x\,u\,\delta(t_0)$. Outflow is the only way the front changes with $r$, so the outflow is added back exactly.
+  - **Temperature.** $\max|T_r-T_1|\le4nu(T_w-T_{\text{sat}})+2\,G_0\,\max_n|s_r-s_1|$.
+    - $G_0=\rho_vh_{lv}\dot s(t_0)/k_v$ is the exact interface temperature gradient at the start, which is its maximum over the run.
+    - A front shift $\delta s$ moves the near-interface temperatures by at most about $G\,\delta s$ to first order; the factor 2 is a margin.
+- **Fallback** (regroupings shifted by round-off): unchanged from D2(b).
+
+**B3. Reported, not gated.**
+
+- The far-liquid $\phi$ maximum (over $x\ge s+20\varepsilon$) at every record.
+- The outlet phase outflow $O$, and the unbooked T1 residuals.
+
+**B4. Unchanged.**
+
+- D1 (run first; stop if it fails), R1–R4, T2–T12, D3a–D3c, the A3 execution order and the §7 stop conditions.
+- The ceiling is **900 CPU s** for Stage 1′, covering the gated run, new tests and the final suite. The labelled diagnostics in `m20_diag.py` are accounted separately.
+
+**B5. Command.** `.venv/bin/python -m scripts.heatflux_audit.m20 --cpu-cap 790 --amendment B`, which leaves the 110 s suite reserve. Results go to `scripts/heatflux_audit/results/milestone_20_stage1prime.json`.
