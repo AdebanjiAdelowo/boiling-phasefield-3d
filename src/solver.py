@@ -13,7 +13,7 @@ from .energy import energy_rhs_2d, energy_rhs_3d, mdot_from_heatflux_2d
 
 
 def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
-           callback=None, superheated_phase='vapour'):
+           callback=None, superheated_phase='vapour', *, planar_cutcell=None):
     """
     2-D boiling simulation.
 
@@ -27,11 +27,20 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
                         state = dict(phi, ux, uy, T, pres)
     superheated_phase : 'vapour' or 'liquid' — which phase is superheated
                         (controls which phase is held at T_sat)
+    planar_cutcell    : optional PlanarCutCellOptions (src.planar_heatflux,
+                        experimental). Selects a separate opt-in route for a
+                        transversely uniform planar vapour front with a hot wall
+                        at x = 0 and saturated liquid to x = Lx, using the planar
+                        two-sided cut-cell operator. Matched densities only.
+                        None (default) leaves this function unchanged.
 
     Returns
     -------
     dict with final fields {'phi', 'ux', 'uy', 'T', 'pres', 't'}
     """
+    if planar_cutcell is not None:
+        from .planar_heatflux import run_planar_cutcell
+        return run_planar_cutcell(p, phi0, ux0, uy0, T0, superheated_phase, planar_cutcell, callback)
     phi  = phi0.copy()
     ux   = np.zeros_like(phi) if ux0 is None else ux0.copy()
     uy   = np.zeros_like(phi) if uy0 is None else uy0.copy()
