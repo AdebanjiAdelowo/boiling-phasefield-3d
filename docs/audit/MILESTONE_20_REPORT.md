@@ -1,4 +1,6 @@
-# M20 report: Stage 1 STOPPED (NO-GO for Stage 2)
+# M20 report
+
+**Stage 1 NO-GO stands. Stage 1′ passed under Amendment B. Stage 2 remains NO-GO pending KD-2.**
 
 **Outcome.** Stage 1 stopped at its first $r<1$ run under stop condition §7.3. The trigger was an exact check, the energy and impulse residuals (T1), at $r=0.1$, $N_x=100$. The cause is a mis-specified protocol assumption about the outlet phase flux, not an error in the thermal operator. Following §7.8, nothing is re-scored or retuned. **Stage 2 is not started.** `src/` is unchanged, and so are the defaults and the strict expected failures.
 
@@ -7,10 +9,10 @@ Protocol: [MILESTONE_20_PROTOCOL.md](MILESTONE_20_PROTOCOL.md), Amendment A. Har
 ## F1 (resolved before Stage 1): known limitation KD-2 (wording revised after review)
 
 - **What the code does.** It applies Roccon's Eq. 3, $\nabla\cdot(\rho\mathbf u)=\dot m'''(1-\rho_v/\rho_l)$, in a momentum projection, with $\dot m'''$ normalised to the surface rate.
-- **Derivation.** Integrated across a planar interface, $\nabla\cdot(\rho\mathbf u)$ gives the jump $[\rho u]$:
-  - when vapour is displaced through the boundary, the jump is $\dot m''(1-r)$, which the source matches;
+- **Derivation.** With vapour on the left and liquid on the right, interfacial mass continuity gives $\rho_v(u_v-\dot s)=\rho_l(u_l-\dot s)=-\dot m''$. Integrating the momentum divergence through the interface gives $[\rho u]=\rho_lu_l-\rho_vu_v=(\rho_l-\rho_v)\dot s$:
+  - when vapour is displaced through the boundary, the jump is $-\rho_vu_v=\dot m''(1-r)$, which the source matches;
   - when liquid is displaced through an outlet, the jump is $\dot m''(1-r)/r$, so the source is short by a factor $\rho_l/\rho_v$. This is the M20 case.
-- **This is a limitation of this code's use of the equation.** The paper's own §3.2 setup may differ: whether the flow was solved, the densities, the frame, or the boundary treatment. That has not been determined.
+- **This is a limitation of this code's use of the equation.** For the paper's §3.2 setup, it has not been determined whether the flow equations were solved, whether densities were matched, or whether the frame or boundary treatment differed.
 - **Diagnostic** at $r=0.1$ with the existing code: the source integral is 0.0990 of the exact jump, the projected $u_l$ is 0.0861 of exact, and the domain integral of the projected divergence is 0 (zero mode removed).
 - **Details** are in [KNOWN_DEFECTS.md](KNOWN_DEFECTS.md), KD-2, together with which README claims exercise the scaling.
 
@@ -24,7 +26,7 @@ Protocol: [MILESTONE_20_PROTOCOL.md](MILESTONE_20_PROTOCOL.md), Amendment A. Har
 | **R3**: independent forward solve | $r=1,0.1,10^{-3}$ | PASS | Front $1.4\times10^{-13}$ relative at 40 nodes ($\le10^{-8}$); liquid temperature exactly 0 for every $r$ |
 | **R4**: global mass identity | | PASS | $1.9\times10^{-16}$ ($\le10^{-13}$) |
 | Pilot | $N_x=400$, $r=10^{-3}$ | fits | $4.8\times10^{-4}$ s/step; projection 342 s plus 115 s spent plus the 110 s reserve, within the 790 s cap |
-| **T1**: energy and impulse | $r=0.1$, $N_x=100$ | **FAIL** | Energy residual $1.672\times10^{-9}$ and impulse $1.671\times10^{-9}$ J/m², against $4nuX\approx3\times10^{-12}$ |
+| **T1**: energy and impulse | $r=0.1$, $N_x=100$ | **FAIL** | Energy residual $1.672\times10^{-9}$ and impulse $1.671\times10^{-9}$ J/m², against the registered $4nuX$ bound of approximately $7.23\times10^{-10}$ J/m² |
 | T2–T8 | same run | pass | Mass closure with outflow $2.7\times10^{-17}$. Minimum superheat 0, so the temperature bound holds. One crossing per row; rows identical; no reversal; liquid sensible energy exactly 0. |
 | T9–T12: accuracy | | not scored | The stage stopped before the refinement set was complete |
 | **D2**: invariance in $r$ | $r=0.1$, $N_x=100$ | **FAIL** | Same regrouping steps. $\max\lvert s_r-s_1\rvert=1.5\times10^{-13}$ against $5.2\times10^{-12}$ is within the bound, but $\max\lvert T_r-T_1\rvert=5.9\times10^{-11}$ K against $3.4\times10^{-11}$ is not. The fallback does not apply, because the regroupings did not shift. |
@@ -36,15 +38,15 @@ Protocol: [MILESTONE_20_PROTOCOL.md](MILESTONE_20_PROTOCOL.md), Amendment A. Har
 - **Matching the residual.** The energy residual equals $\rho_vh_{lv}\times$ (the accumulated outlet phase outflow): $10^4\times1.671\times10^{-13}$ m $=1.671\times10^{-9}$ J/m².
 - **How the outflow arises.** Phase that leaves through the outlet reduces the phase-mass front $s$, which is also the thermal front. So $s^{n+1}\ne s^n+\Delta t\,\dot s^n$. The cut-cell operator books the difference as prescribed-motion impulse, and the energy ledger has no outflow term.
 - **Wrong assumption.** Protocol §3.1 and A2 assumed an outlet flux of about $2\times10^{-27}$, from the initial logistic tail. That is wrong.
-- **What actually happens (diagnostic, not a gate).** Even in the unchanged M19 route at $r=1$, $\phi$ in the far liquid grows from $2.5\times10^{-27}$ to $1.4\times10^{-10}$ by $t_0+15.3$ s at $N_x=100$. The cause is the regularised normal, $\sqrt{\phi_x^2+10^{-14}}$ in `phase_rhs_1d`. It switches the sharpening term off wherever $|\phi_x|<10^{-7}$ m⁻¹, so Allen–Cahn diffusion alone spreads $\phi$ into the liquid.
+- **What actually happens (diagnostic, not a gate).** Even in the unchanged M19 route at $r=1$, $\phi$ in the far liquid grows from $2.5\times10^{-27}$ to $1.4\times10^{-10}$ by $t_0+15.3$ s at $N_x=100$. The cause is the regularised normal, $\sqrt{\phi_x^2+10^{-14}}$ in `phase_rhs_1d`. It attenuates sharpening at gradients below about $10^{-7}$ m⁻¹, where diffusion can spread $\phi$ into the liquid.
   - At matched density this is invisible: the end fluxes are zero, and mass and energy close to round-off, as in M19.
   - With an outlet velocity, $\phi\,U\approx1.4\times10^{-10}\times2.8\times10^{-4}$ leaves every second.
   - The resulting error is $\sim10^{-10}$ relative to the stored energy, so it has no practical effect. But it is not round-off, and the gates were registered at round-off.
 - **What this does not indicate.** The thermal operator, the reference or the prescribed velocity are not at fault: D1 is bitwise, R1–R4 pass, and T2–T8 pass.
 
-## Possible amendment (for review; not applied)
+## Options considered after the Stage 1 stop
 
-Either of the following would make the registered exact checks consistent. Each needs approval as a new prospective amendment before any rerun.
+The original review considered two ways to account for the outlet phase flux.
 
 - **(a) Zero phase flux at the outlet face.**
   - The liquid leaving carries no vapour; the far-field $\phi\sim10^{-10}$ is a numerical tail. The volume outflow $u_{N_x}$ is unchanged.
@@ -54,11 +56,7 @@ Either of the following would make the registered exact checks consistent. Each 
   - Add $\rho_vh_{lv}\times$ (outlet phase outflow) to the energy ledger and the impulse, and add the outflow term to the D2 bounds.
   - This keeps the advection fully conservative, but the thermal front then depends on a numerical tail.
 
-**Recommendation: (a)**, with a separate diagnostic that reports the far-field $\phi$ level for each grid and ratio.
-
-## Pre-existing finding recorded for the M19 route (no change)
-
-At matched density, the opt-in route's far-liquid $\phi$ rises to about $10^{-10}$ over 15 s ($N_x=100$), through the regularised normal described above. Mass and energy still close to round-off, and every M19 gate is unaffected. It is recorded here because it matters for any open-boundary extension.
+Amendment B adopted option (b) for Stage 1′.
 
 ## Regression and cost
 
@@ -80,6 +78,70 @@ At matched density, the opt-in route's far-liquid $\phi$ rises to about $10^{-10
 | **Stage 1 total** | **211.1** of 900 |
 | F1 diagnostic (outside the Stage 1 ceiling, A4) | 0.3 |
 
-## Decision
+## Stage 1 decision
 
-**Stage 1: STOPPED (§7.3), so NO-GO for Stage 2.** D1 and the reference qualification passed. The stop comes from a wrong outlet-flux assumption in the protocol, not from the thermal method. A rerun needs a reviewed amendment, (a) or (b) above. Stage 2 also remains on hold for KD-2.
+**Stage 1 stopped under §7.3.** This is the original NO-GO decision.
+
+## D2 cause
+
+At $r=0.1$, $N_x=100$, the original D2 temperature difference was $5.8824\times10^{-11}$ K against $3.3973\times10^{-11}$ K. The same outlet phase flux that explains T1 also explains D2. The accumulated outflow was $1.6715\times10^{-13}$ m and adding it back to the front difference left a maximum discrepancy of $1.6293\times10^{-14}$ m. The measured maximum front shift times the local Stefan gradient gives $7.3089\times10^{-11}$ K, about 1.24 times the observed difference. The maximum final temperature difference occurred one cell to the vapour side of the front cell. Regrouping steps were identical.
+
+A diagnostic run suppressing only the outlet phase flux reduced the maximum temperature difference to $8.88\times10^{-15}$ K and the front difference to $2.78\times10^{-17}$ m. This counterfactual is recorded in `milestone_20_diagnostics.json` alongside the shipped-flux run.
+
+## Far-liquid phase growth (KD-3)
+
+The unchanged M19 route was run at matched density on two grids. The far-liquid maximum is over $x\ge s+20\varepsilon$. Both grids show exponential growth over the last 30 s of the record, with no saturation observed.
+
+| $N_x$ | Last elapsed sample (s) | Maximum far-liquid $\phi$ | Outlet $\phi$ | Exponential rate (s⁻¹) | Exponential $R^2$ | Algebraic exponent ($R^2$) | Growth in last 20 s |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 100 | 60.502 | 1.220e-08 | 5.744e-09 | 0.06436 | 0.9991 | 2.85 (0.9965) | ×3.45 |
+| 200 | 60.501 | 4.334e-07 | 2.466e-08 | 0.12706 | 0.9992 | 5.62 (0.9963) | ×11.62 |
+
+The regularised normal attenuates sharpening at small gradients, leaving diffusion dominant in the far-liquid tail. At 60 s on the coarse grid, an in-memory reduction of the regularisation from $10^{-14}$ to $10^{-60}$ reduced the far maximum from $1.185\times10^{-8}$ to $7.505\times10^{-10}$, eliminated 23 interior local maxima, and reduced the outlet $\phi$ from $5.573\times10^{-9}$ to $2.081\times10^{-26}$. The front differed by about $3.5\times10^{-17}$ m. [KD-3](KNOWN_DEFECTS.md#kd-3-far-field-phase-field-growth-from-the-regularised-interface-normal-m20-diagnostics) records the limitation.
+
+## Stage 1′ gate table under Amendment B
+
+Amendment B was committed as `1c325df` after the Stage 1 failure, before the Stage 1′ run. The gate artifact identifies that commit and a clean tracked working tree. All 15 runs covered $r\in\{1,0.1,10^{-3}\}$ and $N_x\in\{100,141,200,283,400\}$. The [gate artifact](../../scripts/heatflux_audit/results/milestone_20_stage1prime.json) contains the per-grid scores, regrouping logs and stop status.
+
+| Gate | Result | Evidence |
+|---|---|---|
+| D1 | PASS | Zero mismatches with M19 on all five grids. Fresh route comparisons bitwise at 100 and 141. |
+| R1 | PASS | Newton / Brent relative difference $1.81\times10^{-16}$. |
+| R2 | PASS | PDE relative residual $4.93\times10^{-12}$. Boundary and reference comparison residuals zero. |
+| R3 | PASS | Worst 40-node front relative difference $1.40\times10^{-13}$. Liquid temperature exactly zero. |
+| R4 | PASS | Global mass identity relative residual $1.92\times10^{-16}$. |
+| Pilot | PASS | 119.82 CPU s spent, 371.94 s projected and 110 s reserved. |
+| T1′ | PASS | At the original stop case, booked energy and impulse residuals $1.097\times10^{-12}$ and $2.391\times10^{-13}$ J/m², against $7.232\times10^{-10}$ J/m². All runs pass their registered bounds. |
+| T2 | PASS | Maximum phase-mass closure residual $5.764\times10^{-15}$ m. |
+| T3 | PASS | Minimum superheat 0 K on every run. Highest superheat 9.867 K. |
+| T4 | PASS | Single crossing in each row at every record. Rows bitwise identical. |
+| T5 | PASS | Zero recorded front reversals. |
+| T6 | PASS | Two to nine regroupings per run. Step, time, front, face distance and groups are in the gate artifact. |
+| T7 | PASS | All cases finished within the operator's positivity limit without clipping or rescaling. |
+| T8 | PASS | Liquid sensible inventory identically zero. |
+| T9 | PASS | Front error fit order 2.059 (95% CI 2.03–2.08) at each ratio. |
+| T10 | PASS | Wall heat fit order 2.002 (95% CI 1.99–2.02) at each ratio. |
+| T11 | PASS | Latent inventory fit order 1.979 (95% CI 1.87–2.09) at each ratio. |
+| T12 | PASS | Sensible inventory fit order 1.952 (95% CI 1.72–2.18) at each ratio. |
+| D2′ | PASS | Primary branch in all 10 comparisons. At the original stop case, corrected front difference $1.629\times10^{-14}$ m against $5.174\times10^{-12}$ m, and temperature difference $5.882\times10^{-11}$ K against $2.200\times10^{-10}$ K. |
+| D3a | PASS | Maximum distortion difference $6.409\times10^{-4}$ at $r=0.1$ and $7.115\times10^{-4}$ at $r=10^{-3}$, below their respective bounds $2.775\times10^{-3}$ and $3.080\times10^{-3}$. |
+| D3b | PASS | Five grid ratios span 1.110164–1.110198, within [0.89, 1.39]. |
+| D3c | PASS | Finest / 200 ratios are 1.022455 and 1.022486, within [0.5, 2]. |
+
+The pointwise interface-flux order was 0.514 (95% CI −0.38–1.41), with the lower bound below 0.7. The time-RMS flux order was 1.474 (95% CI 1.19–1.76). Both metrics are observational. The harness evaluates aggregate exact checks and D2 at the end of each run, so an exact-check failure detected through those aggregates would stop before the next case. No such failure was recorded. The [per-record far-liquid series](../../scripts/heatflux_audit/results/milestone_20_stage1prime_far_phi.json) was recovered by replaying the committed harness on all 15 cases. The replay reproduced the stored front, wall heat, latent and sensible metrics, energy and impulse residuals, regrouping logs and reported unequal-density maxima exactly. The original gate scores are retained.
+
+## Stage 1′ suite and CPU
+
+The full CPU suite returned **169 passed, 3 xfailed, 1 warning**, matching the 169/3/1 baseline. The gated harness emitted zero warnings.
+
+| Item | CPU s |
+|---|---:|
+| Gated harness, including D1, reference qualification and pilot | 374.61 |
+| Full suite, including M20 tests | 89.88 |
+| Per-record series recovery | 328.63 |
+| **Stage 1′ total** | **793.12 / 900** |
+| D2 and far-field diagnostics outside the Stage 1′ ceiling | 173.83 |
+
+## Stage 2 decision
+
+**NO-GO.** Stage 1′ qualifies the prescribed-velocity thermal and phase harness under Amendment B. KD-2 still blocks the production projection for the liquid-displacement case. The [design note](M20_KD2_DESIGN_NOTE.md) recommends an opt-in open-outlet projection with the discrete continuity source $-(\rho^{n+1}-\rho^n)/\Delta t$. Its compatible face operators would enforce the discrete mass ledger while retaining the constant-coefficient Poisson structure. The proposed verification includes both displacement directions and a static unequal-density interface to measure velocity driven by Allen–Cahn relaxation.

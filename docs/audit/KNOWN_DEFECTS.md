@@ -32,13 +32,13 @@
 
   | Configuration | Exact $[\rho u]$ | $\int\dot m'''(1-r)\,dx$ | Ratio |
   |---|---|---|---|
-  | Liquid at rest, vapour leaves through the outlet ($\dot m''=\rho_l\lvert\dot s\rvert$) | $\rho_vu_v=\dot m''(1-r)$ | $\dot m''(1-r)$ | 1 |
+  | Liquid at rest, vapour leaves through the outlet ($\dot m''=\rho_l\lvert\dot s\rvert$) | $-\rho_vu_v=\dot m''(1-r)$ | $\dot m''(1-r)$ | 1 |
   | Vapour at rest at a wall, **liquid displaced through an outlet** ($\dot m''=\rho_v\dot s$, $u_l=(1-r)\dot s$; the M20 case) | $\rho_lu_l=\dot m''(1-r)/r$ | $\dot m''(1-r)$ | $r$ |
 
   So, as used in this code (momentum projection, $\dot m'''$ normalised to $\dot m''$), the source gives the correct integrated $\rho u$ jump only when vapour is the phase displaced through the boundary. When liquid is displaced, it is short by the factor $\rho_l/\rho_v$: 10 at $r=0.1$ and 1000 at $r=10^{-3}$.
 - **The paper's own setups (not determined).** The paper's §3.2 Stefan setup may differ from this code in ways that change this conclusion, for example:
   - whether the flow equations were solved in that case;
-  - the densities or frame used;
+  - whether the densities were matched, or a different frame was used;
   - the treatment of the outlet and of $\dot m'''$ near boundaries.
 
   This has not been determined, and no statement is made here about the paper's results.
@@ -63,3 +63,30 @@
 
 - **Form needed for liquid displacement.** A source whose integral equals the displaced mass or volume for either configuration. Candidates are compared in [M20_KD2_DESIGN_NOTE.md](M20_KD2_DESIGN_NOTE.md).
 - **Prerequisite.** Before any unequal-density claim beyond the matched-density scope, either show that the bubble claims are insensitive to this scaling under a preregistered criterion, or change the projection in an opt-in path with its own gates. Neither is to be implemented without approval.
+
+## KD-3. Far-field phase-field growth from the regularised interface normal (M20 diagnostics)
+
+**Status: known defect, recorded. No code change.**
+
+- **Where.** `src/stefan1d.phase_rhs_1d`, used by the opt-in planar route `src/planar_heatflux.py`. The sharpening flux is $-\gamma\,\phi(1-\phi)\,\phi_x/\sqrt{\phi_x^2+10^{-14}}$. The same regularisation pattern should be checked in the 2-D and 3-D Allen–Cahn right-hand sides before any long run there; that has not been checked yet.
+- **Mechanism (demonstrated).**
+  - Wherever $|\phi_x|\lesssim10^{-7}$ m⁻¹, the regularisation attenuates sharpening by $|\phi_x|/\sqrt{\phi_x^2+10^{-14}}$. In the small-gradient limit, Allen–Cahn diffusion $\gamma\varepsilon\phi_{xx}$ dominates and spreads $\phi$ into the liquid.
+  - Once that low-level field is non-monotone, sharpening acts again on its bumps and concentrates them, so they grow.
+  - **The test:** the unchanged route at $N_x=100$ over 60 s, rerun with only the regularisation lowered to $10^{-60}$ (an in-memory substitution, not a code change):
+
+  | Regularisation | Far-liquid profile | Local maxima | Outlet $\phi$ | Front |
+  |---|---|---|---|---|
+  | $10^{-14}$ (as shipped) | about $3\times10^{-9}$ background, bump of $1.2\times10^{-8}$ | 23 | $5.6\times10^{-9}$ | identical to 13 digits |
+  | $10^{-60}$ | monotone $e^{-x/\varepsilon}$ tail to about $10^{-25}$ | 0 | $2\times10^{-26}$ | identical to 13 digits |
+- **Measured growth.** At matched density on the unchanged M19 route, the maximum over $x\ge s+20\varepsilon$ was sampled about every 0.5 s and fit over the last 30 s. The diagnostic JSON retains the sampled trend and the final record.
+
+  | $N_x$ | Last elapsed sample (s) | Maximum far-liquid $\phi$ | Outlet $\phi$ | Exponential rate (s⁻¹) | Exponential $R^2$ | Algebraic exponent ($R^2$) | Growth in last 20 s |
+  |---:|---:|---:|---:|---:|---:|---:|---:|
+  | 100 | 60.502 | 1.220e-08 | 5.744e-09 | 0.06436 | 0.9991 | 2.85 (0.9965) | ×3.45 |
+  | 200 | 60.501 | 4.334e-07 | 2.466e-08 | 0.12706 | 0.9992 | 5.62 (0.9963) | ×11.62 |
+
+  Both grids show exponential growth over the fitted window, with no saturation observed. The rate approximately doubles when $\varepsilon$ halves from 3 mm to 1.5 mm. The early signal includes the initial logistic tail near the $20\varepsilon$ cutoff.
+- **Effect on verified results.**
+  - At matched density with zero outlet flux, the tail redistributes phase within the domain. The M19 mass and energy gates passed over their registered horizons.
+  - In M20, outlet outflow turns the tail into an energy-ledger term (Amendment B).
+- **Prerequisite.** Before any longer-horizon or open-boundary claim, characterise the growth under a preregistered criterion, or change the regularisation in an opt-in path with its own gates (for example, scaling it with $1/\varepsilon$, or switching to a bounded normal). Nothing is to be implemented without approval.
