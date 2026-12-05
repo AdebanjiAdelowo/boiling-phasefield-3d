@@ -145,3 +145,62 @@ The full CPU suite returned **169 passed, 3 xfailed, 1 warning**, matching the 1
 ## Stage 2 decision
 
 **NO-GO.** Stage 1′ qualifies the prescribed-velocity thermal and phase harness under Amendment B. KD-2 still blocks the production projection for the liquid-displacement case. The [design note](M20_KD2_DESIGN_NOTE.md) recommends an opt-in open-outlet projection with the discrete continuity source $-(\rho^{n+1}-\rho^n)/\Delta t$. Its compatible face operators would enforce the discrete mass ledger while retaining the constant-coefficient Poisson structure. The proposed verification includes both displacement directions and a static unequal-density interface to measure velocity driven by Allen–Cahn relaxation.
+
+---
+
+## Stage 2 under Amendment C: STOPPED at C3 (static interface)
+
+**Outcome.** The stand-alone projection gates P1–P6 passed. Every C3 static-interface run diverged within 9 to 12 steps, with both phase normals. Following C7.3, no coupled run was made. The cause is the time-lag rule in C1, which I specified, not the projection solver. Nothing is retuned. A corrected scheme needs a new amendment and review.
+
+Protocol: [MILESTONE_20_PROTOCOL.md](MILESTONE_20_PROTOCOL.md), Amendment C. Harness: `scripts/heatflux_audit/m20_stage2.py`, run as `m20 --cpu-cap 1600 --amendment C`. Results: `scripts/heatflux_audit/results/milestone_20_stage2.json`. New module: `src/open_projection.py` (opt-in; nothing imports it by default).
+
+**Disclosure.** Development smoke runs at $N_x=100$, $r\in\{0.1,10^{-3}\}$, 12 to 30 steps, showed the divergence before the gated run. After that, the only harness change made the loop record a non-finite or exploding source ($\max|S_M|>10^{30}$) as a gate failure (`Diverged`) instead of crashing. No gate, threshold or setting was changed.
+
+### Gate table
+
+| Gate | Result | Values |
+|---|---|---|
+| P6: golden outputs and blob hashes | PASS | The golden test was committed in `6f68fcb`, before any Stage 2 code. `pressure.py`, `flow.py`, `operators.py` and `solver.py` equal their blobs at `d649306`. |
+| P1: inversion | PASS | Error / bound at most 0.0031 (32², 64², 128², 256², 4 × 400). $\kappa=5.19\times10^5$ at 4 × 400. |
+| P2: manufactured solution | PASS | Fitted order 1.999 on $N\in\{32,64,128,256\}$; every error within its bound. |
+| P3′: divergence equals source | PASS | Worst residual / $\tau_P$ = 0.033 over 5 grids × 2 sources × 2 $\mathbf w^*$. |
+| P4′: outlet balance | PASS | Worst residual / bound = 0.0011. |
+| P5: wall | PASS | Wall-face $w$ exactly 0 in every case. |
+| **C3 SI1–SI3: static interface** | **FAIL** | All six runs diverged. `legacy` and `bounded` are identical: step 12 at $N_x=100$, step 11 at 200, step 9 at 400, with $\max\lvert S_M\rvert$ between $10^{37}$ and $10^{45}$ when stopped. |
+| Pilot, P10, coupled runs, C4, C5, T-, D- and S-series | not run | Stopped at C3 as registered. |
+
+### Why the C1 scheme diverges
+
+- **The lag.** C1 advects $\phi$ in step $n$ with $u^n$, projected at the end of step $n-1$, then takes the source from the full increment, $S_M=-(\rho^{n+1}-\rho^n)/\Delta t$. That increment includes the advection just done. So the advective flux enters the next momentum field again, and the velocity is then recovered as $u=w/\rho_f$.
+- **The feedback.** Linearising, a velocity perturbation $\delta u^n$ returns as $\delta u^{n+1}\approx\big[(\rho_l-\rho_v)\phi/\rho\big]\,\delta u^n$. That factor is about $(\rho_l-\rho_v)/\rho_v$ on the vapour side: 9 at $r=0.1$ and 999 at $r=10^{-3}$.
+- **The measurement.** In the smoke runs, the vapour-side source grew by a median factor of 3.9 per step at $r=0.1$ and 9.5 at $r=10^{-3}$. Coupled runs failed when the front left the domain; static runs failed on NaN. The two normals give identical histories, so KD-3 plays no part.
+- **What this does not show.** It says nothing against the projection solver (P1–P6 pass), nor against discrete continuity as a target. It shows that this lagged split of continuity is unstable.
+
+### Proposal for a corrected scheme (not run; for review as a new amendment)
+
+- **The idea.** Keep exact discrete continuity, but take the advective flux from the same step's velocity, so that it cancels exactly instead of feeding back.
+- **The step.**
+  1. Let $A'$ be the non-advective phase rate from `phase_rhs_1d` (source plus Allen–Cahn).
+  2. Project the volume velocity in the same step with $D\mathbf u=(1-r)A'$, using the same MAC solver.
+  3. Advect with that $\mathbf u$: $\phi^{n+1}=\phi^n+\Delta t\,[A'-D(\phi_f\mathbf u)]$, with central $\phi_f$ inside and $\phi_{N_x-1}$ at the outlet (the Stage 1 fluxes).
+- **Why it conserves mass exactly.** $\rho_f=\rho_l+(\rho_v-\rho_l)\phi_f$ is the face density of `face_density_x`. Then $\rho^{n+1}-\rho^n=-\Delta t\,D(\rho_f\mathbf u)$ holds to the solve residual, so the P8′ mass ledger stays exact, with no lag and no division by $\rho$.
+- **How it relates to the earlier options.**
+  - The source part, $(1-r)\dot m'''/\rho_v=\dot m'''(1/\rho_v-1/\rho_l)$, is the §4.1 volume source $S_V$.
+  - The Allen–Cahn part, $(1-r)\times$ Allen–Cahn, is the term whose spurious velocity C3 exists to bound. KD-3 reaches it, so C4 and C5 still apply.
+  - In the continuum, $D(\rho\mathbf u)=-\partial_t\rho$ with consistent advection reduces to exactly this constraint. So this is option (i) made discretely consistent.
+- **Not yet checked.** Its stability and its gate values are untested.
+
+### CPU
+
+| Item | CPU s |
+|---|---:|
+| Gated harness (P1–P6 0.06, C3 0.02) | 0.10 |
+| Development smoke (outside the gated record) | about 3 |
+| Full suite after the run | 86.0 |
+| **Total** | **about 89 / 1,800** |
+
+**Suite:** 192 passed, 5 xfailed, 1 warning. That is the 178/3/1 baseline plus 14 new tests (7 golden P6, 7 projection) and 2 new strict xfails, which record that the C1 lagged scheme diverges at $r=0.1$ and $10^{-3}$.
+
+### Stage 2 decision
+
+**NO-GO under Amendment C.** `src/open_projection.py` passes its stand-alone gates and stays opt-in. Defaults, golden values and the periodic path are unchanged. KD-2 remains open. The next step is a reviewed Amendment D, either with the corrected scheme above or with another choice.
