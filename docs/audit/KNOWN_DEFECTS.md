@@ -105,3 +105,9 @@
   - At matched density with zero outlet flux, the tail redistributes phase within the domain. The M19 mass and energy gates passed over their registered horizons.
   - In M20, outlet outflow turns the tail into an energy-ledger term (Amendment B).
 - **Prerequisite.** Before any longer-horizon or open-boundary claim, characterise the growth under a preregistered criterion, or change the regularisation in an opt-in path with its own gates (for example, scaling it with $1/\varepsilon$, or switching to a bounded normal). Nothing is to be implemented without approval.
+- **M21 outcome: NO-GO** ([report](MILESTONE_21_REPORT.md)). `phase_rhs_1d` has an opt-in `normal=` keyword; the default `"legacy"` is bitwise unchanged.
+  - **Scaled form, $(\eta/\varepsilon)^2$ with $\eta=10^{-14}$, run as a control.** Far-field growth recurs: 4.1e-9 by 300 s, and non-monotone from 12 s.
+  - **Bounded sign normal.** It keeps a monotone tail, bounded and decaying over 300 s on three grids, and passes every M19 and Stage 1′ gate unchanged. But seeded 1e-12 bumps grow by ×44, ×303 and ×12,700 over 60 s ($N_x$ = 100, 141, 200), at about the KD-3 rate.
+  - **So the bump-growth stage does not depend on the regularisation.** It comes from full sharpening acting on low-level non-monotone fields. A fix must address that stage too.
+  - The legacy operator over 300 s ($N_x=100$) reaches a far-field $\phi$ of 1.35e-4.
+  - The 2-D and 3-D operators keep this defect. No port is proposed.
