@@ -68,7 +68,8 @@
 
 **Status: known defect, recorded. No code change.**
 
-- **Where.** `src/stefan1d.phase_rhs_1d`, used by the opt-in planar route `src/planar_heatflux.py`. The sharpening flux is $-\gamma\,\phi(1-\phi)\,\phi_x/\sqrt{\phi_x^2+10^{-14}}$. The same regularisation pattern should be checked in the 2-D and 3-D Allen–Cahn right-hand sides before any long run there; that has not been checked yet.
+- **Where.** `src/stefan1d.phase_rhs_1d`, used by the opt-in planar route `src/planar_heatflux.py`. The sharpening flux is $-\gamma\,\phi(1-\phi)\,\phi_x/\sqrt{\phi_x^2+10^{-14}}$.
+- **Also present in 2-D and 3-D (code reading, checked after M20).** `ac_rhs_2d` and `ac_rhs_3d` in `src/phase_field.py` use $|\nabla\phi|=\sqrt{|\nabla\phi|^2+10^{-14}}$. This is the same absolute regularisation in m⁻², so the same attenuation applies wherever $|\nabla\phi|\lesssim10^{-7}$ m⁻¹. Exposure over the README run length is measured below.
 - **Mechanism (demonstrated).**
   - Wherever $|\phi_x|\lesssim10^{-7}$ m⁻¹, the regularisation attenuates sharpening by $|\phi_x|/\sqrt{\phi_x^2+10^{-14}}$. In the small-gradient limit, Allen–Cahn diffusion $\gamma\varepsilon\phi_{xx}$ dominates and spreads $\phi$ into the liquid.
   - Once that low-level field is non-monotone, sharpening acts again on its bumps and concentrates them, so they grow.
@@ -86,6 +87,20 @@
   | 200 | 60.501 | 4.334e-07 | 2.466e-08 | 0.12706 | 0.9992 | 5.62 (0.9963) | ×11.62 |
 
   Both grids show exponential growth over the fitted window, with no saturation observed. The rate approximately doubles when $\varepsilon$ halves from 3 mm to 1.5 mm. The early signal includes the initial logistic tail near the $20\varepsilon$ cutoff.
+- **2-D exposure check (labelled diagnostic, not a gate).** `scripts/heatflux_audit/kd3_bubble_2d.py`, results in `results/kd3_bubble_2d.json`, 2.4 CPU s in total.
+  - **Case.** The existing prescribed-growth bubble, run through the unchanged `run_2d`, exactly as in `examples/bubble_2d.py` and the golden test: $\rho_l/\rho_v=1000$, $\gamma=0.1$ m/s, $\varepsilon=1.5\Delta x$, 8 ms, $N=32$ and 64. Both runs reproduce the golden final radii bit for bit.
+  - **Recorded.** Every 0.1 ms, over the far field $r\ge R_{ana}(t)+2.5$ mm. The classification rule was fixed in the script before running.
+
+  | $N$ | Far max $\phi$ at 0 → 8 ms | Ratio to the translated initial tail at 8 ms | Corner $\phi$ at 0 → 8 ms | Diagonal local maxima | Far cells with $\lvert\nabla\phi\rvert<10^{-7}$ m⁻¹ | Classification (4–8 ms) |
+  |---:|---|---:|---|---:|---:|---|
+  | 32 | 4.46e-3 → 5.19e-3 | 1.27 | 2.37e-6 → 2.51e-6 | 0 at every record | ≤ 0.5 % | saturating (×1.03 over the last 2 ms) |
+  | 64 | 2.22e-5 → 2.65e-5 | 1.25 | 5.6e-12 → 6.9e-12 (peak 3.0e-11) | 0 at every record | ≤ 0.8 % | saturating (×0.99 over the last 2 ms) |
+
+  - **Result.** Over 8 ms, the far field stays at the level of the initial logistic tail. Its maximum is within 1.27 of the tail translated with $R_{ana}$, and the profile stays monotone along the diagonal. The far-field level never falls into the range where the regularisation dominates on more than 0.8 % of far cells. **No KD-3-type growth is observed over this run length.** This does not attribute the small excess over the translated tail to the regularisation or to anything else, because no counterfactual was run.
+  - **README results over their own run lengths.**
+    - The 2-D bubble growth claim (8 ms): **not affected.** `bubble_radius_2d` integrates $\phi$. The far-field integral changed by 1.2e-8 m² at $N=32$ and 5.2e-11 m² at $N=64$. That is at most $5\times10^{-4}$ relative in radius, against reported errors of 10.4 % and 2.8 %. $N=128$ was not run.
+    - The 3-D claims (sphere-volume consistency at 4 ms, and tests of 20 steps or fewer) use the same regularisation, the same $\gamma$ and $\varepsilon/\Delta x$, and shorter horizons. They were **not run**. By analogy they are not expected to be affected, but this is not determined.
+    - **Longer horizons in 2-D or 3-D are not characterised.** The 1-D growth appeared over tens of seconds, roughly 10³ times this run length.
 - **Effect on verified results.**
   - At matched density with zero outlet flux, the tail redistributes phase within the domain. The M19 mass and energy gates passed over their registered horizons.
   - In M20, outlet outflow turns the tail into an energy-ledger term (Amendment B).

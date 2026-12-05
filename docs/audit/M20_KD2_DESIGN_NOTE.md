@@ -52,3 +52,16 @@ Notation:
 **Its known risk** is the Allen–Cahn-driven spurious divergence at unequal density. That must be measured first, on a static interface, under a preregistered bound, before any phase-change case is run.
 
 **Scope rule.** No option is enabled on a periodic box for net-expanding cases. The defaults, the existing projection and all golden values stay unchanged until a separate decision.
+
+## Addendum after review: two conditions on verifying option (i)
+
+The recommendation above is unchanged. These conditions tighten how (i) would be verified.
+
+1. **The static-interface gate measures peak induced velocity and its grid trend.**
+   - At a static flat interface with no phase change, Allen–Cahn relaxation keeps $\int\phi\,dV$ constant, so the source $-(\rho^{n+1}-\rho^n)/\Delta t$ integrates to zero.
+   - Locally it is a dipole across the interface, which induces a velocity with zero net flux.
+   - So a net-flux or outlet-balance measure cannot detect it. The gate must bound the **peak** induced $|\mathbf u|$ (and $|\mathbf w|$), at $r=10^{-3}$, on at least three grids, and report its grid trend, to be preregistered with the gate.
+2. **Option (i) is verified only after the KD-3 fix.**
+   - With unequal densities, $\partial_t\rho=(\rho_v-\rho_l)\,\partial_t\phi$ wherever $\phi$ changes, so the source sees **every** change in $\phi$.
+   - Far-field growth of $\phi$ under the current regularisation ([KD-3](KNOWN_DEFECTS.md)) would therefore drive a spurious bulk divergence of order $(\rho_l-\rho_v)\,\partial\phi/\partial t$ away from the interface. That divergence has nothing to do with phase change.
+   - Any (i) gate run before the KD-3 fix (planned as M21) would mix the two effects. The (i) gates therefore run only through the KD-3-fixed phase operator, once M21 has passed.
