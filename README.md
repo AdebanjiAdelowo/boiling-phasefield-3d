@@ -335,6 +335,27 @@ result = run_3d(p, phi0)
    its verified benchmark front only advances. See
    [KNOWN_DEFECTS.md at commit `1c47aeb`](https://github.com/AdebanjiAdelowo/boiling-phasefield-3d/blob/1c47aeb829791a14e0c79dddcf60312c5e380e6d/docs/audit/KNOWN_DEFECTS.md).
 
+10. **Known limitation KD-2 (projection mass source when liquid is displaced).** `ns_step_2d` and `ns_step_3d`
+    (`src/flow.py`) impose ∇·(ρ**u**) = ṁ‴(1 − ρᵥ/ρₗ) in the momentum projection, with ṁ‴ normalised to the
+    surface rate. In a planar derivation this gives the correct integrated jump of ρu across the interface when
+    vapour is the phase displaced through a boundary. When liquid is displaced through an outlet, it is short by
+    the factor ρₗ/ρᵥ. In addition, the periodic pressure solvers drop the zero mode, so a net expansion source is
+    replaced by its zero-mean part. Unequal-density results that use this projection, including the 2-D bubble
+    growth and the 3-D sphere-volume consistency check at ρₗ/ρᵥ = 1000, have an undetermined sensitivity to
+    this limitation. Matched-density results are not affected, because the source is then zero. No code has been
+    changed. See
+    [KNOWN_DEFECTS.md, KD-2, at tag `audit/m20-evidence`](https://github.com/AdebanjiAdelowo/boiling-phasefield-3d/blob/audit/m20-evidence/docs/audit/KNOWN_DEFECTS.md#kd-2-this-codes-use-of-roccon-eq-3-when-liquid-is-displaced-through-an-outlet-f1-m20).
+
+11. **Known defect KD-3 (far-field phase-field growth from the regularised interface normal).** The sharpening
+    term normalises ∇φ by √(|∇φ|² + 10⁻¹⁴), an absolute regularisation that attenuates sharpening wherever
+    |∇φ| is below about 10⁻⁷ m⁻¹. In `phase_rhs_1d` (`src/stefan1d.py`), used by the opt-in planar route,
+    φ in the far liquid then grows slowly and exponentially. On the matched-density planar benchmark it grew at
+    about 0.06 s⁻¹ (N = 100) and 0.13 s⁻¹ (N = 200) over 60 s, to at most about 4×10⁻⁷, while the front was
+    unchanged. The verified planar results are within their registered mass and energy tolerances over their
+    run lengths. The same regularisation is used by `ac_rhs_2d` and `ac_rhs_3d`; their long-horizon behaviour is
+    not characterised. No code has been changed. See
+    [KNOWN_DEFECTS.md, KD-3, at tag `audit/m20-evidence`](https://github.com/AdebanjiAdelowo/boiling-phasefield-3d/blob/audit/m20-evidence/docs/audit/KNOWN_DEFECTS.md#kd-3-far-field-phase-field-growth-from-the-regularised-interface-normal-m20-diagnostics).
+
 ---
 
 ## Possible Extensions
