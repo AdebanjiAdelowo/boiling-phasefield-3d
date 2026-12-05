@@ -147,3 +147,102 @@ These estimates are based on the measured M19 and M20 cost of about $4.7\times10
 - Unequal-density projection behaviour (KD-2).
 - Curved interfaces (KD-1).
 - Any physical claim beyond the matched-density planar benchmark.
+
+---
+
+## Amendment A (after review, before any M21 code or run)
+
+Where this amendment and §§1–7 above conflict, this amendment governs. Nothing has been implemented or run.
+
+### A1. Candidate A becomes a control, run on $N_x=100$ only
+
+- **What the review said.** As specified, A raises the attenuation threshold from about $10^{-7}$ to about $10^{-7}/\varepsilon$ m⁻¹ (about $7\times10^{-5}$ at $\varepsilon=1.5$ mm). That is the opposite direction from the $10^{-60}$ diagnostic.
+- **What the specification in §2 actually gives.** The regularisation term is $(\eta/\varepsilon)^2$ with $\eta=10^{-14}$, so the gradient threshold is $\eta/\varepsilon$:
+  - $6.7\times10^{-12}$ m⁻¹ at $\varepsilon=1.5$ mm, and $3.3\times10^{-12}$ m⁻¹ at 3 mm;
+  - in $\phi$ terms ($|\phi_x|\approx\phi/\varepsilon$ in the tail), attenuation starts at $\phi\approx\eta=10^{-14}$, against about $1.5\times10^{-10}$ to $3\times10^{-10}$ for the shipped form.
+
+  So §2's A *lowers* the threshold, in the same direction as the $10^{-60}$ diagnostic but less far: that diagnostic's $\phi$ threshold is about $10^{-33}$. The review's figure corresponds to $\eta^2=10^{-14}$, which is not what §2 specifies. A still attenuates sharpening below a finite level, so the KD-3 mechanism could recur at $\phi\sim10^{-14}$.
+- **Decision.** The review offered two choices, and this amendment takes the second. **A is kept as a control, not eligible for selection,** and is run on $N_x=100$ only.
+  - **Gates run for A:** G1 and G2 at $N_x=100$ over 300 s, plus G3(a) at $N_x=100$ (to 40 s).
+  - **Not run for A:** G3(b), G3(c), G4 and G5.
+  - **No outcome is predicted.** Its result is reported, not used for selection.
+  - $\eta$ stays $10^{-14}$, unchanged and untuned.
+- **Selection (replaces §4 "Selection").** Only B is eligible.
+  - B passes G0–G5: **GO for B as an opt-in option.** No default changes.
+  - B fails any of them: M21 is **NO-GO**. Nothing is retuned, and A cannot be substituted.
+
+### A2. G2: the absolute bound is the primary gate; the rate is secondary
+
+This replaces G2(a)–(c).
+
+- **G2 (gate).** $m(t)\le2\,\phi_{\mathrm{tail}}$ at every record, on every grid run, over 300 s.
+  - $m(t)$ is the maximum of row-0 $\phi$ over the cells whose centres satisfy $x\ge s+20\varepsilon$, where $s=\Delta x\sum\phi$.
+  - $\phi_{\mathrm{tail}}=\operatorname{expit}(-20)=2.06\times10^{-9}$, the exact initial logistic value at the far-region boundary.
+- **G2-rate (reported, not gated).**
+  - On each grid, $\lambda_N$ from a least-squares fit of $\ln m$ against $t$ over the last 150 s, using records with $m>0$. It is reported with its standard error and 95 % CI.
+  - The grid trend: $\lambda_N$ against $\varepsilon$, and the log-log slope with its CI where all values are positive.
+  - The M20 classification, plus "decaying".
+- **Records.** Every $\mathrm{round}(1\,\mathrm{s}/\Delta t)$ steps, using the route callback. On $N_x=141$ that interval is 0.99996 s. The seeded and unseeded runs (A3) use identical step indices.
+
+### A3. New gate G5 (B only): low-level non-monotone perturbations
+
+A sign normal applies full-strength sharpening to any bump, however small. G5 checks that this does not amplify seeded far-field bumps.
+
+- **Initial state.** The M19 exact cell-averaged state at $t_0$, plus three Gaussian bumps added to every row: $10^{-12}\exp[-(x_i-x_k)^2/(2\varepsilon^2)]$ at cell centres $x_i$, with $x_k=s_0+\{30,40,50\}\,\varepsilon$.
+  - At $N_x=100$ these lie at 105, 135 and 165 mm. They stay beyond $s+20\varepsilon$ over 60 s, since the front reaches 28 mm.
+  - The rows stay identical. The front shifts by less than $10^{-14}$ m.
+- **Run.** The B route for 60 s on $N_x\in\{100,141,200\}$.
+- **Metric.** $b(t)=\max_x|\phi_{\mathrm{seeded}}-\phi_{\mathrm{unseeded}}|$ on row 0 at the same step. The unseeded field is the B G2 run, recorded at the same step indices.
+- **Pass.** $b(t)\le2\times10^{-12}$ at every record (about every 1 s) on all three grids. "Decaying" means $b(60\,\mathrm{s})<10^{-12}$; otherwise the result is "bounded".
+- **Reported.**
+  - $b(60\,\mathrm{s})/10^{-12}$ per grid;
+  - the number of interior local maxima of $\phi_{\mathrm{seeded}}$ beyond $s+20\varepsilon$, at the start and the end;
+  - the conserved seeded mass, which the face-flux form keeps exactly.
+- **Note.** Bump mass cannot decay, because of conservation. Bounded here means the peak is not amplified by more than a factor of 2.
+
+### A4. ac_rhs_2d and ac_rhs_3d keep KD-3 after M21
+
+- M21 changes only `phase_rhs_1d`, behind an opt-in keyword. `ac_rhs_2d` and `ac_rhs_3d` keep the absolute $10^{-14}$ regularisation, and therefore KD-3, whatever M21 concludes.
+- Porting the fix to 2-D and 3-D is a **separate milestone**, with its own protocol and gates: the 2-D bubble golden values, the 3-D tests, and a long-horizon 2-D case.
+- M21's report states only GO or NO-GO for *proposing* that milestone.
+
+### A5. G3(a) baseline and G0 scope (clarification)
+
+- **Baseline.** Stored M19 results do not retain the per-record front values. So the legacy M19 set (5 grids and Case A) is rerun first in this run.
+  - Its metrics must equal the stored `milestone_19.json` values exactly, on the same keys as M20 D1. This extends G0 to all grids; failure stops M21.
+  - G3(a) then compares the full per-step front traces, $\max_n|s^n_{\mathrm{cand}}-s^n_{\mathrm{legacy}}|\le10^{-9}$ m.
+- **G1** is evaluated on the G2 records and on records about every 0.5 s of the G3 runs, also taken through the callback.
+
+### A6. Revised execution order and CPU estimate
+
+1. Code and tests.
+2. **G0.** Suite, then the bitwise checks, then the legacy M19 rerun.
+3. **Pilot:** 2,000 steps at $N_x=200$ with B, projecting the remainder.
+4. **A control:** G2 and G1 at $N_x=100$, then G3(a) at $N_x=100$.
+5. **B:**
+   - G2 at $N_x=100$. If it fails, stop B.
+   - G2 at 141 and 200.
+   - G1.
+   - G3 (the 5 grids and Case A).
+   - G4 (Stage 1′ under Amendment B, with D1 read as in §4).
+   - G5.
+6. **Legacy control:** 300 s at $N_x=100$.
+7. **Final suite.**
+
+| Item | CPU s |
+|---|---:|
+| G0: suite plus bitwise checks | 100 |
+| G0 / A5: legacy M19 rerun (5 grids plus Case A) | 145 |
+| Pilot | 5 |
+| A control: G2 at $N_x=100$ (150,000 steps) plus G3(a) at $N_x=100$ | 75 |
+| B: G2 on 3 grids (1,048,500 steps) | 495 |
+| B: G3 | 145 |
+| B: G4 | 375 |
+| B: G5 (209,700 steps) | 100 |
+| Legacy control, 300 s at $N_x=100$ | 70 |
+| Final suite | 95 |
+| **Total** | **≈ 1,605** |
+
+- **Ceiling:** 3,000 CPU s, unchanged, with the pilot-run rule.
+- The gated harness runs under a CPU timer set to 3,000 s minus the G0 suite CPU minus a 110 s reserve for the final suite.
+- If the pilot projection plus the CPU already spent exceeds that budget, the remaining items are left PENDING with exact commands.
