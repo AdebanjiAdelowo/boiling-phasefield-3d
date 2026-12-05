@@ -124,15 +124,32 @@ class StefanReference:
 
 # ── Discrete building blocks (non-periodic, node 0 = wall, node N-1 = outlet) ──
 
-def phase_rhs_1d(phi, mdot_vol, gamma, p: SimParams):
+PHASE_NORMALS = ("legacy", "scaled", "bounded")
+SCALED_NORMAL_ETA = 1e-14     # M21 candidate A (control): dimensionless, regularisation (eta / eps)^2
+
+
+def phase_rhs_1d(phi, mdot_vol, gamma, p: SimParams, normal="legacy"):
     """RHS of the conservative Allen-Cahn equation (Roccon Eq. 1, u = 0) in face-flux
     form with zero flux through both ends.  With mdot_vol = 0 it conserves
-    sum(phi) exactly (algebraic identity)."""
+    sum(phi) exactly (algebraic identity).
+
+    `normal` selects the face normal of the sharpening flux (M21, opt-in; KD-3):
+      'legacy'  (default) dphi / sqrt(dphi^2 + 1e-14), the shipped absolute regularisation;
+      'scaled'  dphi / sqrt(dphi^2 + (eta / eps)^2), eta = SCALED_NORMAL_ETA (M21 control);
+      'bounded' sign(dphi), 0 where dphi == 0 exactly (no small-gradient attenuation)."""
+    if normal not in PHASE_NORMALS:
+        raise ValueError(f"Unknown phase normal {normal!r}; expected one of {PHASE_NORMALS}")
     dx, eps = p.dx, p.eps
     dphi_f = (phi[1:] - phi[:-1]) / dx
     phi_f = 0.5 * (phi[1:] + phi[:-1])
-    mag_f = np.sqrt(dphi_f ** 2 + 1e-14)
-    J_f = gamma * (eps * dphi_f - phi_f * (1.0 - phi_f) / mag_f * dphi_f)
+    if normal == "legacy":
+        mag_f = np.sqrt(dphi_f ** 2 + 1e-14)
+        J_f = gamma * (eps * dphi_f - phi_f * (1.0 - phi_f) / mag_f * dphi_f)
+    elif normal == "scaled":
+        mag_f = np.sqrt(dphi_f ** 2 + (SCALED_NORMAL_ETA / eps) ** 2)
+        J_f = gamma * (eps * dphi_f - phi_f * (1.0 - phi_f) / mag_f * dphi_f)
+    else:
+        J_f = gamma * (eps * dphi_f - phi_f * (1.0 - phi_f) * np.sign(dphi_f))
     rhs = np.zeros_like(phi)
     rhs[:-1] += J_f / dx
     rhs[1:] -= J_f / dx

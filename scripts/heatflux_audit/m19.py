@@ -60,11 +60,14 @@ def initial_state(p, ref, raw=False):
     return np.repeat(phi[None, :], p.Ny, axis=0), np.repeat(T[None, :], p.Ny, axis=0)
 
 
-def run_case(nx, t_end, record, raw=False):
+def run_case(nx, t_end, record, raw=False, phase_normal="legacy", callback=None, save_every=None):
     p = params(nx, t_end)
+    if save_every is not None:
+        p.save_every = save_every
     ref = StefanReference(p)
     phi0, T0f = initial_state(p, ref, raw)
-    res = run_2d(p, phi0, T0=T0f, planar_cutcell=PlanarCutCellOptions(record_times=tuple(record)))
+    res = run_2d(p, phi0, T0=T0f, callback=callback,
+                 planar_cutcell=PlanarCutCellOptions(record_times=tuple(record), phase_normal=phase_normal))
     return p, ref, res
 
 

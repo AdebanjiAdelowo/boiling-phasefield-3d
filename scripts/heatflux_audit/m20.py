@@ -63,7 +63,7 @@ def logistic_averages(p, s):
     return averages((lo + hi) / 2)
 
 
-def run(p, phi0, T0f, ref, record_times, outlet_flux=True):
+def run(p, phi0, T0f, ref, record_times, outlet_flux=True, phase_normal="legacy"):
     """The M19 route loop plus prescribed-velocity advection (Amendment A1).
 
     `outlet_flux=False` zeroes the phase flux through the outlet face; it is used only by the
@@ -112,7 +112,7 @@ def run(p, phi0, T0f, ref, record_times, outlet_flux=True):
             sdot = (pre.interface_flux[0] - pre.interface_flux[1]) / latent
             w = source_kernel(phi[r], "logistic")
             mdot_vol = p.rho_v * sdot * w / (dx * w.sum())
-            rhs = phase_rhs_1d(phi[r], mdot_vol, gamma, p)
+            rhs = phase_rhs_1d(phi[r], mdot_vol, gamma, p, phase_normal)
             if Uvel != 0.0:
                 uf = Uvel * (np.concatenate(([0.0], np.cumsum(w))) / w.sum())
                 F = np.empty(nx + 1)
@@ -183,11 +183,11 @@ def run(p, phi0, T0f, ref, record_times, outlet_flux=True):
     return dict(phi=phi, T=T, planar_cutcell=diag)
 
 
-def case(nx, ratio):
+def case(nx, ratio, phase_normal="legacy"):
     p = params(nx, ratio)
     ref = reference(p)
     phi0, T0f = m19.initial_state(p, ref)
-    return p, ref, phi0, T0f, run(p, phi0, T0f, ref, RECORDS)
+    return p, ref, phi0, T0f, run(p, phi0, T0f, ref, RECORDS, phase_normal=phase_normal)
 
 
 def roundtrip(x):

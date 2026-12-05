@@ -25,7 +25,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .cutcell_stefan import similarity_cell_averages, source_kernel
-from .stefan1d import StefanReference, phase_rhs_1d
+from .stefan1d import PHASE_NORMALS, StefanReference, phase_rhs_1d
 from .two_sided_stefan import TwoSidedStefan1D
 
 
@@ -33,6 +33,7 @@ from .two_sided_stefan import TwoSidedStefan1D
 class PlanarCutCellOptions:
     gamma: float | None = None          # Allen-Cahn mobility [m/s]; None uses SimParams.gamma
     record_times: tuple = ()            # elapsed times [s] at which to record diagnostics
+    phase_normal: str = "legacy"        # face normal in phase_rhs_1d (M21, opt-in): legacy, scaled, bounded
 
 
 def stefan_initial_state(p, t0):
@@ -88,6 +89,8 @@ def run_planar_cutcell(p, phi0, ux0, uy0, T0, superheated_phase, options, callba
     cap = (p.rho_v * p.Cp_v, p.rho_l * p.Cp_l)
     op = TwoSidedStefan1D(nx, dx, (p.k_v, p.k_l), cap, latent)
     gamma = p.gamma if options.gamma is None else options.gamma
+    if options.phase_normal not in PHASE_NORMALS:
+        raise ValueError(f"Unknown phase_normal {options.phase_normal!r}; expected one of {PHASE_NORMALS}")
     walls = (p.T_wall - p.T_sat, 0.0)
 
     phi = phi0.copy()
@@ -120,7 +123,7 @@ def run_planar_cutcell(p, phi0, ux0, uy0, T0, superheated_phase, options, callba
             sdot = (pre.interface_flux[0] - pre.interface_flux[1]) / latent
             w = source_kernel(phi[r], "logistic")
             mdot_vol = p.rho_v * sdot * w / (dx * w.sum())
-            phi[r] = phi[r] + dt * phase_rhs_1d(phi[r], mdot_vol, gamma, p)
+            phi[r] = phi[r] + dt * phase_rhs_1d(phi[r], mdot_vol, gamma, p, options.phase_normal)
             s_new = dx * phi[r].sum()
             st = op.advance(E[r], s[r], s_new, dt, walls)
             if s_new < s[r]:
