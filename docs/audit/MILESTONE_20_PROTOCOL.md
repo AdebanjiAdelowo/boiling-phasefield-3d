@@ -302,3 +302,90 @@ Before each stage, I check free disk space and memory pressure. I project each s
 - The ceiling is **900 CPU s** for Stage 1′, covering the gated run, new tests and the final suite. The labelled diagnostics in `m20_diag.py` are accounted separately.
 
 **B5. Command.** `.venv/bin/python -m scripts.heatflux_audit.m20 --cpu-cap 790 --amendment B`, which leaves the 110 s suite reserve. Results go to `scripts/heatflux_audit/results/milestone_20_stage1prime.json`.
+
+---
+
+## Amendment C (written after M21; committed before any Stage 2 code or run)
+
+**C0. Status and provenance.**
+
+- Written on 2026-12-06, after the M21 report (`56b2a79`, NO-GO). No Stage 2 code exists and no Stage 2 run has been made. The Stage 1′ results (passed under Amendment B) and the M21 results are known.
+- **What this amendment supersedes.** Condition 2 of the [design-note addendum](M20_KD2_DESIGN_NOTE.md) says option (i) "is verified only after the KD-3 fix". That cannot be met: M21 is NO-GO and no KD-3 fix exists. The reason for the condition still stands. Every change in $\phi$ enters the option (i) source, so KD-3 far-field growth would add a spurious bulk divergence of order $(\rho_l-\rho_v)\,\partial_t\phi$. This amendment controls that with a paired counterfactual (C4) and a direct far-field bound (C5) instead of a prior fix.
+- **M21 stands as NO-GO.** The `bounded` phase normal is used here only as a counterfactual instrument. It is not selected, not made a default, and its results never stand in for the gates of the primary (`legacy`) run.
+- **Unchanged scope exclusions (§0 and §4.1).** No edit to `pressure.py`, `flow.py`, `operators.py`, `solver.py` or any existing test; no `run_2d` wiring; no default change; no 2-D/3-D change to `ns_step_2d` or `ns_step_3d`. The mirror configuration (liquid at rest, vapour displaced) is **not** in this amendment and is left for a later milestone.
+
+**C1. Source: design-note option (i) replaces the $S_V$ source of §4.1.**
+
+- **Why.** §4.1 projects a velocity with $D\mathbf u=S_V$ and $\mathbf u^*=0$. That is option (ii), the volume form, restricted to a kinematic projection. It is correct for this planar case, but it does not carry over to the momentum ($\mathbf w=\rho\mathbf u$) projection of `ns_step_2d`/`ns_step_3d`, which is where KD-2 sits. The design note recommends (i) for that reason. The cost of choosing (i) is its exposure to KD-3, handled by C4 and C5.
+- **Definition (per row and step).**
+  - $\rho_i=\rho_l+(\rho_v-\rho_l)\phi_i$, cell-centred.
+  - Momentum source $S_{M,i}=-(\rho_i^{n+1}-\rho_i^n)/\Delta t=(\rho_l-\rho_v)(\phi_i^{n+1}-\phi_i^n)/\Delta t$, with $\phi^{n+1}$ from the phase update of the same step (all of $A$: source, advection, Allen-Cahn diffusion and sharpening).
+  - Projection on the §4.1 MAC grid with the §4.1 solver and boundary conditions: $\mathbf w=\mathbf w^*-G\psi$, $DG\psi=D\mathbf w^*-S_M$, $\mathbf w^*=0$. Wall face $w=0$; outlet $\psi=0$.
+  - Face velocity $u_f=w_f/\rho_f$, with $\rho_f=\tfrac12(\rho_{i-1}+\rho_i)$ on interior faces and $\rho_f=\rho_{N_x-1}$ on the outlet face, all at $n+1$.
+  - **Lag.** The phase update of step $n$ advects with $u^n$, the face velocity projected at the end of step $n-1$. For the first step, $u^0$ is the Stage 1 prescribed profile of A1 at $t_0$, so there is no start-from-rest transient.
+- **Exact consequences used by the gates.** $D\mathbf w$ telescopes with wall flux 0, so per row $w_{\text{out}}^{n+1}=\Delta x\sum_iS_{M,i}=(\rho_l-\rho_v)(s^{n+1}-s^n)/\Delta t$, with $s=\Delta x\sum\phi$ the phase-mass front (which already includes the outlet phase outflow of Amendment B).
+
+**C2. P-series under C1 (replaces P3, P4, P7, P8 and P9 where they conflict).**
+
+- **P3′, P4′, P7′.** As P3, P4 and P7, with $\mathbf w$ in place of $\mathbf u$ and $S_M$ in place of $S_V$. P3′ uses the same two synthetic sources, scaled as momentum sources.
+- **P8′. Mass ledger, exact (every step and record).** Per row, $M^n=\Delta x\sum_i\rho_i^n$ and $\big|M^n-M^0+\sum_{m\le n}\Delta t\,w_{\text{out}}^m\big|\le4\,n\,N_x\,u\,\rho_lL_x$. Per step, $\big|w_{\text{out}}^{n+1}-(\rho_l-\rho_v)(s^{n+1}-s^n)/\Delta t\big|\le\tau_PL_x$.
+- **P9′. Outflow accuracy.** The cumulative outlet volume $V(t)=\sum\Delta t\,u_{\text{out}}$ against $(1-r)\big(s_{\text{exact}}(t)-s_{\text{exact}}(t_0)\big)$, with the T9 rule ($K=2$, $p=2$, order in $[1.7,2.5]$, floor $10^{-9}$ m). Pointwise $u_{\text{out}}$ against $u_l(t)$ is reported with its CI, not gated.
+- **P1, P2, P5, P6 and P10 unchanged.** For P10, $\rho_l=\rho_v$ makes $\rho$ independent of $\phi$, so $S_M\equiv0$ and $\mathbf w\equiv0$ bitwise.
+
+**C3. Static-interface gate (run after P1–P6, before any phase-change run).**
+
+- **Case.** $r=10^{-3}$; phase source off ($\dot m'''\equiv0$); thermal update off; the flat $t_0$ profile of `stefan_initial_state`; $u^0=0$; the same steps as the refinement runs ($t_0=24.7$ s to 40 s). Grids $N_x\in\{100,200,400\}$, each with `legacy` and `bounded`.
+- **Measured.** Peak $|u_f|$ and $|w_f|$ over all faces and steps, split into vapour side ($x<s$) and liquid side, with the history every 0.5 s.
+- **SI1 (bound).** $\max|u_f|\le10^{-2}\,U_{\min}$ on every grid and normal, where $U_{\min}=(1-r)\,\dot s_{\text{exact}}(40\ \text{s})=2.42\times10^{-4}$ m/s. So the bound is $2.42\times10^{-6}$ m/s, 1 % of the smallest physical liquid speed in the coupled runs.
+- **SI2 (grid trend).** For each normal, the peak at $N_x=400$ is no larger than at $N_x=100$. The fitted order over the three grids is reported. If every peak is below the floor $10^{-12}$ m/s, SI2 passes by the floor.
+- **SI3 (pairing).** For each grid, the `legacy` and `bounded` peaks lie within a factor $[0.5,2]$ of each other, or both are below the floor.
+- **Stop if any of SI1–SI3 fails.** No coupled run is made.
+
+**C4. Paired counterfactual (every coupled Stage 2 run).**
+
+- Each coupled run ($r\in\{0.1,10^{-3}\}$, 5 grids) is made twice: `phase_normal="legacy"` (**primary**; all §4 and Amendment C gates are scored on it) and `phase_normal="bounded"` (**counterfactual**).
+- **C4a (outflow).** $\max_{\text{records}}|V_{\text{leg}}-V_{\text{bnd}}|\le0.1\max\big(e_{P9'}(h),10^{-9}\ \text{m}\big)$, using the primary run's P9′ error on that grid.
+- **C4b (front).** $\max_n|s_{\text{leg}}-s_{\text{bnd}}|\le0.1\max\big(e_{T9}(h),10^{-9}\ \text{m}\big)$.
+- **C4c (counterfactual exact checks).** The `bounded` run must pass T1′, T2–T8, P7′ and P8′. A failure is a harness defect and stops the stage. Its accuracy metrics are reported, not gated.
+- **Reading.** Agreement means KD-3 does not measurably affect the KD-2 quantities over this horizon. Disagreement is NO-GO: contamination cannot be ruled out, and no attempt is made to decide which run is right.
+
+**C5. Far-field source bound (both normals, every record).**
+
+- $F(t)=\big|\sum_{x_i\ge s+20\varepsilon}S_{M,i}\,\Delta x\big|\,\big/\,\big|\sum_iS_{M,i}\,\Delta x\big|\le10^{-4}$.
+- Basis: there is no phase change beyond $s+20\varepsilon$, so all of this numerator is spurious. The bound is fixed before any run. For context, the KD-3 diagnostics measured far-field $\phi\le4.3\times10^{-7}$ after 60 s at $N_x\le200$; this horizon is 15.3 s.
+- The far-field $\phi$ maximum (B3) and $F(t)$ are reported at every record for both runs.
+
+**C6. Thermal, phase and stage gates.** T1′ (B1), T2–T12, D2′ (B2), D3a–D3c and S1 (with the B2 rule) are scored on the primary run as registered. The velocity profile is now $w/\rho$ rather than the A1 kernel profile; the D3 bounds are not changed for that.
+
+**C7. Execution order (replaces §4 ordering where it conflicts).**
+
+1. The P6 golden test of the existing path, committed **before** any Stage 2 code.
+2. `src/open_projection.py` and P1, P2, P3′, P4′, P5, P6. Stop if any fails.
+3. C3 static interface (3 grids × 2 normals). Stop if it fails.
+4. A 400-step pilot at $N_x=400$, $r=10^{-3}$, both normals, for the budget check.
+5. P10 at $N_x=200$ (`legacy` only).
+6. Coupled paired runs, $r=0.1$ then $r=10^{-3}$, coarse to fine.
+7. New tests and the full suite.
+
+**C8. Stop conditions (added to §7).** Any of SI1–SI3, C4a–C4c, C5, P7′ or P8′ fails: stop at the first occurrence and report the run, step and size. Gates are never re-scored or retuned; a mis-specified criterion is corrected only in a new amendment after review.
+
+**C9. CPU budget and command.**
+
+| Item | CPU s |
+|---|---:|
+| Development and smoke | 60 |
+| P1–P6 stand-alone | 15 |
+| C3 static interface, 3 grids × 2 normals | 300 |
+| Pilots (both normals) | 10 |
+| P10 | 30 |
+| Coupled runs, 2 ratios × 2 normals × 115 s × 1.8 | 830 |
+| New tests | 20 |
+| Suite, before and after | 190 |
+| **Estimate** | **1,455** |
+| **Ceiling** | **1,800** |
+
+- The §6 rule applies: if the pilot projection ($1.5\times$ plus a 200 s suite reserve) exceeds what is left, the stage stops and is left PENDING with the exact commands. Grids, ratios and normals are not cut to fit.
+- Before running: check free disk space (23 GiB free, 95 % used, at the time of writing) and memory pressure.
+- **Command.** `.venv/bin/python -m scripts.heatflux_audit.m20 --cpu-cap 1600 --amendment C`. Results go to `scripts/heatflux_audit/results/milestone_20_stage2.json`.
+
+**C10. Approval.** This amendment is written for review. No Stage 2 code is written until it is approved.

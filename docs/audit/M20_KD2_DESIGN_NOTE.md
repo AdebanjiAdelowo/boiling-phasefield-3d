@@ -65,3 +65,5 @@ The recommendation above is unchanged. These conditions tighten how (i) would be
    - With unequal densities, $\partial_t\rho=(\rho_v-\rho_l)\,\partial_t\phi$ wherever $\phi$ changes, so the source sees **every** change in $\phi$.
    - Far-field growth of $\phi$ under the current regularisation ([KD-3](KNOWN_DEFECTS.md)) would therefore drive a spurious bulk divergence of order $(\rho_l-\rho_v)\,\partial\phi/\partial t$ away from the interface. That divergence has nothing to do with phase change.
    - Any (i) gate run before the KD-3 fix (planned as M21) would mix the two effects. The (i) gates therefore run only through the KD-3-fixed phase operator, once M21 has passed.
+
+**Superseded (2026-12-06).** Condition 2 above cannot be met, because M21 ended NO-GO. [M20 Amendment C](MILESTONE_20_PROTOCOL.md) replaces it with a paired `legacy`/`bounded` counterfactual and a direct far-field source bound. Condition 1 is kept as gate C3.
