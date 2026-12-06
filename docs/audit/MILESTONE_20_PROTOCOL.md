@@ -389,3 +389,116 @@ Before each stage, I check free disk space and memory pressure. I project each s
 - **Command.** `.venv/bin/python -m scripts.heatflux_audit.m20 --cpu-cap 1600 --amendment C`. Results go to `scripts/heatflux_audit/results/milestone_20_stage2.json`.
 
 **C10. Approval.** This amendment is written for review. No Stage 2 code is written until it is approved.
+
+---
+
+## Amendment D (written after the Amendment C stop; committed before any Amendment D code or run)
+
+**D0. Status and provenance.**
+
+- Written on 2026-12-06 with knowledge of the Amendment C result (`4c4ba04`):
+  - P1–P6 passed;
+  - all six C3 static runs diverged within 9 to 12 steps, with both normals;
+  - development smoke at $N_x=100$ showed vapour-side source growth of about 3.9 per step at $r=0.1$ and 9.5 at $r=10^{-3}$.
+- **Stage 2 under Amendment C stays NO-GO** as recorded and is not re-scored. Stage 2 under this amendment is a new, complete run.
+- **What D changes.** It replaces C1, the lagged momentum split, with a same-step, discretely consistent scheme (D1). It restates the gates that depend on the scheme (D2, D5). Everything else in Amendment C stands unless stated: C0's rationale and scope, C3, C4, C6 and C8.
+
+**D1. Scheme: same-step volume projection with consistent advective fluxes (replaces C1).**
+
+Per step, for all rows, starting from $\phi^n$:
+
+1. **Non-advective rate.** $A'_i$ is the output of `phase_rhs_1d` (the logistic phase source plus Allen–Cahn diffusion and sharpening, with the selected normal). For $r<1$, $A'$ excludes advection.
+2. **Projection.** Use the §4.1 MAC grid, solver and boundary conditions (`src/open_projection.project`, unchanged), with $\mathbf u^*=0$: $D\mathbf u=S_D$, where $S_D=(1-r)A'$. The wall face is exactly 0 and $\psi=0$ at the outlet.
+3. **Advection with the same $\mathbf u$.** $\phi^{n+1}=\phi^n+\Delta t\,[A'-D(\phi_f\mathbf u)]$.
+   - $\phi_f$ is the arithmetic mean on interior faces and $\phi_{N_x-1}$ on the outlet face. Wall flux is 0. These are the Stage 1 fluxes.
+   - If $\mathbf u$ is identically zero, the advective term is skipped, as in `m20.run`.
+4. **Thermal update** unchanged: the M19 route, with the front $s=\Delta x\sum\phi$.
+
+**Exact consequences used by the gates.**
+
+- **Mass.** With $\rho=\rho_l+(\rho_v-\rho_l)\phi$ and the face density $\rho_f=\rho_l+(\rho_v-\rho_l)\phi_f$ (`face_density_x`), $\rho_l(1-r)=\rho_l-\rho_v$ gives
+  $$\rho^{n+1}-\rho^n=-\Delta t\,D(\rho_f\mathbf u)+\Delta t\,\rho_l\big(S_D-D\mathbf u\big).$$
+  So discrete continuity, the target of design-note option (i), holds to the projection residual, with no lag and no division by $\rho$.
+- **Outlet.** Per row, $(\rho_f u)_{\text{out}}=(\rho_l-\rho_v)(s^{n+1}-s^n)/\Delta t$, to the same residual.
+- **Source part.** $(1-r)\,\dot m'''/\rho_v=\dot m'''(1/\rho_v-1/\rho_l)$, the volume source $S_V$ of §4.1. The Allen–Cahn part, $(1-r)\times$ Allen–Cahn, is the term whose spurious velocity C3 bounds.
+- **Ratio 1.** $S_D\equiv0$, so $\mathbf u\equiv0$ and the run is the Stage 1 / M19 arithmetic.
+
+**Why the C1 feedback is absent (heuristic; C3 is the test).**
+
+- $\mathbf u$ is a linear function of $A'(\phi^n)$ alone, so there is no velocity state carried between steps.
+- In the vapour ($\phi\approx1$), $D(\phi_f\mathbf u)\approx D\mathbf u=(1-r)A'$. So the step is $\phi^{n+1}\approx\phi^n+\Delta t\,r\,A'$.
+- In the liquid ($\phi\approx0$), it is $\phi^n+\Delta t\,A'$.
+- The coupling therefore multiplies the existing explicit rate by a factor between $r$ and 1, never by $(\rho_l-\rho_v)/\rho_v$.
+- This is an argument, not a result. Stability is decided only by C3 and the stop rule D6.
+
+**D2. P-series under D1 (replaces C2 where they conflict).**
+
+- **P1, P2, P3′, P4′, P5, P6.** Re-run unchanged, because the solver is unchanged.
+- **P7″. Divergence (every step).** $\max|D\mathbf u-S_D|\le\tau_D$, with $\tau_D=4u\kappa\|S_D\|_\infty$.
+- **P8″. Mass (every step and record), per row.**
+  - **Ledger:** $\big|M^n-M^0+\sum_{m\le n}\Delta t\,(\rho_fu)^m_{\text{out}}\big|\le4\,n\,N_x\,u\,\rho_lL_x+\rho_lL_x\sum_{m\le n}\Delta t\,\tau_D^m$, where $M=\Delta x\sum\rho$.
+  - **Per step:** $\big|(\rho_fu)_{\text{out}}-(\rho_l-\rho_v)(s^{n+1}-s^n)/\Delta t\big|\le\rho_l\tau_DL_x+4N_xu\,\rho_lL_x/\Delta t$.
+  - The second term in each bound is the round-off of evaluating $\Delta x\sum\rho$ and $\Delta x\sum\phi$.
+- **P9′.** As C2. The cumulative outlet volume is $V=\sum\Delta t\,u_{\text{out}}$.
+- **P10.** As registered: at $r=1$, $\mathbf u\equiv0$, and the run is bitwise equal to Stage 1 at $r=1$, and so to M19, at $N_x=200$.
+
+**D3. Static interface.** C3 unchanged: the case, grids, normals, SI1–SI3, the floor and the stop rule. With D1, the static velocity is driven by $(1-r)\times$ Allen–Cahn alone.
+
+**D4. Paired counterfactual.** C4a–C4c unchanged.
+
+**D5. Far-field source bound (replaces C5).**
+
+- $F(t)=\big|\sum_{x_i\ge s+20\varepsilon}S_{D,i}\,\Delta x\big|\,\big/\,\big|\sum_iS_{D,i}\,\Delta x\big|\le10^{-4}$, at every record and for both normals.
+- **Why it changes.** Under D1, $S_D$ is what drives the velocity. Under C1 that was $S_M$. The bound and the region are unchanged.
+- $S_M=-(\rho^{n+1}-\rho^n)/\Delta t$ and the C5 ratio computed with it are reported, not gated.
+
+**D6. Stop conditions (added to §7 and C8).**
+
+- Divergence is a gate failure, recorded with its step: a non-finite $S_D$, $\max|S_D|>10^{30}$, or an exception from the thermal operator.
+- Any of P7″ or P8″ fails: stop at the first occurrence.
+- C8 otherwise unchanged.
+
+**D7. Development smoke (disclosure rule).**
+
+- At most 50 steps at $N_x=100$ for each of $r\in\{1,0.1,10^{-3}\}$, $\phi$-normal `legacy`, coupled only. No static run.
+- Every value seen is listed in the report before the gated results. Nothing is changed after it, except crash-to-failure handling.
+
+**D8. Execution order (replaces C7).**
+
+1. P1–P6 (the golden test is already committed at `6f68fcb`).
+2. D3 static interface (3 grids × 2 normals). Stop if it fails.
+3. Pilot: 400 steps at $N_x=400$, $r=10^{-3}$, both normals and Stage 1′.
+4. Ratio-1 base runs (Stage 1 harness, 5 grids). They must reproduce the stored M19 metrics, and D2′, D3 and P10 need them. Then P10.
+5. Coupled paired runs, $r=0.1$ then $10^{-3}$, coarse to fine, each followed by its Stage 1′ rerun for S1. The rerun must reproduce the stored Stage 1′ metrics; this is reported.
+6. Scoring (T9–T12, P9′, D3a–D3c), new tests, and the full suite.
+
+**D9. CPU budget and command (replaces C9).** The ceiling is 1,800 CPU s for Stage 2 under D, separate from the 89 s used under C. Unlike C9, this table includes the ratio-1 base runs and the Stage 1′ reruns, which C9 omitted.
+
+| Item | CPU s |
+|---|---:|
+| Development smoke (D7) | 10 |
+| P1–P6 | 5 |
+| D3 static interface | 300 |
+| Pilot | 10 |
+| Ratio-1 base runs | 120 |
+| P10 | 30 |
+| Coupled runs, 2 ratios × 2 normals | 660 |
+| Stage 1′ reruns for S1 | 255 |
+| New tests | 20 |
+| Suite, before and after | 190 |
+| **Estimate** | **1,600** |
+| **Ceiling** | **1,800** |
+
+- The §6 pilot rule applies: $1.5\times$ the projected cost plus a 200 s suite reserve.
+- Check disk space and memory pressure before running.
+- **Command.** `.venv/bin/python -m scripts.heatflux_audit.m20 --cpu-cap 1600 --amendment D`. Results go to `scripts/heatflux_audit/results/milestone_20_stage2_D.json`.
+
+**D10. Unchanged.**
+
+- No edit to `pressure.py`, `flow.py`, `operators.py`, `solver.py`, `open_projection.py`'s solver functions, or any existing test.
+- No `run_2d` wiring, no default change, no 2-D/3-D change.
+- The mirror configuration is out of scope.
+- The M21 NO-GO stands, and `bounded` is a counterfactual only.
+- The strict xfails recording the C1 divergence stay.
+
+**D11. Approval.** This amendment is written for review. No Amendment D code is written until it is approved.
