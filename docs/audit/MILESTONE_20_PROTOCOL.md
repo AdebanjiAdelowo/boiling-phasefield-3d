@@ -502,3 +502,73 @@ Per step, for all rows, starting from $\phi^n$:
 - The strict xfails recording the C1 divergence stay.
 
 **D11. Approval.** This amendment is written for review. No Amendment D code is written until it is approved.
+
+---
+
+## Amendment E (written after the Amendment D stop; committed before any Amendment E code or run)
+
+**E0. Status and provenance.**
+
+- Written on 2026-12-06 with knowledge of the Amendment D result (`982bfea`):
+  - the same-step scheme is stable, and P1–P6, SI2 and SI3 pass;
+  - SI1 fails: a first-step static dipole velocity of $4.49\times10^{-4}$ m/s on every grid, from Allen–Cahn relaxation of the initial profile entering $S_D$;
+  - D7 smoke: $u_{\text{out}}$ within about 0.03 % of exact at $r\in\{0.1,10^{-3}\}$.
+- **Stage 2 under Amendments C and D stays NO-GO** as recorded. Stage 2 under this amendment is a new, complete run.
+- **The choice.** Option (b) of the Amendment D report: keep the D1 same-step structure, and drop the Allen–Cahn part from the volume source.
+- **What E gives up.** Exact local continuity inside the interface. Global mass stays exact. The size of the local violation is measured (E3) but **not gated**; this was decided before any run.
+- **Scope of the conclusion.** E verifies the planar, laterally uniform open-outlet route only. A GO here resolves KD-2 for the Roccon §3.2 benchmark configuration on this route. It does **not** change `ns_step_2d`/`ns_step_3d`. A volume-form projection there needs the variable-coefficient treatment discussed in the design note, which is a separate milestone.
+
+**E1. Scheme (replaces D1).**
+
+Per step, for all rows, starting from $\phi^n$:
+
+1. **Rates.** $A'_i$ is the output of `phase_rhs_1d`, unchanged: the logistic source $\dot m'''_i/\rho_v$ plus the Allen–Cahn part $C_i$. $\dot m'''$ is the M19 normalised kernel, as in A0.
+2. **Projection.** $D\mathbf u=S_V$ with $S_V=\dot m'''(1/\rho_v-1/\rho_l)$, the §4.1 source. Same MAC solver and boundary conditions as before, $\mathbf u^*=0$, solved in the same step.
+3. **Advection.** $\phi^{n+1}=\phi^n+\Delta t\,[A'-D(\phi_f\mathbf u)]$, with the D1 face fluxes. The advective term is skipped if $\mathbf u\equiv0$.
+4. **Thermal update** unchanged.
+
+**Consequences.**
+
+- **Laterally uniform rows.** The projected face velocity is $u_f=(1-r)\,\dot s^n\,C_f$, the A1 kernel profile with the exact front speed replaced by the computed one. So Stage 2 under E is Stage 1′ with the computed $\dot s$ in place of the exact one. D3 and S1 compare exactly that.
+- **Local continuity residual.** $R_i=(\rho^{n+1}_i-\rho^n_i)/\Delta t+[D(\rho_f\mathbf u)]_i=(\rho_v-\rho_l)\,C_i$, plus the solve residual.
+- **Global mass.** `phase_rhs_1d` has zero Allen–Cahn flux at both ends, so $\sum_iC_i\,\Delta x=0$ to round-off. The global mass ledger is therefore exact.
+- **Static interface and ratio 1.** With no phase source, $S_V\equiv0$, so $\mathbf u\equiv0$. At $r=1$, $S_V\equiv0$ as well.
+
+**E2. Gates under E1 (replace D2 and D5 where they conflict).**
+
+- **P1–P6** re-run, and **P10** as registered.
+- **P7‴. Divergence.** $\max|D\mathbf u-S_V|\le\tau_E=4u\kappa\|S_V\|_\infty$ at every step.
+- **P8‴. Global mass, per row, every step.**
+  - Notation: $c_m=(\rho_l-\rho_v)\cdot4N_xu\,\|C^m\|_\infty L_x$ is the round-off of $\sum C\,\Delta x$ at step $m$.
+  - **Ledger:** $\big|M^n-M^0+\sum_{m\le n}\Delta t\,(\rho_fu)^m_{\text{out}}\big|\le4nN_xu\,\rho_lL_x+\sum_{m\le n}\Delta t\big(\rho_l\tau_E^mL_x+c_m\big)$.
+  - **Per step:** $\big|(\rho_fu)_{\text{out}}-(\rho_l-\rho_v)(s^{n+1}-s^n)/\Delta t\big|\le\rho_l\tau_EL_x+4N_xu\,\rho_lL_x/\Delta t+c_n$.
+- **C3 (implementation check; SI1–SI3 unchanged).** The static velocity must be **identically zero** on every face and step. SI1–SI3 then pass by the floor. Any nonzero velocity is a harness defect and stops the stage.
+- **C4a–C4c** unchanged.
+- **D5′. Far-field bound.** As D5, with $S_V$ in place of $S_D$, still $\le10^{-4}$.
+- **P9′, T1′, T2–T12, D2′, D3a–D3c and S1** unchanged and scored on the primary run.
+
+**E3. Local continuity, reported only.**
+
+- At every record, for both normals:
+  - $L(t)=\tfrac12\sum_i|R_i|\,\Delta x$, the rate at which the dipole moves mass;
+  - $L(t)/\big[(\rho_l-\rho_v)\,\dot s_{\text{exact}}(t)\big]$, the same rate relative to the physical interfacial mass rate;
+  - the time-averaged $L$ over the run.
+- Also the grid trend of $\max_tL$ and of $L$ at 40 s.
+- **Not gated.** Interpretation is left to the report. The Amendment D static run makes it likely that $L$ is of order the physical rate during the initial transient.
+
+**E4. Stop conditions.** D6 applies, with $S_V$ in place of $S_D$ and P7‴ and P8‴ in place of P7″ and P8″. A nonzero C3 velocity also stops the stage.
+
+**E5. Development smoke.** The D7 rule applies unchanged: at most 50 steps at $N_x=100$ for each $r$, `legacy`, coupled only, every value disclosed.
+
+**E6. Execution order.** D8, with E in place of D.
+
+**E7. CPU and command.**
+
+- The ceiling is 1,800 CPU s, separate from C (89 s) and D (161 s). The D9 table applies, about 1,600 s.
+- The §6 pilot rule applies, with the 200 s suite reserve.
+- Check disk space and memory pressure first.
+- **Command.** `.venv/bin/python -m scripts.heatflux_audit.m20 --cpu-cap 1600 --amendment E`. Results go to `scripts/heatflux_audit/results/milestone_20_stage2_E.json`.
+
+**E8. Unchanged.** D10 applies. The strict xfails for the C1 divergence stay. The Amendment D tests stay as records of that scheme.
+
+**E9. Approval.** This amendment is written for review. No Amendment E code is written until it is approved.
