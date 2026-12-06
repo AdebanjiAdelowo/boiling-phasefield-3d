@@ -152,8 +152,11 @@ def p6():
 
 
 # ------------------------------------------------------------------------------------ the step loop
-def run_c(p, phi0, T0f, ref, record_times, phase_normal="legacy", static=False, gated=True):
-    """m20.run with the projected velocity of Amendment C1.
+def run_c(p, phi0, T0f, ref, record_times, phase_normal="legacy", static=False, gated=True, scheme="C"):
+    """m20.run with the projected velocity of Amendment C1 (scheme="C") or Amendment D1 (scheme="D").
+
+    D1: A' = phase_rhs_1d for every row, S_D = (1 - r) A', project D u = S_D in the same step, then
+    advect phi with that u (Stage 1 face fluxes) and run the thermal update.
 
     static=True is the C3 case: no phase source, no thermal update, u^0 = 0.
     gated=True raises GateStop at the first P7' or P8' violation (C8)."""
@@ -202,10 +205,11 @@ def run_c(p, phi0, T0f, ref, record_times, phase_normal="legacy", static=False, 
     max_energy_B = max_impulse_B = 0.0
     p7 = dict(max_ratio=0.0, max_residual=0.0)
     p8 = dict(step_max_ratio=0.0, ledger_max_ratio=0.0, ledger_max=0.0)
+    tau_sum = 0.0
     static_peak = dict(u_vapour=0.0, u_liquid=0.0, w_vapour=0.0, w_liquid=0.0)
 
     u = np.zeros((ny, nx + 1))
-    if not static and speeds[0] != 0.0:                       # C1 lag: u^0 is the A1 profile at t0
+    if scheme == "C" and not static and speeds[0] != 0.0:     # C1 lag: u^0 is the A1 profile at t0
         for r in range(ny):
             w = source_kernel(phi[r], "logistic")
             u[r] = speeds[0] * (np.concatenate(([0.0], np.cumsum(w))) / w.sum())
@@ -214,16 +218,40 @@ def run_c(p, phi0, T0f, ref, record_times, phase_normal="legacy", static=False, 
     for step in range(n_steps):
         phi_old = phi.copy()
         s_old = s.copy()
+        if scheme == "D":                                      # D1 steps 1-2: A', S_D, same-step projection
+            A = np.empty((ny, nx))
+            sd = np.zeros(ny)
+            for r in range(ny):
+                if static:
+                    mdot_vol = np.zeros(nx)
+                else:
+                    pre = op.advance(E[r], s[r], s[r], dt, walls)
+                    sd[r] = (pre.interface_flux[0] - pre.interface_flux[1]) / latent
+                    w = source_kernel(phi[r], "logistic")
+                    mdot_vol = p.rho_v * sd[r] * w / (dx * w.sum())
+                A[r] = phase_rhs_1d(phi[r], mdot_vol, gamma, p, phase_normal)
+            S = (1.0 - ratio) * A
+            normS = float(np.max(np.abs(S)))
+            if not np.isfinite(normS) or normS > 1e30:
+                raise Diverged(f"projection source diverged at step {step} (t - t0 = {(step + 1) * dt:.6g} s), "
+                               f"max|S_D| = {normS:.3g}")
+            wx, wy, _ = opj.project(zx, zy, S, dx, dy)
+            u = wx
+            rho_f = opj.face_density_x(rho_now)
         for r in range(ny):
-            if static:
-                mdot_vol = np.zeros(nx)
-                sdot = 0.0
+            if scheme == "D":
+                sdot = sd[r]
+                rhs = A[r]
             else:
-                pre = op.advance(E[r], s[r], s[r], dt, walls)
-                sdot = (pre.interface_flux[0] - pre.interface_flux[1]) / latent
-                w = source_kernel(phi[r], "logistic")
-                mdot_vol = p.rho_v * sdot * w / (dx * w.sum())
-            rhs = phase_rhs_1d(phi[r], mdot_vol, gamma, p, phase_normal)
+                if static:
+                    mdot_vol = np.zeros(nx)
+                    sdot = 0.0
+                else:
+                    pre = op.advance(E[r], s[r], s[r], dt, walls)
+                    sdot = (pre.interface_flux[0] - pre.interface_flux[1]) / latent
+                    w = source_kernel(phi[r], "logistic")
+                    mdot_vol = p.rho_v * sdot * w / (dx * w.sum())
+                rhs = phase_rhs_1d(phi[r], mdot_vol, gamma, p, phase_normal)
             uf = u[r]
             if np.any(uf):                                     # r = 1: never taken, as in m20.run
                 F = np.empty(nx + 1)
@@ -249,42 +277,55 @@ def run_c(p, phi0, T0f, ref, record_times, phase_normal="legacy", static=False, 
                 if r == 0:
                     trace_q[step] = st.interface_flux[0]
             s[r] = s_new
-        # ---- projection (C1) ----
         rho_new = p.rho_l + drho * phi
-        S = -(rho_new - rho_now) / dt
-        normS = float(np.max(np.abs(S)))
-        if not np.isfinite(normS) or normS > 1e30:
-            raise Diverged(f"projection source diverged at step {step} (t - t0 = {(step + 1) * dt:.6g} s), "
-                           f"max|S_M| = {normS:.3g}")
-        wx, wy, _ = opj.project(zx, zy, S, dx, dy)
-        u = wx / opj.face_density_x(rho_new)
+        S_M = -(rho_new - rho_now) / dt
+        if scheme == "C":
+            # ---- projection (C1) ----
+            S = S_M
+            normS = float(np.max(np.abs(S)))
+            if not np.isfinite(normS) or normS > 1e30:
+                raise Diverged(f"projection source diverged at step {step} (t - t0 = {(step + 1) * dt:.6g} s), "
+                               f"max|S_M| = {normS:.3g}")
+            wx, wy, _ = opj.project(zx, zy, S, dx, dy)
+            u = wx / opj.face_density_x(rho_new)
+            mflux = wx[:, -1]
+        else:
+            mflux = rho_f[:, -1] * u[:, -1]                      # (rho_f u)_out with rho_f at time n
         rho_now = rho_new
-        # P7', P8'
+        # P7'/P7'', P8'/P8''
         tau = 4 * U * kappa * normS
         res7 = float(np.max(np.abs(opj.divergence(wx, wy, dx, dy) - S)))
         r7 = 0.0 if res7 == 0.0 else (np.inf if tau == 0.0 else res7 / tau)
         p7["max_ratio"] = max(p7["max_ratio"], r7)
         p7["max_residual"] = max(p7["max_residual"], res7)
-        step_res = np.abs(wx[:, -1] - (p.rho_l - p.rho_v) * (s - s_old) / dt)
-        r8 = 0.0 if not np.any(step_res) else (np.inf if tau == 0.0 else float(np.max(step_res)) / (tau * p.Lx))
+        step_res = np.abs(mflux - (p.rho_l - p.rho_v) * (s - s_old) / dt)
+        if scheme == "C":
+            sb = tau * p.Lx
+        else:
+            sb = p.rho_l * tau * p.Lx + 4 * nx * U * p.rho_l * p.Lx / dt
+        r8 = 0.0 if not np.any(step_res) else (np.inf if sb == 0.0 else float(np.max(step_res)) / sb)
         p8["step_max_ratio"] = max(p8["step_max_ratio"], r8)
-        mass_out += dt * wx[:, -1]
+        mass_out += dt * mflux
         vol_out += dt * u[:, -1]
         ledger = np.abs(dx * rho_new.sum(axis=1) - M0 + mass_out)
+        tau_sum += dt * tau
         lb = 4 * (step + 1) * nx * U * p.rho_l * p.Lx
+        if scheme == "D":
+            lb += p.rho_l * p.Lx * tau_sum
         p8["ledger_max"] = max(p8["ledger_max"], float(np.max(ledger)))
         p8["ledger_max_ratio"] = max(p8["ledger_max_ratio"], float(np.max(ledger)) / lb)
         if gated and not static and (r7 > 1.0 or r8 > 1.0 or p8["ledger_max_ratio"] > 1.0):
-            raise GateStop(f"P7'/P8' violated at step {step}: P7 ratio {r7:.3g}, P8 step ratio {r8:.3g}, "
+            raise GateStop(f"P7/P8 ({scheme}) violated at step {step}: P7 ratio {r7:.3g}, P8 step ratio {r8:.3g}, "
                            f"ledger ratio {p8['ledger_max_ratio']:.3g} (C8)")
         trace_V[step + 1] = vol_out[0]
         trace_uout[step] = u[0, -1]
         if static:
             vap = faces < s[0]
+            wfield = wx if scheme == "C" else rho_f * u
             static_peak["u_vapour"] = max(static_peak["u_vapour"], float(np.max(np.abs(u[:, vap]), initial=0.0)))
             static_peak["u_liquid"] = max(static_peak["u_liquid"], float(np.max(np.abs(u[:, ~vap]), initial=0.0)))
-            static_peak["w_vapour"] = max(static_peak["w_vapour"], float(np.max(np.abs(wx[:, vap]), initial=0.0)))
-            static_peak["w_liquid"] = max(static_peak["w_liquid"], float(np.max(np.abs(wx[:, ~vap]), initial=0.0)))
+            static_peak["w_vapour"] = max(static_peak["w_vapour"], float(np.max(np.abs(wfield[:, vap]), initial=0.0)))
+            static_peak["w_liquid"] = max(static_peak["w_liquid"], float(np.max(np.abs(wfield[:, ~vap]), initial=0.0)))
         # ---- bookkeeping as m20.run ----
         trace_s[step + 1] = s[0]
         if liquid_nonzero is None and np.any(E[:, 1, :] != 0):
@@ -322,6 +363,7 @@ def run_c(p, phi0, T0f, ref, record_times, phase_normal="legacy", static=False, 
                                 phi_min=float(phi.min()), phi_max=float(phi.max()),
                                 far_phi=float(np.max(phi[0][far], initial=0.0)),
                                 far_source_ratio=(num / den) if den > 0 else (0.0 if num == 0 else np.inf),
+                                far_source_ratio_SM=_far_ratio(S_M[0], far, dx),
                                 V=float(vol_out[0]), u_out=float(u[0, -1]),
                                 u_vapour_now=float(np.max(np.abs(u[0][vap]), initial=0.0)),
                                 u_liquid_now=float(np.max(np.abs(u[0][~vap]), initial=0.0)),
@@ -339,6 +381,12 @@ def run_c(p, phi0, T0f, ref, record_times, phase_normal="legacy", static=False, 
                 trace_V=trace_V, trace_u_out=trace_uout, P7=p7, P8=p8, kappa=kappa, static_peak=static_peak,
                 w_final_zero=bool(not np.any(wx)))
     return dict(phi=phi, T=T, planar_cutcell=diag)
+
+
+def _far_ratio(src, far, dx):
+    den = abs(float(np.sum(src) * dx))
+    num = abs(float(np.sum(src[far]) * dx))
+    return (num / den) if den > 0 else (0.0 if num == 0 else float("inf"))
 
 
 def setup(nx, ratio, t_end=HORIZON):
@@ -392,11 +440,11 @@ def score_one(rows, key, floor):
                 floor=floor, passes_by_floor=all_floor)
 
 
-def static_case(nx, normal):
+def static_case(nx, normal, scheme="C"):
     p, ref, phi0, T0f = setup(nx, 1e-3)
     try:
         with np.errstate(all="ignore"):
-            res = run_c(p, phi0, T0f, ref, RECORDS, normal, static=True, gated=False)
+            res = run_c(p, phi0, T0f, ref, RECORDS, normal, static=True, gated=False, scheme=scheme)
     except (Diverged, ValueError, FloatingPointError) as exc:
         return dict(nx=nx, dx=p.dx, normal=normal, peak_u=float("inf"), peak_w=float("inf"), diverged=str(exc))
     d = res["planar_cutcell"]
@@ -409,17 +457,18 @@ def static_case(nx, normal):
 
 
 # ------------------------------------------------------------------------------------ main
-def main(cap):
+def main(cap, scheme="C"):
+    out_path = OUT if scheme == "C" else OUT.with_name("milestone_20_stage2_D.json")
     start = process_time()
     signal.signal(signal.SIGPROF, lambda *_: (_ for _ in ()).throw(TimeoutError("CPU ceiling reached")))
     signal.setitimer(signal.ITIMER_PROF, cap)
-    data = dict(provenance=provenance(), protocol="MILESTONE_20_PROTOCOL.md Amendment C, Stage 2",
+    data = dict(provenance=provenance(), protocol=f"MILESTONE_20_PROTOCOL.md Amendment {scheme}, Stage 2", scheme=scheme,
                 grids=GRIDS, ratios=[0.1, 1e-3], normals=NORMALS, cpu_ceiling=cap, ledger=[])
 
     def save():
-        tmp = OUT.with_suffix(".tmp")
+        tmp = out_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(data, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)) + "\n")
-        os.replace(tmp, OUT)
+        os.replace(tmp, out_path)
 
     def ledger(item, t0):
         data["ledger"].append(dict(item=item, cpu_seconds=process_time() - t0))
@@ -449,7 +498,7 @@ def main(cap):
             st = {normal: {} for normal in NORMALS}
             for nx in STATIC_GRIDS:
                 for normal in NORMALS:
-                    st[normal][str(nx)] = static_case(nx, normal)
+                    st[normal][str(nx)] = static_case(nx, normal, scheme)
                     data["C3"] = dict(U_min=U_min, bound=1e-2 * U_min, runs=st)
                     save()
                     print("static", nx, normal, st[normal][str(nx)]["peak_u"], flush=True)
@@ -485,7 +534,7 @@ def main(cap):
             p, ref, phi0, T0f = setup(400, 1e-3, t_end=400 * m19.dt_for(400))
             for normal in NORMALS:
                 t1 = process_time()
-                run_c(p, phi0, T0f, ref, (), normal)
+                run_c(p, phi0, T0f, ref, (), normal, scheme=scheme)
                 rates[normal] = (process_time() - t1) / 400
             t1 = process_time()
             m20.run(p, phi0, T0f, ref, ())
@@ -521,7 +570,7 @@ def main(cap):
             ledger("Ratio-1 base runs (Stage 1 harness, 5 grids)", tick)
             tick = process_time()
             p, ref, phi0, T0f = setup(200, 1.0)
-            r10 = run_c(p, phi0, T0f, ref, RECORDS, "legacy")
+            r10 = run_c(p, phi0, T0f, ref, RECORDS, "legacy", scheme=scheme)
             b = base[200][2]
             d10, db = r10["planar_cutcell"], b["planar_cutcell"]
             p10 = dict(w_zero_final=d10["w_final_zero"], P7=d10["P7"], P8=d10["P8"],
@@ -548,7 +597,10 @@ def main(cap):
                     out = {}
                     mets = {}
                     for normal in NORMALS:
-                        res = run_c(p, phi0, T0f, ref, RECORDS, normal)
+                        try:
+                            res = run_c(p, phi0, T0f, ref, RECORDS, normal, scheme=scheme)
+                        except ValueError as exc:                 # D6: thermal-operator exception is a failure
+                            raise GateStop(f"Operator exception at r = {ratio}, Nx = {nx}, {normal}: {exc}") from exc
                         met = m19.metrics(p, ref, res)
                         met["exact_checks"] = m20.thermal_exact_B(p, ref, res, met)
                         d = res["planar_cutcell"]
@@ -557,6 +609,7 @@ def main(cap):
                         met["u_out_pointwise"] = u_out_pointwise(p, ref, res)
                         met["far_phi_max"] = max(r["far_phi"] for r in d["records"])
                         met["C5_max"] = max(r["far_source_ratio"] for r in d["records"])
+                        met["C5_SM_max_reported"] = max(r["far_source_ratio_SM"] for r in d["records"])
                         met["u_vapour_tail_max"] = d["u_vapour_tail_max"]
                         met["outlet_phase_outflow"] = d["outlet_phase_outflow"]
                         met["distortion_max"] = max(r["distortion"] for r in d["records"])

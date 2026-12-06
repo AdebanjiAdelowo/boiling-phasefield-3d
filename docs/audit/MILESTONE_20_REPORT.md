@@ -204,3 +204,58 @@ Protocol: [MILESTONE_20_PROTOCOL.md](MILESTONE_20_PROTOCOL.md), Amendment C. Har
 ### Stage 2 decision
 
 **NO-GO under Amendment C.** `src/open_projection.py` passes its stand-alone gates and stays opt-in. Defaults, golden values and the periodic path are unchanged. KD-2 remains open. The next step is a reviewed Amendment D, either with the corrected scheme above or with another choice.
+
+---
+
+## Stage 2 under Amendment D: STOPPED at C3 (SI1)
+
+**Outcome.** The D1 scheme is **stable**, and P1–P6 passed. The static-interface gate failed on **SI1**: the peak spurious velocity is $4.49\times10^{-4}$ m/s on every grid and with both normals, against the bound $2.42\times10^{-6}$ m/s. SI2 and SI3 passed. Following D8, no coupled run was made. Nothing is retuned.
+
+Results: `scripts/heatflux_audit/results/milestone_20_stage2_D.json`. Command: `m20 --cpu-cap 1600 --amendment D`.
+
+### Development smoke (D7 disclosure; seen before the gated run)
+
+50 steps at $N_x=100$, `legacy`, coupled, 0.1 CPU s:
+
+| $r$ | Values seen |
+|---|---|
+| 1 | Bitwise equal to the Stage 1 run; $\mathbf u\equiv0$; P7″ and P8″ residuals 0 |
+| 0.1 | P7″ 0.016, P8″ step 4.3e-4 and ledger 3.0e-3 (as fractions of their bounds); C5 3.4e-9; $u_{\text{out}}=2.776\times10^{-4}$ against exact $2.775\times10^{-4}$ m/s |
+| $10^{-3}$ | P7″ 0.017, P8″ step 4.5e-4 and ledger 2.0e-3; C5 3.4e-9; $u_{\text{out}}=3.081\times10^{-4}$ against exact $3.080\times10^{-4}$ m/s |
+
+No static run was made in the smoke. Nothing was changed after it.
+
+### Gate table
+
+| Gate | Result | Values |
+|---|---|---|
+| P1–P6 | PASS | As under Amendment C (same solver; re-run). |
+| **SI1** | **FAIL** | Peak $\lvert u\rvert$ = 4.4912e-4, 4.4923e-4 and 4.4903e-4 m/s at $N_x$ = 100, 200 and 400, identical for both normals, against $2.42\times10^{-6}$ m/s (×186). |
+| SI2 | PASS | The peak at 400 does not exceed the peak at 100; fitted order 1.5e-4, so the peak is flat in $h$. |
+| SI3 | PASS | `legacy` / `bounded` ratio 1.000 on every grid. |
+| Pilot, P10, coupled runs, P7″–P9′, C4, D5, T-, D- and S-series | not run | Stopped at C3 as registered. |
+
+### What the static velocity is
+
+- **When and where.** The peak is at the **first step**. It sits at the interface and is equal on the vapour and liquid sides. Then it decays: on the vapour side, from 1.7e-4, 1.1e-4 and 6.6e-5 m/s at 0.5 s (for $N_x$ = 100, 200, 400) to 3.6e-9, 4.6e-6 and 1.7e-6 m/s at 15.3 s. The outlet velocity stays at round-off (about 1e-17), so it is a dipole with no net flux, as the design-note addendum predicted. The front drifts by at most 3e-15 m.
+- **Cause (labelled diagnostic, not a gate).**
+  - The initial cell-averaged logistic profile is not an exact equilibrium of the discrete Allen–Cahn operator. With $\varepsilon=1.5\Delta x$ fixed on every grid, the relative mismatch does not shrink under refinement.
+  - At the first step, $\max\lvert A'\rvert$ is 0.054 s⁻¹ at $N_x=100$ and 0.215 s⁻¹ at 400, scaling as $1/\varepsilon$. Its integral across the interface width gives $u\approx4.5\times10^{-3}\gamma$ on every grid.
+  - KD-3 plays no part: the two normals are identical to 15 digits.
+- **What this means.** The Allen–Cahn term in $S_D=(1-r)A'$ turns the numerical relaxation of the profile into a mixture velocity. At its peak this is about 1.5 times the physical liquid speed, and it is not reduced by refinement at fixed $\varepsilon/\Delta x$. This is exactly the risk C3 was registered to catch.
+
+### CPU and suite
+
+- **Gated harness:** 75.6 CPU s (P1–P6 0.06; C3 75.5). Smoke 0.1. Suite 85.5. **Total about 161 / 1,800.**
+- **Suite:** 197 passed, 5 xfailed, 1 warning. That is 192/5/1 plus 5 Amendment D tests: ratio-1 bitwise, short-run P7″/P8″ and outflow speed at two ratios, and short static boundedness at two ratios.
+
+### Stage 2 decision
+
+**NO-GO under Amendment D.** KD-2 remains open. The choices for a further amendment (none to be made without review):
+
+- **(a) Start from the discrete Allen–Cahn equilibrium.** Pre-relax the initial profile at matched density, then gate the induced velocity from that state. This changes the initial state that D1, D2′, S1 and the M19 comparisons share. It also leaves the same mechanism active whenever the profile is disturbed in a coupled run.
+- **(b) Drop the Allen–Cahn part from the volume source.** Use $D\mathbf u=S_V=\dot m'''(1/\rho_v-1/\rho_l)$ in the same-step scheme, which is the §4.1 projection.
+  - Global mass stays exact, because the conservative Allen–Cahn terms integrate to zero.
+  - Local continuity inside the interface is then violated by the Allen–Cahn dipole, and that violation needs its own bound.
+  - It matches Roccon's source-only form of Eq. 3, with the KD-2 factor corrected.
+  - It removes the static velocity, and with it the KD-3 exposure, by construction. That makes C3 and C4 nearly trivial.

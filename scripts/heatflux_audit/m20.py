@@ -498,11 +498,11 @@ def main(cap, amendment="A"):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--cpu-cap", type=float, required=True)
-    ap.add_argument("--amendment", choices=("A", "B", "C"), default="A")
+    ap.add_argument("--amendment", choices=("A", "B", "C", "D"), default="A")
     a = ap.parse_args()
-    if a.amendment == "C":                      # Stage 2 (Amendment C) lives in m20_stage2.py
+    if a.amendment in ("C", "D"):               # Stage 2 (Amendments C and D) lives in m20_stage2.py
         from .m20_stage2 import main as main_c
-        d = main_c(a.cpu_cap)
+        d = main_c(a.cpu_cap, a.amendment)
     else:
         d = main(a.cpu_cap, a.amendment)
     print(json.dumps({k: d.get(k) for k in ("D1", "pilot", "gate_summary", "decision_runs", "stopped", "cpu_seconds",

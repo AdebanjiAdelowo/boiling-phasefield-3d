@@ -1,8 +1,8 @@
-"""M20 Stage 2: the opt-in open-outlet MAC projection (`src.open_projection`) and the Amendment C loop.
+"""M20 Stage 2: the opt-in open-outlet MAC projection (`src.open_projection`) and the Stage 2 loops (Amendments C and D).
 
 Offline, deterministic, CPU only. Projection gates P1-P5 on reduced sets, ratio-1 bitwise recovery
 (P10) on a short run, and the recorded Amendment C finding: the lagged C1 scheme diverges at unequal
-density (strict xfail, so a change that makes it bounded is noticed).
+density (strict xfail, so a change that makes it bounded is noticed), and short Amendment D checks.
 """
 import numpy as np
 import pytest
@@ -59,3 +59,30 @@ def test_amendment_c_lagged_scheme_stays_bounded(ratio):
     p, ref, phi0, T0f = s2.setup(100, ratio, t_end=30 * m19.dt_for(100))
     with np.errstate(all="ignore"):
         s2.run_c(p, phi0, T0f, ref, (), "legacy", gated=False)
+
+
+# ------------------------------------------------------------------ Amendment D (same-step scheme)
+def test_amendment_d_ratio_one_is_bitwise_the_stage1_run():
+    p, ref, phi0, T0f = s2.setup(100, 1.0, t_end=40 * m19.dt_for(100))
+    a = s2.run_c(p, phi0, T0f, ref, (40 * p.dt,), "legacy", scheme="D")
+    b = m20.run(p, phi0, T0f, ref, (40 * p.dt,))
+    assert np.array_equal(a["phi"], b["phi"]) and np.array_equal(a["T"], b["T"])
+    assert np.array_equal(a["planar_cutcell"]["trace_front"], b["planar_cutcell"]["trace_front"])
+    assert a["planar_cutcell"]["trace_V"][-1] == 0.0
+
+
+@pytest.mark.parametrize("ratio", [0.1, 1e-3])
+def test_amendment_d_conserves_mass_and_matches_the_outflow_speed(ratio):
+    p, ref, phi0, T0f = s2.setup(100, ratio, t_end=40 * m19.dt_for(100))
+    d = s2.run_c(p, phi0, T0f, ref, (40 * p.dt,), "legacy", scheme="D")["planar_cutcell"]
+    assert d["P7"]["max_ratio"] <= 1 and d["P8"]["step_max_ratio"] <= 1 and d["P8"]["ledger_max_ratio"] <= 1
+    exact = (1 - ratio) * float(ref.speed(m20.T0 + 39 * p.dt))
+    assert d["trace_u_out"][-1] == pytest.approx(exact, rel=1e-2)
+
+
+@pytest.mark.parametrize("ratio", [0.1, 1e-3])
+def test_amendment_d_static_interface_stays_bounded(ratio):
+    p, ref, phi0, T0f = s2.setup(100, ratio, t_end=200 * m19.dt_for(100))
+    d = s2.run_c(p, phi0, T0f, ref, (), "legacy", static=True, gated=False, scheme="D")["planar_cutcell"]
+    pk = d["static_peak"]
+    assert np.isfinite(pk["u_vapour"]) and max(pk["u_vapour"], pk["u_liquid"]) < 1e-3
