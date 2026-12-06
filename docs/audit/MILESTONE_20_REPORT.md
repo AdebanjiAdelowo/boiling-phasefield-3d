@@ -259,3 +259,97 @@ No static run was made in the smoke. Nothing was changed after it.
   - Local continuity inside the interface is then violated by the Allen–Cahn dipole, and that violation needs its own bound.
   - It matches Roccon's source-only form of Eq. 3, with the KD-2 factor corrected.
   - It removes the static velocity, and with it the KD-3 exposure, by construction. That makes C3 and C4 nearly trivial.
+
+---
+
+## Stage 2 under Amendment E: GO
+
+**Outcome.** Every registered gate passed on all 20 coupled runs (2 ratios × 5 grids × 2 normals) and on P10, with zero warnings. **Stage 2 is GO under Amendment E.** For the planar open-outlet route at $r\in\{0.1,10^{-3}\}$, the projected liquid outflow converges to the analytical $u_l=(1-r)\dot s$ at second order. Global mass closes to round-off, and the thermal results equal Stage 1′ to round-off.
+
+This is the scoped result of E0. It resolves KD-2 for the Roccon §3.2 configuration on the opt-in planar route only. `ns_step_2d`/`ns_step_3d`, the defaults and the README are unchanged.
+
+Results: `scripts/heatflux_audit/results/milestone_20_stage2_E.json`.
+
+### Run history and disclosures
+
+- **First run** (`--cpu-cap 1600`, the registered command). It stopped at the pilot budget check: projection 1,357.5 s plus 64.6 s spent plus the 200 s reserve gives 1,622 s, more than 1,600. Recorded in `39d93a2`.
+- **Second run.** With approval, rerun with `--cpu-cap 1700`, still within the 1,800 s ceiling of E7. No gate, threshold, grid, ratio or normal changed. That rerun is the gated record below.
+- **E5 smoke** (50 steps, $N_x=100$, `legacy`, seen before both runs):
+  - $r=1$: bitwise equal to Stage 1.
+  - $r=0.1$: P7‴ 0.043, P8‴ step 3.3e-4 and ledger 3.0e-3 (fractions of their bounds); C5 1.6e-9; $u_{\text{out}}=2.776\times10^{-4}$ against exact $2.775\times10^{-4}$ m/s; E3 $L/[(\rho_l-\rho_v)\dot s]=0.741$.
+  - $r=10^{-3}$: P7‴ 0.037, P8‴ step 5.1e-4 and ledger 2.1e-3; C5 1.6e-9; $u_{\text{out}}=3.081\times10^{-4}$ against $3.080\times10^{-4}$ m/s; E3 0.759.
+  - Nothing was changed after the smoke.
+
+### Gate table
+
+| Gate | Result | Values |
+|---|---|---|
+| P1–P6 | PASS | As under Amendments C and D (same solver). |
+| C3 / E2 | PASS | The static velocity is identically 0 on all 6 runs, so SI1–SI3 pass by the floor. |
+| Ratio-1 base runs | PASS | All 5 grids reproduce every stored M19 metric exactly. |
+| P10 | PASS | At $r=1$, $N_x=200$: $\mathbf u\equiv0$; $\phi$, $T$, the front trace and the interface-flux trace are bitwise equal to Stage 1 and M19; zero outflow. |
+| T1′, T2–T8 | PASS | All exact checks on all 20 runs. |
+| P7‴ | PASS | Worst residual / $\tau_E$ = 0.064. |
+| P8‴ | PASS | Worst per-step ratio 1.8e-3; worst ledger ratio 3.0e-3. |
+| T9 front | PASS | Order 2.059 (95 % CI 2.03–2.08) at both ratios; error $7.56\times10^{-8}$ m at $N_x=400$. |
+| T10 wall heat | PASS | Order 2.002 (CI 1.99–2.02). |
+| T11 latent | PASS | Order 1.979 (CI 1.87–2.09). |
+| T12 sensible | PASS | Order 1.952 (CI 1.72–2.18). |
+| **P9′ outflow** | **PASS** | Order 2.059 (CI 2.03–2.08) at both ratios. Error $6.80\times10^{-8}$ m ($r=0.1$) and $7.55\times10^{-8}$ m ($r=10^{-3}$) at $N_x=400$. |
+| D2′ | PASS | Primary branch in all 10 comparisons. Worst corrected front difference $1.8\times10^{-14}$ m against $5.2\times10^{-12}$ m. |
+| S1 (B2 rule) | PASS | Primary branch in all 10. Stage 2 against Stage 1′: front at most $1.9\times10^{-15}$ m, temperature at most $8.9\times10^{-13}$ K. The Stage 1′ reruns reproduced their stored metrics exactly. |
+| D3a | PASS | $\Delta D$ at most $7.12\times10^{-4}$ against bounds of $2.78\times10^{-3}$ and $3.08\times10^{-3}$. |
+| D3b | PASS | Ratios 1.11016–1.11020, within [0.89, 1.39]. |
+| D3c | PASS | Finest / 200 ratios 1.0224 at both ratios, within [0.5, 2]. |
+| C4a | PASS | `legacy` against `bounded` cumulative outflow: at most $1.8\times10^{-14}$ m, against bounds of $6.8\times10^{-9}$ to $1.3\times10^{-7}$ m. |
+| C4b | PASS | Front difference at most $1.7\times10^{-13}$ m against $7.6\times10^{-9}$ to $1.3\times10^{-7}$ m. |
+| C4c | PASS | The `bounded` runs pass every exact check, P7‴ and P8‴. |
+| D5′ | PASS | Worst $F$ = 1.9e-7 (`legacy`, $N_x=400$) against $10^{-4}$. |
+
+**Reported, not gated.**
+
+- **Pointwise outflow speed.** $\max|u_{\text{out}}-u_l|/u_l$ is 5.0e-3 at $N_x=100$ and 3.0e-3 at 400. The time-RMS is 7.1e-4 at 100 and 9.8e-5 at 400.
+- **Interface flux.** The pointwise order is 0.514 (CI −0.38 to 1.41, lower bound below 0.7) and the RMS order 1.474, both identical to Stage 1′.
+
+### KD-3 is visible but small
+
+- **The far-field source ratio** $F$ grows with refinement for `legacy`: from 9.1e-9 at $N_x=100$ to 1.9e-7 at 400. For `bounded` it stays at 1.4e-9 on every grid.
+- **The far-field $\phi$** at $N_x=400$ is 9.9e-9 for `legacy` against 1.0e-9 for `bounded`.
+- **So this is the KD-3 tail at work.** It is about 500 times below the D5′ bound, and the pairing shows no effect on the outflow or the front beyond $2\times10^{-13}$ m.
+
+### E3: local continuity, reported only
+
+| $r$ | $\max_t L/[(\rho_l-\rho_v)\dot s]$ | at 40 s | time-averaged $L$ (kg m⁻² s⁻¹) |
+|---|---|---|---|
+| 0.1 | 0.225–0.232 (by grid) | 0.220–0.224 | 5.51e-4 to 5.68e-4 |
+| $10^{-3}$ | 0.250–0.256 | 0.244–0.249 | 0.0678–0.0697 |
+
+`legacy` and `bounded` agree to the printed digits.
+
+**Reading.**
+
+- Inside the interface, the Allen–Cahn redistribution of $\phi$ moves mass locally at about a quarter of the physical interfacial mass rate. That mass has no matching momentum flux.
+- The effect does not decay over the run and does not change with grid: $\varepsilon/\Delta x$ is fixed, so it is a property of the diffuse model at this resolution of $\varepsilon$.
+- It has zero net effect: global mass, outflow, front and every thermal quantity are as gated.
+- **It is the cost of option (b).** It matters for any later use in which interface momentum, rather than the planar kinematic outflow, enters, for example `ns_step_2d`/`ns_step_3d` with surface tension.
+
+### CPU
+
+| Item | CPU s |
+|---|---:|
+| First run (stopped at the pilot) | 64.6 |
+| Gated run: P1–P6 0.1, C3 71.8, pilot 0.7, base runs 104.2, P10 17.1, coupled $r=0.1$ 395.2, coupled $r=10^{-3}$ 419.9 | 1,009.0 |
+| E5 smoke | 0.1 |
+| Full suite | 89.1 |
+| **Stage 2 under E, total** | **1,162.8 / 1,800** |
+
+**Suite:** 202 passed, 5 xfailed, 1 warning. That is 197/5/1 plus 5 Amendment E tests: ratio-1 bitwise, static velocity identically zero at two ratios, and the kernel-profile velocity with mass closure at two ratios.
+
+### Stage 2 decision (final)
+
+- **GO under Amendment E.** The opt-in open-outlet route with the source-only volume constraint reproduces the analytical unequal-density Stefan problem with liquid displacement at $r=0.1$ and $10^{-3}$. Outflow, front and heat budgets converge at second order, and global mass closes to round-off.
+- **What it does not include.**
+  - No default change and no `run_2d` wiring; each would be a separate milestone.
+  - No change to the periodic `ns_step_2d`/`ns_step_3d`, which keep KD-2.
+  - No mirror configuration.
+  - Exact local continuity inside the interface is not claimed (E3).

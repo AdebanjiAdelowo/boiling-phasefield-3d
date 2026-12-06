@@ -18,6 +18,8 @@
 
 **Status: known limitation of this code, recorded. No code change.** `src/`, the README and every existing test are unchanged. The M20 Stage 2 projection is on hold until this is reviewed.
 
+**Update (M20 Stage 2, Amendment E, 2026-12-06).** An opt-in open-outlet route (`src/open_projection.py`, the same-step source-only volume constraint $D\mathbf u=\dot m'''(1/\rho_v-1/\rho_l)$) passes every Stage 2 gate for the planar liquid-displacement case at $r\in\{0.1,10^{-3}\}$: outflow order 2.059, and global mass exact to round-off ([report](MILESTONE_20_REPORT.md)). It gives up exact local continuity inside the interface: Allen–Cahn redistribution moves mass at about 0.25 of the physical interfacial rate. **The periodic `ns_step_2d`/`ns_step_3d` are unchanged and keep KD-2.** No default changed.
+
 - **Where.** `src/flow.py`, in `ns_step_2d` and `ns_step_3d`, sets `mass_src = mdot_vol * (1.0 - p.rho_v / p.rho_l)`. That is imposed as $\nabla\cdot\mathbf w$ with $\mathbf w=\rho\mathbf u$, and then $\mathbf u=\mathbf w/\rho^{n+1}$.
 - **The equations this code adopts.** From Roccon (2025), *Acta Mech.* 236, 5623–5638:
   - **Eq. 1:** the phase source is $\dot m'''/\rho_v$.
