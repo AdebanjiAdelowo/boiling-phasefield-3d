@@ -86,3 +86,29 @@ def test_amendment_d_static_interface_stays_bounded(ratio):
     d = s2.run_c(p, phi0, T0f, ref, (), "legacy", static=True, gated=False, scheme="D")["planar_cutcell"]
     pk = d["static_peak"]
     assert np.isfinite(pk["u_vapour"]) and max(pk["u_vapour"], pk["u_liquid"]) < 1e-3
+
+
+# ------------------------------------------------------------------ Amendment E (source-only, same-step)
+def test_amendment_e_ratio_one_is_bitwise_the_stage1_run():
+    p, ref, phi0, T0f = s2.setup(100, 1.0, t_end=40 * m19.dt_for(100))
+    a = s2.run_c(p, phi0, T0f, ref, (40 * p.dt,), "legacy", scheme="E")
+    b = m20.run(p, phi0, T0f, ref, (40 * p.dt,))
+    assert np.array_equal(a["phi"], b["phi"]) and np.array_equal(a["T"], b["T"])
+    assert np.array_equal(a["planar_cutcell"]["trace_front"], b["planar_cutcell"]["trace_front"])
+
+
+@pytest.mark.parametrize("ratio", [0.1, 1e-3])
+def test_amendment_e_static_velocity_is_identically_zero(ratio):
+    p, ref, phi0, T0f = s2.setup(100, ratio, t_end=40 * m19.dt_for(100))
+    d = s2.run_c(p, phi0, T0f, ref, (), "legacy", static=True, gated=False, scheme="E")["planar_cutcell"]
+    assert d["static_peak"]["u_vapour"] == 0.0 and d["static_peak"]["u_liquid"] == 0.0
+
+
+@pytest.mark.parametrize("ratio", [0.1, 1e-3])
+def test_amendment_e_velocity_is_the_kernel_profile_with_the_computed_speed(ratio):
+    """E1 consequence: on uniform rows, u_f = (1 - r) sdot C_f; global mass closes (P8)."""
+    p, ref, phi0, T0f = s2.setup(100, ratio, t_end=40 * m19.dt_for(100))
+    d = s2.run_c(p, phi0, T0f, ref, (40 * p.dt,), "legacy", scheme="E")["planar_cutcell"]
+    assert d["P7"]["max_ratio"] <= 1 and d["P8"]["step_max_ratio"] <= 1 and d["P8"]["ledger_max_ratio"] <= 1
+    sdot = (d["trace_front"][-1] - d["trace_front"][-2] + (d["trace_outflow"][-1] - d["trace_outflow"][-2])) / p.dt
+    assert d["trace_u_out"][-1] == pytest.approx((1 - ratio) * sdot, rel=1e-6)

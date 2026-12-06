@@ -498,9 +498,9 @@ def main(cap, amendment="A"):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--cpu-cap", type=float, required=True)
-    ap.add_argument("--amendment", choices=("A", "B", "C", "D"), default="A")
+    ap.add_argument("--amendment", choices=("A", "B", "C", "D", "E"), default="A")
     a = ap.parse_args()
-    if a.amendment in ("C", "D"):               # Stage 2 (Amendments C and D) lives in m20_stage2.py
+    if a.amendment in ("C", "D", "E"):          # Stage 2 (Amendments C, D and E) lives in m20_stage2.py
         from .m20_stage2 import main as main_c
         d = main_c(a.cpu_cap, a.amendment)
     else:
