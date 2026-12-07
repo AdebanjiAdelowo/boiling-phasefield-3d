@@ -196,8 +196,6 @@ def run_3d(p: SimParams, phi0, ux0=None, uy0=None, uz0=None, T0=None,
 
         if p.mode == 'prescribed':
             mdot_vol = mdot_volumetric(phi, p.mdot_surf, p.eps)
-        elif wall is not None and wall.cutcell:
-            mdot_vol = wall.interface_rate(phi, T)
         else:
             raise NotImplementedError("heat_flux mode for 3-D: implement probe method")
 

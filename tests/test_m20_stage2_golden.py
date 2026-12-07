@@ -23,7 +23,10 @@ BLOBS = {
     "src/pressure.py": "ed3368ae3d37179e5e5cbe66161710c282e56093",
     "src/flow.py": "93e7d03d9bac58f9b4d82e4b63f2b098e6f084d8",
     "src/operators.py": "cc32bfeadcb7c8e512c3f8ccf864485191293563",
-    "src/solver.py": "39dadf1365e23cffe4eeb8ae4a8dad685f36f7b2",
+    # Re-pinned 2026-12-07 after M20: removed the undefined-`wall` branch that 590e477 copied into
+    # run_3d (CI lint F821). run_3d heat_flux again raises NotImplementedError, as on main; run_2d
+    # and every gated M20 path are unchanged. The blob at d649306 was 39dadf1365e2...
+    "src/solver.py": "f6af825fa8c7a012c420dc454fda343985accb68",
 }
 GOLDEN = {
     "poisson_2d": "d95c0ae45f478ff52c82bb6d1fc88aff6f2872300ec127e2dd3e7eacfcb16a81",
