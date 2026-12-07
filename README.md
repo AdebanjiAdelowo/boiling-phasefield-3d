@@ -15,22 +15,22 @@ the 1D/2D method of **Roccon (2025)** toward full 3D DNS.
 
 Boiling combines fluid motion, heat transfer and a moving liquid-vapour interface, making it a demanding multiphysics problem. This repository explores a phase-field approach in which the interface is represented by a smooth field rather than explicitly tracking a sharp moving surface.
 
-The prototype combines a conservative Allen-Cahn equation, one-fluid momentum equations and an energy equation. It contains useful verified pieces—including a dedicated one-dimensional Stefan phase-change solver and several numerical checks—but the general heat-flux-driven multiphase pathway is not yet validated against its analytical benchmark.
+The prototype combines a conservative Allen-Cahn equation, one-fluid momentum equations and an energy equation. It contains verified components: a dedicated one-dimensional Stefan solver, several numerical checks of the flow solver and, on the research branch, a conservative sharp-interface cut-cell thermal operator verified for matched-density planar Stefan problems. The general heat-flux-driven multiphase pathway of the library solver is not verified against its analytical benchmark.
 
-For that reason this project should currently be read as a research prototype with verified components, not as a fully validated three-dimensional boiling solver. The unresolved heat-flux closure and later 3D extension are explicitly left for the next rerun and audit cycle.
+This project should therefore be read as a research prototype with verified components, not as a validated three-dimensional boiling solver. Curved interfaces, unequal-density phase change and 3D heat-flux boiling are not verified.
 
 ## Scientific status at a glance
 
-> **Working status:** this summary reflects the evidence currently in the repository. Items marked pending will be updated after the planned reruns; historical numerical results remain documented below for provenance.
+> This summary reflects the evidence currently in the repository. Historical numerical results remain documented below and in `docs/audit/` for provenance.
 
 | | |
 |---|---|
-| **Current status** | **DO NOT HEADLINE YET — heat-flux closure verification pending** |
+| **Current status** | Matched-density planar Stefan heat-flux closure verified for an opt-in cut-cell thermal operator. The general 2D/3D heat-flux pathway is not verified |
 | **Problem** | Phase-field prototype for boiling/phase change in 1D/2D and prescribed-growth 3D tests |
 | **Methods** | Conservative Allen-Cahn, one-fluid Navier-Stokes, energy equation and FFT pressure solve |
-| **Verified so far** | Dedicated matched-density 1D Stefan solver; selected prescribed-growth, Poisson/projection and extruded-consistency checks |
-| **Current finding** | General 2D heat-flux mode (default settings) is not validated against the Stefan benchmark. An opt-in planar cut-cell route reproduces that benchmark for a laterally uniform, one-sided, matched-density case only (see Verification status). 3D heat-flux boiling is not implemented |
-| **Pending update** | Derive and verify the general latent-heat/heat-flux closure for curved interfaces, unequal densities and flow before extending or making physical 3D boiling claims. For the opt-in planar route, the convergence order of the pointwise interface flux remains an unresolved diagnostic |
+| **Verified so far** | Dedicated matched-density 1D Stefan solver; selected prescribed-growth, Poisson/projection and extruded-consistency checks; opt-in conservative cut-cell thermal operator (one- and two-sided) with phase-field coupling for matched-density planar Stefan problems, including advancing, solidifying and repeatedly reversing interfaces |
+| **Not verified** | General `run_2d(mode='heat_flux')` pathway (library defaults); diffuse-interface thermal formulation of Roccon (2025); curved interfaces; unequal-density phase change and pressure-projection compatibility; 3D heat-flux boiling (not implemented) |
+| **Planar verification documents** | [Summary](docs/audit/PLANAR_STEFAN_VERIFICATION_SUMMARY.md) · [Qualification](docs/audit/PLANAR_VERIFICATION_QUALIFICATION.md) · [Limitations](docs/audit/PLANAR_VERIFICATION_LIMITATIONS.md) |
 
 ## System requirements
 
@@ -66,8 +66,10 @@ directly GPU-portable, which is the core motivation for choosing this method.
 **Vaporisation rate:** computed in two ways (selectable via `SimParams.mode`):
 - `'prescribed'`: surface rate ṁ is given directly (bubble growth benchmark)
 - `'heat_flux'`: ṁ computed from Rankine-Hugoniot heat-flux balance (Eq. 12)
-  at the interface. The library 2-D path (`run_2d`) is **not verified** against its analytical benchmark; the 1-D
-  Stefan problem uses the dedicated solver `src/stefan1d.py`, see below
+  at the interface. The library 2-D path (`run_2d`) with its default settings is **not verified** against its
+  analytical benchmark. The 1-D Stefan problem uses the dedicated solver `src/stefan1d.py`. The verified planar
+  cut-cell path is opt-in (`thermal_operator="cutcell"` in `src/mirrored_stefan.py`, and `src/two_sided_stefan.py`),
+  see "Verification status"
 
 One explicit time step of the library solver (`run_2d` in `src/solver.py`; `run_3d` follows the same
 sequence in `prescribed` mode only). Dashed boxes mark the `heat_flux` pathway, which is not
@@ -176,6 +178,8 @@ experimental data, which has not been done here); **failed/unresolved**.
 | Bubble growth at prescribed vaporisation rate | 2-D | Agrees with R(t) = R₀ + (ṁ/ρᵥ)t and the error **decreases systematically under grid refinement** (final-radius error 10.4, 2.8, 1.0 % at N = 32, 64, 128). The previously documented *second-order* rate is **not currently reproduced and is under re-evaluation**; no order is claimed (docs Section 11.1, "Re-evaluation"). The 2-D bubble path is unchanged by this work (bit-identical, protected by a golden-value test) |
 | Stefan problem, matched densities, one superheated phase (St = 0.2) | 1-D, **dedicated solver** `src/stefan1d.py` | The dedicated 1-D Stefan solver reproduces the analytical benchmark with first-order spatial convergence, reaching 0.079 % interface-position error at Δx = 0.125 mm and t = 250 s (1.14, 0.61, 0.32, 0.16, 0.08 % for Δx = 2 → 0.125 mm). Mass and energy budget diagnostics verified. The analytic reference was itself verified independently. Matched densities only |
 | **General multiphase heat-flux pathway** (`run_2d(mode='heat_flux')`, library `energy.py`) | 2-D | **Not verified: does not reproduce the analytical Stefan benchmark.** `src/stefan1d.py` does not resolve its issues. A reconstructed extruded-Stefan run through `run_2d(mode='heat_flux')` with default settings gives −25.5 % interface-position error at t = 28 s, +23.6 % at t = 40 s, and a minimum temperature of −39.0 K. These values come from the library code at commit `f04b458` (the `src/` of this branch) driven by [`scripts/heatflux_audit/extruded_stefan.py` at commit `2745546`](https://github.com/AdebanjiAdelowo/boiling-phasefield-3d/blob/2745546/scripts/heatflux_audit/extruded_stefan.py). That script is on the `research/heat-flux-closure` branch, not on `main`. It was run with `python scripts/heatflux_audit/extruded_stefan.py --t-end 40` (case `baseline`: N = 200, Lx = 0.2 m, Ny = 4, Δt = 5×10⁻⁴ s, start from the similarity solution at t₀ = 24.7 s, other `SimParams` defaults including γ = 0.1 m/s). The figures previously quoted here (5.7 % at t = 28 s, 24 % at t = 40 s, −0.97 K) could not be reproduced, because no script or configuration for them was recorded |
+| Conservative cut-cell thermal operator, one-sided, coupled to the phase field (opt-in `thermal_operator="cutcell"`) | planar, transversely uniform 2-D grid | **Verified for the matched-density one-phase Stefan benchmark (St = 0.2).** Energy conserved to round-off with no temperature undershoot over repeated cell crossings; latent, sensible and wall heat within 0.0035 %, 0.032 % and 0.0003 % at 0.5 mm over 5 s ([M4](docs/audit/MILESTONE_4_REPORT.md) to [M9](docs/audit/MILESTONE_9_REPORT.md)) |
+| Two-sided cut-cell thermal operator (`src/two_sided_stefan.py`) with phase-field coupling through the audit driver in `scripts/heatflux_audit/` | 1-D planar | **Verified for matched-density planar two-phase Stefan problems** against analytical (Neumann, travelling-wave), inversely constructed and independently solved forward references: advancing, solidifying, and up to six emerging reversals over 3.1 s, for the tested material and Stefan-number configurations only. Accumulated heat, front position and reversal timing refine at about second order on these benchmarks; instantaneous interface flux peaks are first order ([summary](docs/audit/PLANAR_STEFAN_VERIFICATION_SUMMARY.md)) |
 | Opt-in planar cut-cell route (`run_2d(..., planar_cutcell=PlanarCutCellOptions())`, `src/planar_heatflux.py`) | 2-D grid, laterally uniform (rows identical, so effectively 1-D physics through `run_2d`) | **Verified against the analytical Stefan benchmark in this scope only:** planar, laterally uniform, vapour superheated with saturated liquid, matched densities, no flow, no surface tension, one property set (Roccon §3.2, St = 0.2) and one mobility (γ = 0.1 m/s). Front position, wall heat, latent heat and sensible heat converge at second order on 5 grids (Δx = 2 to 0.5 mm), and the temperature bound holds exactly (no value below T_sat). With the parameters of the default-path case above (N = 200, Δt = 5×10⁻⁴ s, t₀ = 24.7 s), the front error is about 0.001 % at t = 28 s and at t = 40 s, against −25.5 % and +23.6 % on the default path. Inputs must be cell averages; `stefan_initial_state` builds them, and node-sampled fields put the front about half a cell ahead (about 3 % at t = 28 s). This route does not verify the general 2-D heat-flux pathway |
 | Spherical bubble, prescribed vaporisation rate | 3-D | **3-D solver verified, not physically validated.** Verified: Poisson manufactured-solution convergence, projection convergence, phase-mass identity, and 2-D/3-D extruded consistency along all three axes (which found and fixed missing 3-D variable-viscosity terms). A sphere-volume consistency check (≈ 0.1 %) is flat in N and is **not** a convergence result. No physical 3-D boiling benchmark has been run |
 | 3-D heat-flux mode | 3-D | Not implemented (`run_3d` raises `NotImplementedError`) |
@@ -240,7 +244,7 @@ python examples/stefan_1d.py
 pytest tests/ -v
 ```
 
-Runs in one to two minutes. Expected result: 60 passed.
+Runs in about one and a half minutes. Expected result: 164 passed and 3 strict expected failures. The expected failures encode defects of the legacy heat-flux path that remain unresolved.
 
 ---
 
@@ -291,7 +295,10 @@ result = run_3d(p, phi0)
    these has been generalised to `run_2d` / `run_3d`, and the dedicated solver is not evidence that they work:
    the library `energy.py` still uses the nested central-difference operator, a grid-point closure and a
    latent-heat source `S_t` that does not match Roccon Eq. 11, and an extruded Stefan problem run through
-   `run_2d(mode='heat_flux')` still fails (reconstructed: −25.5 % at t = 28 s, +23.6 % at t = 40 s, minimum temperature −39.0 K; see the Verification status table).
+   `run_2d(mode='heat_flux')` still fails (reconstructed: −25.5 % at t = 28 s, +23.6 % at t = 40 s,
+   minimum temperature −39.0 K). The verified planar cut-cell operator is a separate, opt-in sharp-interface discretisation.
+   It matches Roccon's diffuse-interface thermal equations only through integrated mass and energy identities,
+   and it has been verified only for matched-density planar problems ([limitations](docs/audit/PLANAR_VERIFICATION_LIMITATIONS.md)).
 
 3. **Periodic boundary conditions only.**
    The pressure FFT solver assumes periodicity on all boundaries. Wall-bounded

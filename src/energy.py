@@ -14,7 +14,9 @@ Implementation note
 -------------------
 Following the paper, the energy equation is solved only in the
 *superheated* phase (the one driving phase change).  The other phase
-is held at T_sat.  The caller sets the saturation mask after each step.
+is held at T_sat and Eq. (11) is omitted in the paper's numerical scheme.
+The legacy coupled solver applies a saturation mask and also passes a
+source-free phase RHS to this module (see the heat-flux audit).
 """
 import numpy as np
 from .operators import (grad_x_2d, grad_y_2d, grad_x_3d, grad_y_3d, grad_z_3d)
@@ -42,7 +44,7 @@ def energy_rhs_2d(T, phi, ux, uy, ac_rhs, p):
     T       : (Ny, Nx)  temperature field
     phi     : (Ny, Nx)  phase-field at time n
     ux, uy  : (Ny, Nx)  velocity
-    ac_rhs  : (Ny, Nx)  Allen-Cahn RHS  A = ∂φ/∂t + ∇·(uφ) (net, no source)
+    ac_rhs  : (Ny, Nx)  Eq. (11) input A = ∂φ/∂t + ∇·(uφ), including phase change
     p       : SimParams
 
     Returns
@@ -119,14 +121,10 @@ def mdot_from_heatflux_2d(T, phi, p):
     each axis, the one-sided stencil leaning toward the more-vapour
     neighbour (higher φ) estimates ∇Tᵥ, and the stencil leaning toward
     the more-liquid neighbour estimates ∇Tₗ. This is a local, grid-point
-    approximation appropriate for a smeared interface a few cells wide;
-    it is exact in the one-sided limit (one phase held at T_sat, i.e.
-    zero gradient there) used by the Stefan benchmark, and — unlike the
-    previous formula — it does not vanish merely because kᵥ = kₗ, only
-    when the two one-sided gradients genuinely coincide (no heat-flux
-    discontinuity). The fully general *probe* method of Roccon (2025)
-    Section 2.4 (extrapolating along n̂ by ~ε on each side rather than
-    using grid-adjacent one-sided differences) remains future work.
+    approximation. For the Stefan temperature kink the jump is already
+    confined to near-front nodes, so the additional interfacial kernel
+    underestimates the integral. The independently callable probe-based
+    alternative is mdot_from_probes_2d.
     """
     dx, dy = p.dx, p.dy
 
@@ -161,3 +159,58 @@ def mdot_from_heatflux_2d(T, phi, p):
     mdot_surf = (p.k_v * grad_Tv_n - p.k_l * grad_Tl_n) / p.h_lv
     mdot_vol  = mdot_surf * phi * (1 - phi) / p.eps
     return mdot_vol
+
+
+def mdot_from_probes_2d(T, phi, p, *, probe_cells=1.0):
+    """Experimental Eq. (12) closure on a uniform periodic cell-centred grid.
+
+    Requires a resolved, approximately logistic signed-distance profile and
+    enough space for both same-phase temperature probes. The normal points
+    from liquid to vapour. Positive values denote evaporation. Returns
+    kg/(m³ s), using the discrete |grad phi| localization in Eq. (2).
+
+    The first sample is probe_cells times the projected grid span away
+    from the interface. The second is another span farther into the phase.
+    """
+    from scipy.ndimage import map_coordinates
+
+    if not np.isfinite(probe_cells) or probe_cells < 1:
+        raise ValueError("Probe spacing must cover at least one projected grid span")
+
+    # Invert the equilibrium logistic profile. The floor keeps the logit
+    # finite in the bulk, outside the band where the reconstruction is used.
+    floor = np.finfo(float).eps
+    bounded_phi = np.clip(phi.astype(float, copy=False), floor, 1.0 - floor)
+    psi = p.eps * (np.log(bounded_phi) - np.log1p(-bounded_phi))
+    psi_x, psi_y = grad_x_2d(psi, p.dx), grad_y_2d(psi, p.dy)
+    magnitude = np.hypot(psi_x, psi_y)
+    active = (np.abs(psi) <= 16 * p.eps) & (magnitude > 0)
+    row, col = np.nonzero(active)
+    nx = psi_x[active] / magnitude[active]
+    ny = psi_y[active] / magnitude[active]
+    distance = psi[active]
+
+    # This distance covers the maximum projection of a bilinear interpolation
+    # cell onto n. Using two outward samples avoids crossing the temperature
+    # kink; their secant approximates the one-sided interface derivative.
+    spacing = np.abs(nx) * p.dx + np.abs(ny) * p.dy
+    interface_row = row - distance * ny / p.dy
+    interface_col = col - distance * nx / p.dx
+    temperature = np.asarray(T, dtype=float)
+
+    def sample(offset):
+        return map_coordinates(
+            temperature,
+            (interface_row + offset * ny / p.dy,
+             interface_col + offset * nx / p.dx),
+            order=1, mode="grid-wrap",
+        )
+
+    near = probe_cells * spacing
+    far = near + spacing
+    grad_v = (sample(far) - sample(near)) / spacing
+    grad_l = (sample(-near) - sample(-far)) / spacing
+    kernel = np.hypot(grad_x_2d(phi, p.dx), grad_y_2d(phi, p.dy))
+    rate = np.zeros(phi.shape, dtype=float)
+    rate[active] = kernel[active] * (p.k_v * grad_v - p.k_l * grad_l) / p.h_lv
+    return rate

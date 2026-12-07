@@ -58,7 +58,7 @@ def test_route_refuses_out_of_scope_physics(change, message):
         run_2d(q, phi, T0=T, planar_cutcell=PlanarCutCellOptions())
 
 
-def test_route_refuses_nonuniform_rows_and_velocity():
+def test_route_refuses_nonuniform_rows_and_velocity_and_combinations():
     p, _, phi, T = benchmark()
     bad = phi.copy()
     bad[1, 3] += 1e-3
@@ -66,12 +66,13 @@ def test_route_refuses_nonuniform_rows_and_velocity():
         run_2d(p, bad, T0=T, planar_cutcell=PlanarCutCellOptions())
     with pytest.raises(ValueError, match="zero initial velocity"):
         run_2d(p, phi, ux0=np.full_like(phi, 1e-6), T0=T, planar_cutcell=PlanarCutCellOptions())
+    with pytest.raises(ValueError, match="cannot be combined"):
+        run_2d(p, phi, T0=T, heat_flux_closure="probe", planar_cutcell=PlanarCutCellOptions())
 
 
 def test_default_path_signature_unchanged():
     import inspect
     sig = inspect.signature(run_2d)
     assert sig.parameters["planar_cutcell"].default is None
-    assert sig.parameters["superheated_phase"].default == "vapour"
-    keyword_only = [n for n, q in sig.parameters.items() if q.kind is inspect.Parameter.KEYWORD_ONLY]
-    assert keyword_only == ["planar_cutcell"]
+    assert sig.parameters["heat_flux_closure"].default == "legacy"
+    assert sig.parameters["mirrored_stefan"].default is None

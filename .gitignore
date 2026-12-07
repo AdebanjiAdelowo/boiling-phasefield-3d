@@ -5,3 +5,6 @@ __pycache__/
 # Stefan diagnosis harness outputs
 scripts/stefan_diagnosis/*.pkl
 scripts/stefan_diagnosis/__pycache__/
+
+# local uv environment
+.venv/

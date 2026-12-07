@@ -1,0 +1,4469 @@
+{
+ "milestone": 17,
+ "description": "Evidence-consistency audit for planar verification closure; no solver runs",
+ "git": {
+  "branch": "research/heat-flux-closure",
+  "head": "af333b1",
+  "status": "M README.md\n?? docs/audit/MILESTONE_17_REPORT.md\n?? docs/audit/MILESTONE_18_CURVED_INTERFACE_PROPOSAL.md\n?? docs/audit/PLANAR_STEFAN_VERIFICATION_SUMMARY.md\n?? docs/audit/PLANAR_VERIFICATION_LIMITATIONS.md\n?? docs/audit/PLANAR_VERIFICATION_QUALIFICATION.md\n?? docs/audit/SECOND_ORDER_FLUX_RECONSTRUCTION_PROPOSAL.md\n?? scripts/heatflux_audit/m17_consistency.py\n?? scripts/heatflux_audit/results/milestone_17.json"
+ },
+ "checks": {
+  "deliverables_present": {
+   "passed": true,
+   "missing": []
+  },
+  "historical_evidence_unchanged": {
+   "passed": true,
+   "changed": [],
+   "files_checked": 60
+  },
+  "src_unchanged_since_M10_operator_commit_521a622": {
+   "passed": true,
+   "diff": ""
+  },
+  "production_defaults": {
+   "values": {
+    "heat_flux_closure": "legacy",
+    "thermal_operator": "legacy",
+    "cut_source_kernel": "logistic"
+   },
+   "expected": {
+    "heat_flux_closure": "legacy",
+    "thermal_operator": "legacy",
+    "cut_source_kernel": "logistic"
+   },
+   "passed": true
+  },
+  "archived_regressions": {
+   "history": {
+    "11": {
+     "passed": 103,
+     "xfailed": 3,
+     "xfail": [
+      "test_heat_flux_closure.py::test_legacy_stefan_rate_matches_analytical_rate",
+      "test_heat_flux_closure.py::test_legacy_source_closes_constant_property_energy_budget",
+      "test_mirrored_stefan_2d.py::test_repeated_crossings_preserve_temperature_bounds"
+     ]
+    },
+    "13": {
+     "passed": 108,
+     "xfailed": 3,
+     "xfail": [
+      "test_heat_flux_closure.py::test_legacy_stefan_rate_matches_analytical_rate",
+      "test_heat_flux_closure.py::test_legacy_source_closes_constant_property_energy_budget",
+      "test_mirrored_stefan_2d.py::test_repeated_crossings_preserve_temperature_bounds"
+     ]
+    },
+    "14": {
+     "passed": 113,
+     "xfailed": 3,
+     "xfail": [
+      "test_heat_flux_closure.py::test_legacy_stefan_rate_matches_analytical_rate",
+      "test_heat_flux_closure.py::test_legacy_source_closes_constant_property_energy_budget",
+      "test_mirrored_stefan_2d.py::test_repeated_crossings_preserve_temperature_bounds"
+     ]
+    },
+    "15": {
+     "passed": 120,
+     "xfailed": 3,
+     "xfail": [
+      "test_heat_flux_closure.py::test_legacy_stefan_rate_matches_analytical_rate",
+      "test_heat_flux_closure.py::test_legacy_source_closes_constant_property_energy_budget",
+      "test_mirrored_stefan_2d.py::test_repeated_crossings_preserve_temperature_bounds"
+     ]
+    },
+    "16": {
+     "passed": 126,
+     "xfailed": 3,
+     "xfail": [
+      "test_heat_flux_closure.py::test_legacy_stefan_rate_matches_analytical_rate",
+      "test_heat_flux_closure.py::test_legacy_source_closes_constant_property_energy_budget",
+      "test_mirrored_stefan_2d.py::test_repeated_crossings_preserve_temperature_bounds"
+     ]
+    }
+   },
+   "xfail_identities_constant": true,
+   "final": {
+    "passed": 126,
+    "xfailed": 3,
+    "xfail": [
+     "test_heat_flux_closure.py::test_legacy_stefan_rate_matches_analytical_rate",
+     "test_heat_flux_closure.py::test_legacy_source_closes_constant_property_energy_budget",
+     "test_mirrored_stefan_2d.py::test_repeated_crossings_preserve_temperature_bounds"
+    ]
+   },
+   "passed": true
+  },
+  "envelope": {
+   "values": {
+    "stefan_liquid": [
+     0.3984375,
+     1.875
+    ],
+    "stefan_solid": [
+     0.1787109375,
+     0.609375
+    ],
+    "conductivity_ratio": [
+     2.0,
+     4.0
+    ],
+    "diffusivity_ratio": [
+     1.3333,
+     2.6667
+    ],
+    "longest_horizon": 3.1,
+    "principal_reversals": 6,
+    "forcing_cycles_complete": 3
+   },
+   "passed": true,
+   "note": "Brief values 0.40-1.88 are the liquid-side Stefan number St1 of the M16 matrix; solid-side St2 spans 0.179-0.609. Ratios are k2/k1 and alpha2/alpha1 (solid over liquid); no case has a ratio below 1."
+  },
+  "m16_report_profile_statement": {
+   "report_text": "MILESTONE_16_REPORT.md section 2: profile error at any turn or terminal at most 0.11%",
+   "evidence_max_at_turns": 0.0011985868580063506,
+   "evidence_max_terminal": 0.00027063899850382337,
+   "consistent": false,
+   "severity": "documentation only; tolerance 3%",
+   "passed": true
+  },
+  "document_links": {
+   "passed": true,
+   "broken": [],
+   "documents": [
+    "docs/audit/MILESTONE_17_REPORT.md",
+    "docs/audit/PLANAR_STEFAN_VERIFICATION_SUMMARY.md",
+    "docs/audit/PLANAR_VERIFICATION_LIMITATIONS.md",
+    "docs/audit/PLANAR_VERIFICATION_QUALIFICATION.md",
+    "docs/audit/SECOND_ORDER_FLUX_RECONSTRUCTION_PROPOSAL.md",
+    "docs/audit/MILESTONE_18_CURVED_INTERFACE_PROPOSAL.md",
+    "README.md"
+   ]
+  }
+ },
+ "files": {
+  "docs/audit/MILESTONE_1_REPORT.md": {
+   "sha256": "af2c3af351de23602692cde350563b553f27a12dc9d7d3587fce1f2fcfd854d3",
+   "milestone": 1,
+   "last_commit": "3616426"
+  },
+  "scripts/heatflux_audit/results/milestone_1.json": {
+   "sha256": "d4d76578afb53075de808127890b8d91b7ef42d5b23aaaf90a777290d50174cc",
+   "milestone": 1,
+   "last_commit": "3616426"
+  },
+  "docs/audit/MILESTONE_2_REPORT.md": {
+   "sha256": "698214adfd4f31b951020b012b42f72f135fa80f9e6ce06293e91c4cf752899a",
+   "milestone": 2,
+   "last_commit": "59703ab"
+  },
+  "scripts/heatflux_audit/results/milestone_2.json": {
+   "sha256": "2b8c39ee96bc47982b55e500066012a5943d7a285bd345a23082c3283301b255",
+   "milestone": 2,
+   "last_commit": "59703ab"
+  },
+  "scripts/heatflux_audit/results/milestone_2_cell_crossing.json": {
+   "sha256": "7fc9ce2ed73b4d8a078194571e57c4a887434991242cf890c31dc99b92004fbe",
+   "milestone": 2,
+   "last_commit": "59703ab"
+  },
+  "docs/audit/MILESTONE_3_PROTOCOL.md": {
+   "sha256": "9ca2778a5cb5c221f641a61212662811d338152813a8c22e1879c8ecaa3afb8d",
+   "milestone": 3,
+   "last_commit": "a446f30"
+  },
+  "docs/audit/MILESTONE_3_REPORT.md": {
+   "sha256": "9a245556305062782c95cfacf168e484a09505151fccda0148e0f64a7b84bccf",
+   "milestone": 3,
+   "last_commit": "babf701"
+  },
+  "scripts/heatflux_audit/results/milestone_3.json": {
+   "sha256": "ed3c6087e3cc95f8344f669464fff74ec2583031b5cf7f39c8b3891e2d14c885",
+   "milestone": 3,
+   "last_commit": "babf701"
+  },
+  "scripts/heatflux_audit/results/milestone_3_local_balance.json": {
+   "sha256": "0a96045391a3cd3f3e583b8b454d45e2f6397682b71ae7a705accfe3d2edcecd",
+   "milestone": 3,
+   "last_commit": "babf701"
+  },
+  "docs/audit/MILESTONE_4_DERIVATION.md": {
+   "sha256": "c1c7bfa24f8ba86c7c0d85663361ee45d39aea888623cd50075592749f910a2e",
+   "milestone": 4,
+   "last_commit": "590e477"
+  },
+  "docs/audit/MILESTONE_4_REPORT.md": {
+   "sha256": "016a50e6f78f170ac84b2622d2b7095231a5ec2b2fbeed0d27bb22824da49a42",
+   "milestone": 4,
+   "last_commit": "976390e"
+  },
+  "scripts/heatflux_audit/results/milestone_4.json": {
+   "sha256": "a20fafb5ab2b343defac167aa9cde4b936051621c366034e8d075a1d9bca8add",
+   "milestone": 4,
+   "last_commit": "976390e"
+  },
+  "docs/audit/MILESTONE_5_PROTOCOL.md": {
+   "sha256": "e159bdcd81cf0945d7e5dbdcb2f823ae2150a7bc23a51f45f6989568a2ccb1de",
+   "milestone": 5,
+   "last_commit": "84ced09"
+  },
+  "docs/audit/MILESTONE_5_REPORT.md": {
+   "sha256": "d1e0a08b8981292b321921b7294433e5e3f85179c0d1dfed4c6600e7f39d0491",
+   "milestone": 5,
+   "last_commit": "6217cf9"
+  },
+  "scripts/heatflux_audit/results/milestone_5.json": {
+   "sha256": "7fdc2a5fdec19be29a948396fddfa36248ef95736117657e08e35312bd09df03",
+   "milestone": 5,
+   "last_commit": "6217cf9"
+  },
+  "docs/audit/MILESTONE_6_PROTOCOL.md": {
+   "sha256": "c7f214554c6598feeeecb014f76a3fc7a46ab5e9ee2bf428a96754df357b6322",
+   "milestone": 6,
+   "last_commit": "db8199c"
+  },
+  "docs/audit/MILESTONE_6_REPORT.md": {
+   "sha256": "7b8d69a000b7eb803239e1094e2a7bfdbfb0033268d7257b81f0a3ed4663974e",
+   "milestone": 6,
+   "last_commit": "1204011"
+  },
+  "scripts/heatflux_audit/results/milestone_6.json": {
+   "sha256": "e4b4f81578fdad821088bc99b642c30c837f9b7f8fc60003df2a75bbf139252a",
+   "milestone": 6,
+   "last_commit": "1204011"
+  },
+  "docs/audit/MILESTONE_7_PROTOCOL.md": {
+   "sha256": "7a6ba35c7ef268a490d4e7866b7f0c215db52d81a18816a619fa488099d116e8",
+   "milestone": 7,
+   "last_commit": "897d971"
+  },
+  "docs/audit/MILESTONE_7_REPORT.md": {
+   "sha256": "4dd6a5192b7d676a66e28736d167496fc9209168d6b87408af945b7470d2e69c",
+   "milestone": 7,
+   "last_commit": "0ca10e1"
+  },
+  "scripts/heatflux_audit/results/milestone_7.json": {
+   "sha256": "049e0fd955f1f0108d8733f0ec9daa60ed09d0e865785e1110fbb1fca0899a8e",
+   "milestone": 7,
+   "last_commit": "0ca10e1"
+  },
+  "docs/audit/MILESTONE_8_PROTOCOL.md": {
+   "sha256": "fd2002a5160d8606d772c0532daa230e7eafb5fd19921598e74cf1975af57bdb",
+   "milestone": 8,
+   "last_commit": "70b226b"
+  },
+  "docs/audit/MILESTONE_8_REPORT.md": {
+   "sha256": "378f1469cbb6544084fb78f8bd0c4145fc55038ae8df972e27405a9f2f1f243f",
+   "milestone": 8,
+   "last_commit": "693a43d"
+  },
+  "scripts/heatflux_audit/results/milestone_8.json": {
+   "sha256": "af7bf9edab6de19a1a42ed4eb836c76b947984871a12fb42cbbcf2ba31f2632d",
+   "milestone": 8,
+   "last_commit": "693a43d"
+  },
+  "docs/audit/MILESTONE_9_PROTOCOL.md": {
+   "sha256": "1ce5f75a5d66218fa744da0faa65184f3f9692377fdb4449680310f8f9189e04",
+   "milestone": 9,
+   "last_commit": "336c2fd"
+  },
+  "docs/audit/MILESTONE_9_REPORT.md": {
+   "sha256": "aede741d875bf4d8cf1750fd9325d4371590b5a1065a1cae5be57d2ac505c33c",
+   "milestone": 9,
+   "last_commit": "686dbcb"
+  },
+  "scripts/heatflux_audit/results/milestone_9.json": {
+   "sha256": "4cd43dc960898100145a7ff9a54d92e058f0e6344830b7d44311a2eca560c497",
+   "milestone": 9,
+   "last_commit": "686dbcb"
+  },
+  "docs/audit/MILESTONE_10_DERIVATION.md": {
+   "sha256": "70666e2022b66ab61001e9583ff0abcbf0e2ed5c6bc011e6f8ef38485ad8d4b4",
+   "milestone": 10,
+   "last_commit": "f1b3840"
+  },
+  "docs/audit/MILESTONE_10_PROTOCOL.md": {
+   "sha256": "6f305c2d3e8eee6ed1e3082d71c40624ee3acd7b6b3f164e992b096aee0ed758",
+   "milestone": 10,
+   "last_commit": "f1b3840"
+  },
+  "docs/audit/MILESTONE_10_REPORT.md": {
+   "sha256": "135b97e52a8496870322d89065ee78bfd07b60483dec76ab47883b5d980fa2ab",
+   "milestone": 10,
+   "last_commit": "34bfc1b"
+  },
+  "docs/audit/MILESTONE_10_TWO_SIDED_STEFAN_PROPOSAL.md": {
+   "sha256": "725792b283168d85f982cf76641c95982f0758f9d2fefbf6cca0852248eb0625",
+   "milestone": 10,
+   "last_commit": "686dbcb"
+  },
+  "scripts/heatflux_audit/results/milestone_10.json": {
+   "sha256": "4bf5812636fd225f1caaa32b87694cd420972f3d65a51af6da2dcbad4dc66d62",
+   "milestone": 10,
+   "last_commit": "34bfc1b"
+  },
+  "docs/audit/MILESTONE_11_DERIVATION.md": {
+   "sha256": "b0b449b62012439656253451ee8aac9cec1e053bb81d4fdb401835149493b7b0",
+   "milestone": 11,
+   "last_commit": "6591371"
+  },
+  "docs/audit/MILESTONE_11_PROTOCOL.md": {
+   "sha256": "fab85f8df6a97fef8e0b38f2903c1d8822b22eca8f1d9257d38d8172b4c12a5c",
+   "milestone": 11,
+   "last_commit": "6591371"
+  },
+  "docs/audit/MILESTONE_11_REPORT.md": {
+   "sha256": "948d336b4bde7eadbc7c8ba251b9f936133679f94e2d1ab81861fe4193f3f5ed",
+   "milestone": 11,
+   "last_commit": "a14d662"
+  },
+  "scripts/heatflux_audit/results/milestone_11.json": {
+   "sha256": "88c2068cb15b07cd44c80ca545857c356eeb04e143a35a27c0526b13cb8860f8",
+   "milestone": 11,
+   "last_commit": "a14d662"
+  },
+  "docs/audit/MILESTONE_12_PROTOCOL.md": {
+   "sha256": "955d485351e6d3066eef502162951b9c2a69f8d4d98c01ac66a48ddc71822dee",
+   "milestone": 12,
+   "last_commit": "ed043fc"
+  },
+  "docs/audit/MILESTONE_12_REPORT.md": {
+   "sha256": "8dd8473d012dd3678bc54f7937b3c44922299ad778d3b2edd0985d1a88996e5b",
+   "milestone": 12,
+   "last_commit": "d29cb4e"
+  },
+  "scripts/heatflux_audit/results/milestone_12.json": {
+   "sha256": "28ad9f14868541b863bc3fd4f4fede0c562f74b0ef356e4d0b0cdd25a7a2ded6",
+   "milestone": 12,
+   "last_commit": "d29cb4e"
+  },
+  "docs/audit/MILESTONE_13_DERIVATION.md": {
+   "sha256": "f2fb49ab57b59fb49e33f6d5281eebf526f8c9329b74e18e5fa75755f3b59f2f",
+   "milestone": 13,
+   "last_commit": "369ce5b"
+  },
+  "docs/audit/MILESTONE_13_PROTOCOL.md": {
+   "sha256": "4a0982ab3d5dfa798b38a73e05f9c8e4488d34b52e140c272d3909e44198879a",
+   "milestone": 13,
+   "last_commit": "369ce5b"
+  },
+  "docs/audit/MILESTONE_13_REPORT.md": {
+   "sha256": "b0fdd2464a996b52eace78c89c2713099ee9d48a67b9858baed78960cb8474b0",
+   "milestone": 13,
+   "last_commit": "e23b4eb"
+  },
+  "scripts/heatflux_audit/results/milestone_13.json": {
+   "sha256": "f000a2fe4fbe48cf10ded652753e41005258dc295d172b3f3d0bded3105d7649",
+   "milestone": 13,
+   "last_commit": "e23b4eb"
+  },
+  "docs/audit/MILESTONE_14_DERIVATION.md": {
+   "sha256": "35f415df4e61ddd9553e1d9137d0371dbf981ce184dec1eb54c0f6df44dd21e6",
+   "milestone": 14,
+   "last_commit": "b13649e"
+  },
+  "docs/audit/MILESTONE_14_PROTOCOL.md": {
+   "sha256": "30f2952c1879171d7bde026a4ee42b1daf0f7e2bb0ea6b3167430d79c20814b0",
+   "milestone": 14,
+   "last_commit": "b13649e"
+  },
+  "docs/audit/MILESTONE_14_REPORT.md": {
+   "sha256": "b13db1e01ce9bf9b95bb9859cd3b3394ed1d3f3b42062d17bfa98cd34f040b27",
+   "milestone": 14,
+   "last_commit": "2bcbebd"
+  },
+  "scripts/heatflux_audit/results/milestone_14.json": {
+   "sha256": "7c13a29afb8328215301f1ec4a89f58567675a71cf53ef68b1c79f31a3e1bf4b",
+   "milestone": 14,
+   "last_commit": "2bcbebd"
+  },
+  "docs/audit/MILESTONE_15_DERIVATION.md": {
+   "sha256": "e7ea9b7b1eeb76db519dd364a050a79f983fa14f7d179f774833f2001d58460d",
+   "milestone": 15,
+   "last_commit": "f51266e"
+  },
+  "docs/audit/MILESTONE_15_PROTOCOL.md": {
+   "sha256": "e7db201eb748e393558b34ef16d60271b6c96117a5014d2782c5dfdce010eb21",
+   "milestone": 15,
+   "last_commit": "f51266e"
+  },
+  "docs/audit/MILESTONE_15_REPORT.md": {
+   "sha256": "6eeb9cd482f3f73a7b05c7b3a5b57a531646381ae93b6a8bf5cb6bddf7997368",
+   "milestone": 15,
+   "last_commit": "3d1ce61"
+  },
+  "scripts/heatflux_audit/results/milestone_15.json": {
+   "sha256": "167419d49c283f5849535730de65871516cbcc9b0e3353812494fa378122f0aa",
+   "milestone": 15,
+   "last_commit": "3d1ce61"
+  },
+  "docs/audit/MILESTONE_16_DERIVATION.md": {
+   "sha256": "4409af936625a9c3663ebc996c544d280760b25b1af1e03b23393280206af715",
+   "milestone": 16,
+   "last_commit": "caf3a16"
+  },
+  "docs/audit/MILESTONE_16_PROTOCOL.md": {
+   "sha256": "96593804ce0426c591139eafae66cdafecd240a1dd2557cb66722743318fd572",
+   "milestone": 16,
+   "last_commit": "522b947"
+  },
+  "docs/audit/MILESTONE_16_REPORT.md": {
+   "sha256": "725dc1fba84b5af20dc1b6af967ee6da0fd093043b0b40b05945ccef108f1cb9",
+   "milestone": 16,
+   "last_commit": "af333b1"
+  },
+  "scripts/heatflux_audit/results/milestone_16.json": {
+   "sha256": "a53b02b68c5d696fc093ff5438773b5eb1b1918a6cde0b3142866b7afefe893d",
+   "milestone": 16,
+   "last_commit": "caf3a16"
+  },
+  "docs/audit/HEAT_FLUX_CLOSURE_ANALYSIS.md": {
+   "sha256": "982a6bbd6a317be0f9c49888dff2be796e90ae13d024929331333140493911e0",
+   "last_commit": "59703ab"
+  },
+  "docs/audit/PHASEFIELD_CONTINUATION_BASELINE.md": {
+   "sha256": "0d743469be87af0e81692eee3321fe8204b22470d7554dc424b09878900c6edf",
+   "last_commit": "2745546"
+  },
+  "docs/audit/MILESTONE_14_INDEPENDENT_REVIEW.md": {
+   "sha256": "5e3db85d1c510cba2f3b23a59208e798ca00866e8d7eea4cd31b45715595b8b6",
+   "last_commit": "f51266e"
+  },
+  "scripts/heatflux_audit/results/closure_unit.json": {
+   "sha256": "79c1e96089cdf534f40d031e45bba48b297721575abf1f2a618708c31441851f",
+   "last_commit": "2745546"
+  },
+  "scripts/heatflux_audit/results/extruded_stefan.json": {
+   "sha256": "ca918b56702381721f6d2ed98468628a9ab3fd5c71f3ff7d0d133effc466c445",
+   "last_commit": "2745546"
+  }
+ },
+ "claims": [
+  {
+   "id": "M16.B0L.config",
+   "value": {
+    "k": [
+     1.0,
+     2.0
+    ],
+    "C": [
+     2.0,
+     3.0
+    ],
+    "H": 4.0,
+    "stefan": [
+     0.84375,
+     0.33984375
+    ],
+    "k_ratio": 2.0,
+    "alpha_ratio": 1.3333333333333333,
+    "horizon": 3.1,
+    "profile": "quadratic",
+    "reversals": 6,
+    "excursion": 0.0780300921203747,
+    "downward_excursion": 0.0,
+    "position_range": [
+     0.5,
+     0.5780300921203747
+    ]
+   },
+   "source": "milestone_16.json:stage_A.B0L",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.uncertainty",
+   "value": {
+    "position": 1.2841949725839186e-12,
+    "flux": 1.4488632515963218e-11,
+    "jump": 1.7591483825185605e-11,
+    "heat": 9.389378163859874e-12,
+    "turn_time": 1.0451639553821224e-12,
+    "turn_position": 3.2363001167823313e-13,
+    "inventory": 2.3890611711152587e-14,
+    "flux_early": 7.545075675352564e-13
+   },
+   "source": "milestone_16.json:stage_A.B0L.uncertainty",
+   "note": ""
+  },
+  {
+   "id": "M16.KC4.config",
+   "value": {
+    "k": [
+     0.5,
+     2.0
+    ],
+    "C": [
+     1.0,
+     3.0
+    ],
+    "H": 4.0,
+    "stefan": [
+     0.84375,
+     0.33984375
+    ],
+    "k_ratio": 4.0,
+    "alpha_ratio": 1.3333333333333333,
+    "horizon": 1.1,
+    "profile": "quadratic",
+    "reversals": 2,
+    "excursion": 0.08552771350746147,
+    "downward_excursion": 0.0,
+    "position_range": [
+     0.5,
+     0.5855277135074615
+    ]
+   },
+   "source": "milestone_16.json:stage_A.KC4",
+   "note": ""
+  },
+  {
+   "id": "M16.KC4.uncertainty",
+   "value": {
+    "position": 5.634381849972669e-13,
+    "flux": 9.606093698266704e-12,
+    "jump": 7.433387239075273e-12,
+    "heat": 4.314326673693358e-12,
+    "turn_time": 1.296573959308489e-12,
+    "turn_position": 2.2870594307278225e-13,
+    "inventory": 2.1360690993788012e-13,
+    "flux_early": 1.1834977442504169e-12
+   },
+   "source": "milestone_16.json:stage_A.KC4.uncertainty",
+   "note": ""
+  },
+  {
+   "id": "M16.AD.config",
+   "value": {
+    "k": [
+     1.0,
+     2.0
+    ],
+    "C": [
+     2.0,
+     1.5
+    ],
+    "H": 4.0,
+    "stefan": [
+     0.84375,
+     0.1787109375
+    ],
+    "k_ratio": 2.0,
+    "alpha_ratio": 2.6666666666666665,
+    "horizon": 1.1,
+    "profile": "quadratic",
+    "reversals": 2,
+    "excursion": 0.0621640395458406,
+    "downward_excursion": 0.008092815703946266,
+    "position_range": [
+     0.49190718429605373,
+     0.5621640395458406
+    ]
+   },
+   "source": "milestone_16.json:stage_A.AD",
+   "note": ""
+  },
+  {
+   "id": "M16.AD.uncertainty",
+   "value": {
+    "position": 9.129363931492662e-13,
+    "flux": 1.2255751968837103e-11,
+    "jump": 1.3199441539768486e-11,
+    "heat": 3.8544722968936185e-12,
+    "turn_time": 7.777112287499222e-13,
+    "turn_position": 1.4516166046973922e-13,
+    "inventory": 3.280015148376947e-14,
+    "flux_early": 7.807088309164101e-13
+   },
+   "source": "milestone_16.json:stage_A.AD.uncertainty",
+   "note": ""
+  },
+  {
+   "id": "M16.SL.config",
+   "value": {
+    "k": [
+     1.0,
+     2.0
+    ],
+    "C": [
+     2.0,
+     3.0
+    ],
+    "H": 8.0,
+    "stefan": [
+     0.3984375,
+     0.1787109375
+    ],
+    "k_ratio": 2.0,
+    "alpha_ratio": 1.3333333333333333,
+    "horizon": 1.1,
+    "profile": "quadratic",
+    "reversals": 2,
+    "excursion": 0.03001968972118141,
+    "downward_excursion": 0.009487757271120667,
+    "position_range": [
+     0.49051224272887933,
+     0.5300196897211814
+    ]
+   },
+   "source": "milestone_16.json:stage_A.SL",
+   "note": ""
+  },
+  {
+   "id": "M16.SL.uncertainty",
+   "value": {
+    "position": 5.119238366546597e-13,
+    "flux": 1.2218004385999848e-11,
+    "jump": 1.2801315563137905e-11,
+    "heat": 4.348521542851813e-12,
+    "turn_time": 6.242228955954943e-13,
+    "turn_position": 2.1793677973391823e-13,
+    "inventory": 3.876066134722578e-14,
+    "flux_early": 9.379164112033322e-13
+   },
+   "source": "milestone_16.json:stage_A.SL.uncertainty",
+   "note": ""
+  },
+  {
+   "id": "M16.SH.config",
+   "value": {
+    "k": [
+     1.0,
+     2.0
+    ],
+    "C": [
+     2.0,
+     3.0
+    ],
+    "H": 2.0,
+    "stefan": [
+     1.875,
+     0.609375
+    ],
+    "k_ratio": 2.0,
+    "alpha_ratio": 1.3333333333333333,
+    "horizon": 1.1,
+    "profile": "quadratic",
+    "reversals": 2,
+    "excursion": 0.14337862441785376,
+    "downward_excursion": 0.0,
+    "position_range": [
+     0.5,
+     0.6433786244178538
+    ]
+   },
+   "source": "milestone_16.json:stage_A.SH",
+   "note": ""
+  },
+  {
+   "id": "M16.SH.uncertainty",
+   "value": {
+    "position": 1.6510126599200703e-12,
+    "flux": 1.5897727578817467e-11,
+    "jump": 2.1871837674325434e-11,
+    "heat": 6.290301612921212e-12,
+    "turn_time": 8.568701304056958e-13,
+    "turn_position": 2.574607194105738e-13,
+    "inventory": 6.176309463867824e-14,
+    "flux_early": 6.246114736541131e-12
+   },
+   "source": "milestone_16.json:stage_A.SH.uncertainty",
+   "note": ""
+  },
+  {
+   "id": "M16.CQ.config",
+   "value": {
+    "k": [
+     1.0,
+     2.0
+    ],
+    "C": [
+     2.0,
+     3.0
+    ],
+    "H": 4.0,
+    "stefan": [
+     0.84375,
+     0.33984375
+    ],
+    "k_ratio": 2.0,
+    "alpha_ratio": 1.3333333333333333,
+    "horizon": 0.25,
+    "profile": "quadratic",
+    "reversals": 0,
+    "excursion": 0.0552567862352249,
+    "downward_excursion": 0.0,
+    "position_range": [
+     0.5,
+     0.5552567862352249
+    ]
+   },
+   "source": "milestone_16.json:stage_A.CQ",
+   "note": ""
+  },
+  {
+   "id": "M16.CQ.uncertainty",
+   "value": {
+    "position": 7.405187574249794e-14,
+    "flux": 4.626077299008102e-12,
+    "jump": 4.346967230617338e-12,
+    "heat": 2.371325358296872e-12,
+    "turn_time": 0.0,
+    "turn_position": 0.0,
+    "inventory": 4.947431353485854e-14,
+    "flux_early": 7.687184222504584e-13
+   },
+   "source": "milestone_16.json:stage_A.CQ.uncertainty",
+   "note": ""
+  },
+  {
+   "id": "M16.CL.config",
+   "value": {
+    "k": [
+     1.0,
+     2.0
+    ],
+    "C": [
+     2.0,
+     3.0
+    ],
+    "H": 4.0,
+    "stefan": [
+     0.75,
+     0.375
+    ],
+    "k_ratio": 2.0,
+    "alpha_ratio": 1.3333333333333333,
+    "horizon": 0.25,
+    "profile": "linear",
+    "reversals": 0,
+    "excursion": 0.030860156527327653,
+    "downward_excursion": 0.0,
+    "position_range": [
+     0.5,
+     0.5308601565273277
+    ]
+   },
+   "source": "milestone_16.json:stage_A.CL",
+   "note": ""
+  },
+  {
+   "id": "M16.CL.uncertainty",
+   "value": {
+    "position": 7.527312106958561e-14,
+    "flux": 6.859401935344067e-12,
+    "jump": 1.1449952097564164e-11,
+    "heat": 2.5113799928533354e-12,
+    "turn_time": 0.0,
+    "turn_position": 0.0,
+    "inventory": 2.0650148258027912e-14,
+    "flux_early": 9.594165462090132e-10
+   },
+   "source": "milestone_16.json:stage_A.CL.uncertainty",
+   "note": ""
+  },
+  {
+   "id": "M16.AD.N32.D",
+   "value": {
+    "reversal_error_s": [
+     9.513669508870448e-05,
+     0.00011517036653019286
+    ],
+    "peak_flux_errors": [
+     0.00520833333338452,
+     0.0019531249999113556,
+     0.01953124999997513
+    ],
+    "near_turn_net_error": [
+     0.0005979180447257537,
+     0.0007632669547490423
+    ],
+    "peak_integrated_errors": [
+     0.00042617730338601056,
+     1.4212250260214887e-05,
+     0.00043126079309896426
+    ],
+    "profile_error": [
+     0.00023699353736343314,
+     0.00011606558568418582
+    ],
+    "sensible_error": [
+     -7.837454272017985e-05,
+     -0.00011606558568418582
+    ],
+    "max_profile_error_at_turns": 0.0010734268565343792,
+    "max_energy_residual": 1.522116850963262e-14,
+    "max_phase_residual": 1.6993351170668802e-14,
+    "max_local_residual": 6.938893903907228e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     3,
+     2
+    ],
+    "merged_switches": [
+     5,
+     5
+    ],
+    "max_merged_jump": 0.005724289058604004,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=AD,grid=32]",
+   "note": ""
+  },
+  {
+   "id": "M16.AD.N32.E",
+   "value": {
+    "reversal_error_s": [
+     4.793964198673839e-05,
+     0.00012594441266111644
+    ],
+    "peak_flux_errors": [
+     0.00520833333338452,
+     0.0019531249999113556,
+     0.01953124999997513
+    ],
+    "near_turn_net_error": [
+     0.0003208124756817199,
+     0.0008146290272801338
+    ],
+    "peak_integrated_errors": [
+     0.0003363046662361313,
+     0.00012243917565935014,
+     0.00023769814243657095
+    ],
+    "profile_error": [
+     0.00024926292034769116,
+     0.00013755621043014444
+    ],
+    "sensible_error": [
+     -9.21163036306537e-05,
+     -0.00013755621043014444
+    ],
+    "max_profile_error_at_turns": 0.0011275653833820328,
+    "max_energy_residual": 9.325873406851315e-15,
+    "max_phase_residual": 2.906702656346738e-14,
+    "max_local_residual": 6.938893903907228e-18,
+    "max_latent_error": 0.0002376981424303537,
+    "strict_crossings": [
+     3,
+     2
+    ],
+    "merged_switches": [
+     5,
+     5
+    ],
+    "max_merged_jump": 0.005722940530520582,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.0002445781282713888,
+     0.0001417977611088972,
+     5.9424535607588425e-05
+    ],
+    "front_terminal": [
+     9.608264162785929e-05,
+     0.00012404364487217379,
+     -9.966379528991709e-06
+    ],
+    "mass_closure": 8.326672684688674e-16,
+    "motion_signs": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=AD,grid=32]",
+   "note": ""
+  },
+  {
+   "id": "M16.AD.N33.D",
+   "value": {
+    "reversal_error_s": [
+     7.559380374461133e-05,
+     0.00011180186954906635
+    ],
+    "peak_flux_errors": [
+     0.00436816481331528,
+     0.0027770074496759694,
+     0.013133973932376142
+    ],
+    "near_turn_net_error": [
+     0.0005126951588148021,
+     0.0007251970235193639
+    ],
+    "peak_integrated_errors": [
+     0.0004079081924144301,
+     1.2737456732470065e-05,
+     0.0004140573709836559
+    ],
+    "profile_error": [
+     0.00022163467291925763,
+     0.00011885983884678115
+    ],
+    "sensible_error": [
+     -7.16469132056003e-05,
+     -0.00011885983884678115
+    ],
+    "max_profile_error_at_turns": 0.0010039704362181012,
+    "max_energy_residual": 1.745272763115091e-14,
+    "max_phase_residual": 2.6038199374411874e-14,
+    "max_local_residual": 1.0403258658177317e-17,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     3,
+     2
+    ],
+    "merged_switches": [
+     7,
+     8
+    ],
+    "max_merged_jump": 0.005395319746481331,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=AD,grid=33]",
+   "note": ""
+  },
+  {
+   "id": "M16.AD.N33.E",
+   "value": {
+    "reversal_error_s": [
+     3.3860540379682114e-05,
+     0.00011828040397954265
+    ],
+    "peak_flux_errors": [
+     0.004451818591461524,
+     0.0027716362545761497,
+     0.013074689987166543
+    ],
+    "near_turn_net_error": [
+     0.00026355609864614493,
+     0.0007778706849386197
+    ],
+    "peak_integrated_errors": [
+     0.0003193431216745868,
+     0.00011637472318692943,
+     0.00022432192144594687
+    ],
+    "profile_error": [
+     0.0002328685413405869,
+     0.00013780737914473952
+    ],
+    "sensible_error": [
+     -8.43636325740672e-05,
+     -0.00013780737914473952
+    ],
+    "max_profile_error_at_turns": 0.0010576914519288545,
+    "max_energy_residual": 1.6431300764452317e-14,
+    "max_phase_residual": 1.7319479184152442e-14,
+    "max_local_residual": 1.0406646789966334e-17,
+    "max_latent_error": 0.00022432192145194207,
+    "strict_crossings": [
+     3,
+     2
+    ],
+    "merged_switches": [
+     7,
+     8
+    ],
+    "max_merged_jump": 0.005390141889966671,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00021942318427797813,
+     0.00013973342579109982,
+     5.608048036298552e-05
+    ],
+    "front_terminal": [
+     0.0001993137728133476,
+     0.00012824872350170047,
+     -1.0532270690477574e-05
+    ],
+    "mass_closure": 9.228728892196614e-16,
+    "motion_signs": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=AD,grid=33]",
+   "note": ""
+  },
+  {
+   "id": "M16.AD.N64.D",
+   "value": {
+    "reversal_error_s": [
+     2.3635908021513163e-05,
+     3.499640576898333e-05
+    ],
+    "peak_flux_errors": [
+     0.0026041666667177216,
+     0.000981304982806371,
+     0.009765624999975131
+    ],
+    "near_turn_net_error": [
+     0.00014872392280596003,
+     0.0007832171742463423
+    ],
+    "peak_integrated_errors": [
+     0.00010689811808606287,
+     3.3323280466124316e-06,
+     0.00010848159733622964
+    ],
+    "profile_error": [
+     5.9456755084608346e-05,
+     2.8954124057161192e-05
+    ],
+    "sensible_error": [
+     -1.9489121281240932e-05,
+     -2.8954124057161192e-05
+    ],
+    "max_profile_error_at_turns": 0.00026820083168486156,
+    "max_energy_residual": 6.438166650192881e-14,
+    "max_phase_residual": 7.480474573107188e-14,
+    "max_local_residual": 3.469446951953614e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     6,
+     4
+    ],
+    "merged_switches": [
+     12,
+     12
+    ],
+    "max_merged_jump": 0.0027775899231157197,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=AD,grid=64]",
+   "note": ""
+  },
+  {
+   "id": "M16.AD.N64.E",
+   "value": {
+    "reversal_error_s": [
+     1.1830771478760216e-05,
+     3.611272852432901e-05
+    ],
+    "peak_flux_errors": [
+     0.0026041666667177216,
+     0.0009765624999112689,
+     0.009765624999975131
+    ],
+    "near_turn_net_error": [
+     7.941488306251188e-05,
+     0.000771869248567647
+    ],
+    "peak_integrated_errors": [
+     8.381092260800749e-05,
+     3.063941474734655e-05,
+     5.904139030188382e-05
+    ],
+    "profile_error": [
+     6.253829038387633e-05,
+     3.429979441799753e-05
+    ],
+    "sensible_error": [
+     -2.295609799132699e-05,
+     -3.429979441799753e-05
+    ],
+    "max_profile_error_at_turns": 0.00028183964252639714,
+    "max_energy_residual": 2.4868995751603507e-14,
+    "max_phase_residual": 2.708944180085382e-14,
+    "max_local_residual": 3.469446951953614e-18,
+    "max_latent_error": 5.904139029322408e-05,
+    "strict_crossings": [
+     6,
+     4
+    ],
+    "merged_switches": [
+     12,
+     12
+    ],
+    "max_merged_jump": 0.002777509751444418,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00016608931166828267,
+     0.00011783239793339284,
+     1.476034757330602e-05
+    ],
+    "front_terminal": [
+     9.050434053048395e-05,
+     0.00011783239793339284,
+     -2.5019841382034613e-06
+    ],
+    "mass_closure": 4.496403249731884e-15,
+    "motion_signs": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=AD,grid=64]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N32.D",
+   "value": {
+    "reversal_error_s": [
+     0.00011170732805354522,
+     0.00011629423327619293,
+     0.00011191535251509066,
+     0.00012329122059728803,
+     0.00011202492247219809,
+     0.00012589991383560317
+    ],
+    "peak_flux_errors": [
+     0.00520833333338452,
+     0.003950859923047598,
+     0.02343749999997158
+    ],
+    "near_turn_net_error": [
+     0.0006374973555196561,
+     0.0006962563546526468,
+     0.0006227007734020962,
+     0.0007203932184047801,
+     0.0006193816406114827,
+     0.0007346611425556038
+    ],
+    "peak_integrated_errors": [
+     0.0005138651101583847,
+     4.815813514014167e-05,
+     0.0005207575629615491
+    ],
+    "profile_error": [
+     0.000238838010149027,
+     0.00022702219888479322
+    ],
+    "sensible_error": [
+     -7.49812377888957e-05,
+     -0.00022702219888479322
+    ],
+    "max_profile_error_at_turns": 0.001122484676299573,
+    "max_energy_residual": 5.803080997505983e-14,
+    "max_phase_residual": 4.623385008173386e-14,
+    "max_local_residual": 6.938893903907228e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     7,
+     6
+    ],
+    "merged_switches": [
+     13,
+     13
+    ],
+    "max_merged_jump": 0.007689494082905979,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=B0L,grid=32]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N32.E",
+   "value": {
+    "reversal_error_s": [
+     4.288965452148297e-05,
+     0.00011613561945977846,
+     6.494192021344602e-05,
+     9.709802488977459e-05,
+     7.066425330259918e-05,
+     9.365182324305721e-05
+    ],
+    "peak_flux_errors": [
+     0.00520833333338452,
+     0.0039062499999097597,
+     0.02343749999997158
+    ],
+    "near_turn_net_error": [
+     0.0002618322755298941,
+     0.0007003596106225363,
+     0.0003588430902830009,
+     0.0006096721871633459,
+     0.00038315780771602803,
+     0.0005994858418112425
+    ],
+    "peak_integrated_errors": [
+     0.00038683225758129325,
+     0.000235633961390036,
+     0.00025988101052298873
+    ],
+    "profile_error": [
+     0.00026590208108821334,
+     0.00027063899850382337
+    ],
+    "sensible_error": [
+     -0.00010699928909627879,
+     -0.00027063899850382337
+    ],
+    "max_profile_error_at_turns": 0.0011985868580063506,
+    "max_energy_residual": 4.796163466380676e-14,
+    "max_phase_residual": 4.973799150320701e-14,
+    "max_local_residual": 6.938893903907228e-18,
+    "max_latent_error": 0.00025988101052654144,
+    "strict_crossings": [
+     7,
+     6
+    ],
+    "merged_switches": [
+     13,
+     13
+    ],
+    "max_merged_jump": 0.007696122675177497,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00027728056614506613,
+     0.0001891415130685914,
+     6.497025263163536e-05
+    ],
+    "front_terminal": [
+     5.9170015079268445e-05,
+     0.00011100799506902348,
+     -1.848888181477104e-05
+    ],
+    "mass_closure": 1.582067810090848e-15,
+    "motion_signs": [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=B0L,grid=32]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N33.D",
+   "value": {
+    "reversal_error_s": [
+     9.093665624088088e-05,
+     0.0001015123663371531,
+     9.552327239603642e-05,
+     0.00010590570580992775,
+     9.587026797897025e-05,
+     0.00010671391147143439
+    ],
+    "peak_flux_errors": [
+     0.003915246061378316,
+     0.005552510092142477,
+     0.01868480026048225
+    ],
+    "near_turn_net_error": [
+     0.0005381983665211365,
+     0.0006160419841798603,
+     0.0005411417131806484,
+     0.0006375069271653544,
+     0.0005387651011001804,
+     0.0006407700604427191
+    ],
+    "peak_integrated_errors": [
+     0.0004866292062457589,
+     4.8926405342708534e-05,
+     0.0004887234300694487
+    ],
+    "profile_error": [
+     0.00020776397942276606,
+     0.00022008875661847882
+    ],
+    "sensible_error": [
+     -5.427852092979197e-05,
+     -0.00022008875661847882
+    ],
+    "max_profile_error_at_turns": 0.001058664070710438,
+    "max_energy_residual": 3.779431195088945e-14,
+    "max_phase_residual": 3.05987873927549e-14,
+    "max_local_residual": 1.0379541735654196e-17,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     8,
+     7
+    ],
+    "merged_switches": [
+     13,
+     14
+    ],
+    "max_merged_jump": 0.007321163896874872,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=B0L,grid=33]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N33.E",
+   "value": {
+    "reversal_error_s": [
+     3.0227770766333428e-05,
+     0.00010617376852695148,
+     5.585244342909412e-05,
+     8.723296637636047e-05,
+     6.205508762757717e-05,
+     8.23471170079415e-05
+    ],
+    "peak_flux_errors": [
+     0.004002381931069011,
+     0.005539650372246181,
+     0.018542674032993034
+    ],
+    "near_turn_net_error": [
+     0.00020394647544641487,
+     0.0006414155173128933,
+     0.0003135364553314979,
+     0.0005274929186052102,
+     0.00033969416050338985,
+     0.0004984935768512777
+    ],
+    "peak_integrated_errors": [
+     0.00036346900230443957,
+     0.00022032183494946622,
+     0.00024282208342074618
+    ],
+    "profile_error": [
+     0.0002345373219546993,
+     0.00026338440608557025
+    ],
+    "sensible_error": [
+     -8.518498035998348e-05,
+     -0.00026338440608557025
+    ],
+    "max_profile_error_at_turns": 0.0011314136411802976,
+    "max_energy_residual": 1.0036416142611415e-13,
+    "max_phase_residual": 9.0427665355719e-14,
+    "max_local_residual": 1.0379541735654196e-17,
+    "max_latent_error": 0.0002428220834174155,
+    "strict_crossings": [
+     8,
+     7
+    ],
+    "merged_switches": [
+     13,
+     14
+    ],
+    "max_merged_jump": 0.007291313910368302,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00028383169282719667,
+     0.00018163528748915692,
+     6.070552085435388e-05
+    ],
+    "front_terminal": [
+     0.00010440174709580585,
+     0.00010031491046225138,
+     -1.9531945075090817e-05
+    ],
+    "mass_closure": 1.6375789613221059e-15,
+    "motion_signs": [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=B0L,grid=33]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N35.D",
+   "value": {
+    "reversal_error_s": [
+     8.599807351311606e-05,
+     9.072071435300977e-05,
+     8.795640323322473e-05,
+     9.455116746259762e-05,
+     8.81683158535651e-05,
+     9.525792833287028e-05
+    ],
+    "peak_flux_errors": [
+     0.0036816375767873156,
+     0.005235389261349799,
+     0.017617220471183748
+    ],
+    "near_turn_net_error": [
+     0.0005002806751031041,
+     0.0005503928107544187,
+     0.0004944061754470486,
+     0.0005688855838710261,
+     0.0004917792091083673,
+     0.0005716335352685675
+    ],
+    "peak_integrated_errors": [
+     0.00043312104990356204,
+     4.3101554943802967e-05,
+     0.0004359937215863141
+    ],
+    "profile_error": [
+     0.000186445245327219,
+     0.0001935580433125483
+    ],
+    "sensible_error": [
+     -4.984947296473908e-05,
+     -0.0001935580433125483
+    ],
+    "max_profile_error_at_turns": 0.0009428907645654787,
+    "max_energy_residual": 3.8189395222543165e-14,
+    "max_phase_residual": 5.156985949383852e-14,
+    "max_local_residual": 1.0406646789966334e-17,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     10,
+     8
+    ],
+    "merged_switches": [
+     13,
+     14
+    ],
+    "max_merged_jump": 0.00690293475691095,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=B0L,grid=35]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N35.E",
+   "value": {
+    "reversal_error_s": [
+     3.095512109757559e-05,
+     9.4455757268741e-05,
+     5.1371880128048275e-05,
+     7.781684329954963e-05,
+     5.6596747997961216e-05,
+     7.359412231533469e-05
+    ],
+    "peak_flux_errors": [
+     0.003755912581843654,
+     0.005223954660698976,
+     0.017490878593729997
+    ],
+    "near_turn_net_error": [
+     0.00019786814155464683,
+     0.0005705848046111406,
+     0.00028607903589006334,
+     0.00047039074866583874,
+     0.0003080238236112809,
+     0.0004453703349089899
+    ],
+    "peak_integrated_errors": [
+     0.0003228919620104076,
+     0.00019659275635142137,
+     0.00021575375674109942
+    ],
+    "profile_error": [
+     0.00020954366167789796,
+     0.00023177609944908525
+    ],
+    "sensible_error": [
+     -7.721029344618353e-05,
+     -0.00023177609944908525
+    ],
+    "max_profile_error_at_turns": 0.0010067213956048585,
+    "max_energy_residual": 4.3520742565306136e-14,
+    "max_phase_residual": 6.678685382510707e-14,
+    "max_local_residual": 1.040579975701908e-17,
+    "max_latent_error": 0.00021575375674753872,
+    "strict_crossings": [
+     10,
+     8
+    ],
+    "merged_switches": [
+     13,
+     14
+    ],
+    "max_merged_jump": 0.006876390209291872,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.0002707213975225997,
+     0.0001724033965331273,
+     5.393843918688468e-05
+    ],
+    "front_terminal": [
+     6.067862279435232e-05,
+     0.00010394804779212397,
+     -1.707187717869818e-05
+    ],
+    "mass_closure": 1.0482066603589857e-15,
+    "motion_signs": [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=B0L,grid=35]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N64.D",
+   "value": {
+    "reversal_error_s": [
+     2.7929450933161792e-05,
+     2.9588522160839403e-05,
+     2.45867619270701e-05,
+     2.8244096848206723e-05,
+     2.4854996445000666e-05,
+     2.8502127855656312e-05
+    ],
+    "peak_flux_errors": [
+     0.0026041666667177216,
+     0.0019986998785541683,
+     0.011718749999971578
+    ],
+    "near_turn_net_error": [
+     0.00015873914628294905,
+     0.00017647063036219102,
+     0.0001404366850641381,
+     0.0001693393037136559,
+     0.00014028000191657064,
+     0.00017067572519691154
+    ],
+    "peak_integrated_errors": [
+     0.00012652801367973865,
+     1.198653786449455e-05,
+     0.00012836918499559147
+    ],
+    "profile_error": [
+     5.528714742806049e-05,
+     5.8683038556683976e-05
+    ],
+    "sensible_error": [
+     -1.4151678847296558e-05,
+     -5.8683038556683976e-05
+    ],
+    "max_profile_error_at_turns": 0.0002803579180071407,
+    "max_energy_residual": 7.660891913245996e-14,
+    "max_phase_residual": 1.2832790385886028e-13,
+    "max_local_residual": 3.469446951953614e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     14,
+     12
+    ],
+    "merged_switches": [
+     27,
+     27
+    ],
+    "max_merged_jump": 0.003880165259126045,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=B0L,grid=64]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N64.E",
+   "value": {
+    "reversal_error_s": [
+     1.0654964967105052e-05,
+     2.9480489652788933e-05,
+     1.4359071395242395e-05,
+     2.3152860411546072e-05,
+     1.6059233038046017e-05,
+     2.2010336427236155e-05
+    ],
+    "peak_flux_errors": [
+     0.0026041666667177216,
+     0.001967556362599187,
+     0.011718749999971578
+    ],
+    "near_turn_net_error": [
+     6.45876621399033e-05,
+     0.00017870333125791227,
+     8.136848789019879e-05,
+     0.00014176206201943486,
+     8.823871751473256e-05,
+     0.00013450932094638546
+    ],
+    "peak_integrated_errors": [
+     9.669401299405855e-05,
+     5.764689654785826e-05,
+     6.496417140766653e-05
+    ],
+    "profile_error": [
+     6.221312102028634e-05,
+     6.995104457464813e-05
+    ],
+    "sensible_error": [
+     -2.22449428446517e-05,
+     -6.995104457464813e-05
+    ],
+    "max_profile_error_at_turns": 0.0002994816974480998,
+    "max_energy_residual": 7.549516567451064e-14,
+    "max_phase_residual": 1.0424560520361226e-13,
+    "max_local_residual": 3.469446951953614e-18,
+    "max_latent_error": 6.49641713921234e-05,
+    "strict_crossings": [
+     14,
+     12
+    ],
+    "merged_switches": [
+     27,
+     27
+    ],
+    "max_merged_jump": 0.003882131014625756,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00018872878806952542,
+     0.00013890766143298539,
+     1.624104284803085e-05
+    ],
+    "front_terminal": [
+     0.0001326599718648458,
+     0.00010328996781006072,
+     -5.147027400176363e-06
+    ],
+    "mass_closure": 1.5432100042289676e-14,
+    "motion_signs": [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=B0L,grid=64]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N66.D",
+   "value": {
+    "reversal_error_s": [
+     2.6738366091905164e-05,
+     2.785509110592166e-05,
+     2.3758027354547906e-05,
+     2.6633314934132457e-05,
+     2.3965783940038676e-05,
+     2.686919138428223e-05
+    ],
+    "peak_flux_errors": [
+     0.0025252525253035,
+     0.0019387463116373627,
+     0.011363636363607377
+    ],
+    "near_turn_net_error": [
+     0.00015099215489344786,
+     0.00016607717849304038,
+     0.00013456709204540118,
+     0.0001596820379010655,
+     0.00013415547209039147,
+     0.00016088781401712993
+    ],
+    "peak_integrated_errors": [
+     0.00011925948051416668,
+     1.12734137571735e-05,
+     0.00012103097697480081
+    ],
+    "profile_error": [
+     5.217891934427938e-05,
+     5.4791046448768223e-05
+    ],
+    "sensible_error": [
+     -1.3490025832320539e-05,
+     -5.4791046448768223e-05
+    ],
+    "max_profile_error_at_turns": 0.00026279557353074554,
+    "max_energy_residual": 1.0011911818260527e-13,
+    "max_phase_residual": 1.2678746941219288e-13,
+    "max_local_residual": 5.1783888625983685e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     15,
+     13
+    ],
+    "merged_switches": [
+     27,
+     27
+    ],
+    "max_merged_jump": 0.003764536989988576,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=B0L,grid=66]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N66.E",
+   "value": {
+    "reversal_error_s": [
+     1.0261767135255617e-05,
+     2.7773062894809186e-05,
+     1.3923306378949007e-05,
+     2.1827515412686793e-05,
+     1.5447491350961684e-05,
+     2.0751026701404385e-05
+    ],
+    "peak_flux_errors": [
+     0.0025252525253035,
+     0.0019082278258843116,
+     0.011363636363607377
+    ],
+    "near_turn_net_error": [
+     6.145795759415762e-05,
+     0.00016847104087736042,
+     7.806521621134266e-05,
+     0.00013352261753207806,
+     8.41665373949585e-05,
+     0.00012668885704458788
+    ],
+    "peak_integrated_errors": [
+     9.109662980844035e-05,
+     5.441850409582116e-05,
+     6.116428633462512e-05
+    ],
+    "profile_error": [
+     5.8682017543312335e-05,
+     6.541009505861515e-05
+    ],
+    "sensible_error": [
+     -2.1114393764172196e-05,
+     -6.541009505861515e-05
+    ],
+    "max_profile_error_at_turns": 0.0002808823395137261,
+    "max_energy_residual": 1.3855583347321954e-13,
+    "max_phase_residual": 1.9224899450165367e-13,
+    "max_local_residual": 5.1783888625983685e-18,
+    "max_latent_error": 6.116428633440307e-05,
+    "strict_crossings": [
+     15,
+     13
+    ],
+    "merged_switches": [
+     27,
+     27
+    ],
+    "max_merged_jump": 0.0037642322500270886,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00018421818539260393,
+     0.00013644510633026297,
+     1.5291071583600768e-05
+    ],
+    "front_terminal": [
+     0.0001068810908460005,
+     0.00010282709680498048,
+     -4.820591434584465e-06
+    ],
+    "mass_closure": 1.454392162258955e-14,
+    "motion_signs": [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=B0L,grid=66]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N70.D",
+   "value": {
+    "reversal_error_s": [
+     2.006568343526638e-05,
+     2.482082993715551e-05,
+     2.2103484763835723e-05,
+     2.379571557598048e-05,
+     2.2318813209576405e-05,
+     2.3995367209206364e-05
+    ],
+    "peak_flux_errors": [
+     0.002380952381003416,
+     0.0018269347461509127,
+     0.010714285714272798
+    ],
+    "near_turn_net_error": [
+     0.00012109602332732727,
+     0.00014788583458891225,
+     0.0001232440987291028,
+     0.00014266259659723168,
+     0.00012287032957547517,
+     0.00014365240064151408
+    ],
+    "peak_integrated_errors": [
+     0.000107223510936727,
+     1.0058582073035893e-05,
+     0.00010864624452988636
+    ],
+    "profile_error": [
+     4.687305287579551e-05,
+     4.8269036503819e-05
+    ],
+    "sensible_error": [
+     -1.2471897507377513e-05,
+     -4.8269036503819e-05
+    ],
+    "max_profile_error_at_turns": 0.00023422408114707452,
+    "max_energy_residual": 1.817878462237292e-13,
+    "max_phase_residual": 1.0078049506034858e-13,
+    "max_local_residual": 5.204170427930421e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     17,
+     14
+    ],
+    "merged_switches": [
+     29,
+     29
+    ],
+    "max_merged_jump": 0.0035489648146467268,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=B0L,grid=70]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N70.E",
+   "value": {
+    "reversal_error_s": [
+     6.318766047952451e-06,
+     2.4750087198821547e-05,
+     1.2909322069987184e-05,
+     1.9522149348638607e-05,
+     1.4202056930923135e-05,
+     1.8581495585312524e-05
+    ],
+    "peak_flux_errors": [
+     0.002380952381003416,
+     0.0018005909448481354,
+     0.010714285714272798
+    ],
+    "near_turn_net_error": [
+     4.556165184088634e-05,
+     0.00015036685903524472,
+     7.11002485822565e-05,
+     0.00011920154713496167,
+     7.615048002729274e-05,
+     0.00011322631272503436
+    ],
+    "peak_integrated_errors": [
+     8.102021774414325e-05,
+     4.8914782602160756e-05,
+     5.4338567795131354e-05
+    ],
+    "profile_error": [
+     5.2618196489561346e-05,
+     5.763502925514488e-05
+    ],
+    "sensible_error": [
+     -1.9200357467473908e-05,
+     -5.763502925514488e-05
+    ],
+    "max_profile_error_at_turns": 0.0002503871395969613,
+    "max_energy_residual": 8.79296635503124e-14,
+    "max_phase_residual": 1.3625212069712234e-13,
+    "max_local_residual": 5.204170427930421e-18,
+    "max_latent_error": 5.433856780179269e-05,
+    "strict_crossings": [
+     17,
+     14
+    ],
+    "merged_switches": [
+     29,
+     29
+    ],
+    "max_merged_jump": 0.003550625266973695,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.0001752800140610855,
+     0.00013117375430238276,
+     1.3584641950448173e-05
+    ],
+    "front_terminal": [
+     6.336490059177802e-05,
+     0.00010306387524938732,
+     -4.1882584717045646e-06
+    ],
+    "mass_closure": 1.9317880628477724e-14,
+    "motion_signs": [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=B0L,grid=70]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N128.D",
+   "value": {
+    "reversal_error_s": [
+     7.0100237627990225e-06,
+     7.815624227136553e-06,
+     6.071320325817808e-06,
+     7.427322725739316e-06,
+     6.1934675410491025e-06,
+     7.637483562916714e-06
+    ],
+    "peak_flux_errors": [
+     0.0013020833333843218,
+     0.0009955169716450649,
+     0.005859374999971578
+    ],
+    "near_turn_net_error": [
+     3.956477256061852e-05,
+     5.859186245471548e-05,
+     3.489934807210382e-05,
+     4.4195304713001704e-05,
+     3.496569622618573e-05,
+     4.488806835323267e-05
+    ],
+    "peak_integrated_errors": [
+     3.1652111353253076e-05,
+     2.941695663061239e-06,
+     3.211304146066851e-05
+    ],
+    "profile_error": [
+     1.3846601291712011e-05,
+     1.4672130646367332e-05
+    ],
+    "sensible_error": [
+     -3.5388406194245663e-06,
+     -1.4672130646367332e-05
+    ],
+    "max_profile_error_at_turns": 7.00392814313461e-05,
+    "max_energy_residual": 3.058886253830533e-13,
+    "max_phase_residual": 2.7833985116743065e-13,
+    "max_local_residual": 1.734723475976807e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     29,
+     24
+    ],
+    "merged_switches": [
+     58,
+     58
+    ],
+    "max_merged_jump": 0.001946286329758573,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=B0L,grid=128]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N128.E",
+   "value": {
+    "reversal_error_s": [
+     2.6703017177442945e-06,
+     7.729308837078896e-06,
+     3.498117163269754e-06,
+     6.000081918866584e-06,
+     3.996166969333359e-06,
+     5.7915136926212085e-06
+    ],
+    "peak_flux_errors": [
+     0.0013020833333843218,
+     0.0009872353533161562,
+     0.005859374999971578
+    ],
+    "near_turn_net_error": [
+     1.5971346854382062e-05,
+     6.200080115581486e-05,
+     2.0058073908257867e-05,
+     3.6594369435816176e-05,
+     2.1968554922535688e-05,
+     3.7289561351183664e-05
+    ],
+    "peak_integrated_errors": [
+     2.4107800439043814e-05,
+     1.4365580430997227e-05,
+     1.6235940992093134e-05
+    ],
+    "profile_error": [
+     1.5592191849368917e-05,
+     1.751919046559233e-05
+    ],
+    "sensible_error": [
+     -5.593249810105885e-06,
+     -1.751919046559233e-05
+    ],
+    "max_profile_error_at_turns": 7.482808458844874e-05,
+    "max_energy_residual": 2.0552448631860898e-12,
+    "max_phase_residual": 1.2906342661267445e-13,
+    "max_local_residual": 1.734723475976807e-18,
+    "max_latent_error": 1.6235940682562955e-05,
+    "strict_crossings": [
+     29,
+     24
+    ],
+    "merged_switches": [
+     58,
+     58
+    ],
+    "max_merged_jump": 0.0019468010722836215,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.0001109269503506427,
+     8.585494823365458e-05,
+     4.058985170640739e-06
+    ],
+    "front_terminal": [
+     0.00010029257399069014,
+     7.453217827879666e-05,
+     -1.2931518063030722e-06
+    ],
+    "mass_closure": 4.753766824627803e-13,
+    "motion_signs": [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=B0L,grid=128]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N132.D",
+   "value": {
+    "reversal_error_s": [
+     6.009272121632048e-06,
+     7.407608773712937e-06,
+     5.921119268892383e-06,
+     7.012885462120977e-06,
+     6.014842919732644e-06,
+     7.269243943230919e-06
+    ],
+    "peak_flux_errors": [
+     0.001262626262677285,
+     0.0009651418124974214,
+     0.005681818181789922
+    ],
+    "near_turn_net_error": [
+     3.540060118600863e-05,
+     0.00029672908030287104,
+     3.354515432008043e-05,
+     4.16651852850336e-05,
+     3.34387591103269e-05,
+     4.4497211325822406e-05
+    ],
+    "peak_integrated_errors": [
+     2.980221020187912e-05,
+     2.763457795484925e-06,
+     3.02169432009336e-05
+    ],
+    "profile_error": [
+     1.3056176757735427e-05,
+     1.3681618923260167e-05
+    ],
+    "sensible_error": [
+     -3.364547737091049e-06,
+     -1.3681618923260167e-05
+    ],
+    "max_profile_error_at_turns": 6.59894420307079e-05,
+    "max_energy_residual": 4.903762095551708e-13,
+    "max_phase_residual": 4.121286645286659e-13,
+    "max_local_residual": 2.5863224602124e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     30,
+     25
+    ],
+    "merged_switches": [
+     60,
+     60
+    ],
+    "max_merged_jump": 0.0018875569624960953,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=B0L,grid=132]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N132.E",
+   "value": {
+    "reversal_error_s": [
+     2.0724931365512234e-06,
+     7.322031958301167e-06,
+     3.4501619046167775e-06,
+     5.658433231525706e-06,
+     3.871891105067249e-06,
+     5.518064034149006e-06
+    ],
+    "peak_flux_errors": [
+     0.001262626262677285,
+     0.0009573409576819696,
+     0.005681818181789922
+    ],
+    "near_turn_net_error": [
+     1.3826203325351116e-05,
+     0.00030053277538355516,
+     1.936853971362673e-05,
+     3.4690160039652085e-05,
+     2.0917334863090886e-05,
+     3.7551327771057075e-05
+    ],
+    "peak_integrated_errors": [
+     2.2684732998490276e-05,
+     1.3511348162076331e-05,
+     1.5255914205036802e-05
+    ],
+    "profile_error": [
+     1.4695173069719247e-05,
+     1.636029993567315e-05
+    ],
+    "sensible_error": [
+     -5.295822021074651e-06,
+     -1.636029993567315e-05
+    ],
+    "max_profile_error_at_turns": 7.04946672997765e-05,
+    "max_energy_residual": 1.6768808563938364e-12,
+    "max_phase_residual": 2.3535340343272537e-13,
+    "max_local_residual": 2.5863224602124e-18,
+    "max_latent_error": 1.5255913906386809e-05,
+    "strict_crossings": [
+     30,
+     25
+    ],
+    "merged_switches": [
+     60,
+     60
+    ],
+    "max_merged_jump": 0.0018880414958981628,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00010824289662725306,
+     8.404797738259528e-05,
+     3.813978476596702e-06
+    ],
+    "front_terminal": [
+     7.73558331932378e-05,
+     7.272924861634333e-05,
+     -1.2125160648857047e-06
+    ],
+    "mass_closure": 4.697353617189037e-13,
+    "motion_signs": [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=B0L,grid=132]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N140.D",
+   "value": {
+    "reversal_error_s": [
+     5.730798262160164e-06,
+     6.751654418324371e-06,
+     4.992257173430659e-06,
+     6.300016901494843e-06,
+     5.143405628071918e-06,
+     6.836792744824294e-06
+    ],
+    "peak_flux_errors": [
+     0.0011904761905271691,
+     0.0009096157388379033,
+     0.005357142857145503
+    ],
+    "near_turn_net_error": [
+     3.269686090123791e-05,
+     0.00019470309214231207,
+     2.8937305345255737e-05,
+     3.7276843220857e-05,
+     2.9117807772038873e-05,
+     0.00018867445237136238
+    ],
+    "peak_integrated_errors": [
+     2.6499246079225713e-05,
+     2.4584857989395914e-06,
+     2.682715368340638e-05
+    ],
+    "profile_error": [
+     1.176035551591959e-05,
+     1.207675451937145e-05
+    ],
+    "sensible_error": [
+     -3.1447843320464054e-06,
+     -1.207675451937145e-05
+    ],
+    "max_profile_error_at_turns": 5.8691029067811334e-05,
+    "max_energy_residual": 2.5921232933538707e-13,
+    "max_phase_residual": 2.832872825209165e-13,
+    "max_local_residual": 2.6184303028692585e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     33,
+     27
+    ],
+    "merged_switches": [
+     64,
+     64
+    ],
+    "max_merged_jump": 0.0017801307938376532,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=B0L,grid=140]",
+   "note": ""
+  },
+  {
+   "id": "M16.B0L.N140.E",
+   "value": {
+    "reversal_error_s": [
+     2.1561935119596143e-06,
+     6.664352503626958e-06,
+     2.846844077586397e-06,
+     5.076977265483507e-06,
+     3.315500875178401e-06,
+     5.238365912152432e-06
+    ],
+    "peak_flux_errors": [
+     0.0011904761905271691,
+     0.0009024160344849641,
+     0.005357142857145503
+    ],
+    "near_turn_net_error": [
+     1.3187874940756572e-05,
+     0.00019679734561517392,
+     1.6559532620918915e-05,
+     3.173537533451842e-05,
+     1.828921491320301e-05,
+     0.00018229035072359068
+    ],
+    "peak_integrated_errors": [
+     2.0143659544835657e-05,
+     1.1983413345184601e-05,
+     1.3539721122279857e-05
+    ],
+    "profile_error": [
+     1.3210100453405526e-05,
+     1.4442146693055894e-05
+    ],
+    "sensible_error": [
+     -4.851035049280827e-06,
+     -1.4442146693055894e-05
+    ],
+    "max_profile_error_at_turns": 6.267927128019128e-05,
+    "max_energy_residual": 2.404298982128239e-12,
+    "max_phase_residual": 3.2192304377787195e-13,
+    "max_local_residual": 2.6184303028692585e-18,
+    "max_latent_error": 1.3539720754351947e-05,
+    "strict_crossings": [
+     33,
+     27
+    ],
+    "merged_switches": [
+     64,
+     64
+    ],
+    "max_merged_jump": 0.001780083302386215,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00010300475179647606,
+     8.037513785319472e-05,
+     3.3849301885879868e-06
+    ],
+    "front_terminal": [
+     4.714704812869286e-05,
+     7.228008802506736e-05,
+     -1.0495539500832152e-06
+    ],
+    "mass_closure": 6.068062718966871e-13,
+    "motion_signs": [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=B0L,grid=140]",
+   "note": ""
+  },
+  {
+   "id": "M16.KC4.N32.D",
+   "value": {
+    "reversal_error_s": [
+     0.00012331111196761668,
+     8.11158665335876e-05
+    ],
+    "peak_flux_errors": [
+     0.00520833333338452,
+     0.003957502131036301,
+     0.02343749999997158
+    ],
+    "near_turn_net_error": [
+     0.00036321108604786545,
+     0.00024728452749434027
+    ],
+    "peak_integrated_errors": [
+     0.00030191408517210583,
+     7.997829219474895e-05,
+     0.00037466154780974037
+    ],
+    "profile_error": [
+     0.00013871133612223843,
+     0.00020772784677642662
+    ],
+    "sensible_error": [
+     -0.00011223849496261272,
+     -0.00020772784677642662
+    ],
+    "max_profile_error_at_turns": 0.00040786140400236463,
+    "max_energy_residual": 1.0520718411038965e-14,
+    "max_phase_residual": 1.3156142841808105e-14,
+    "max_local_residual": 6.938893903907228e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     2,
+     0
+    ],
+    "merged_switches": [
+     5,
+     5
+    ],
+    "max_merged_jump": 0.007701978962596723,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=KC4,grid=32]",
+   "note": ""
+  },
+  {
+   "id": "M16.KC4.N32.E",
+   "value": {
+    "reversal_error_s": [
+     9.270408504402639e-06,
+     0.00011686152710532749
+    ],
+    "peak_flux_errors": [
+     0.00520833333338452,
+     0.0039062499999097597,
+     0.02343749999997158
+    ],
+    "near_turn_net_error": [
+     2.731400223332514e-05,
+     0.0003092999277805042
+    ],
+    "peak_integrated_errors": [
+     0.0001854875269025058,
+     5.8958728971436614e-05,
+     0.00015058729223893508
+    ],
+    "profile_error": [
+     0.0001334049040196485,
+     0.0002046475679990087
+    ],
+    "sensible_error": [
+     -0.00010629707294636451,
+     -0.0002046475679990087
+    ],
+    "max_profile_error_at_turns": 0.000394669224014605,
+    "max_energy_residual": 1.4654943925052066e-14,
+    "max_phase_residual": 1.7735812818386876e-14,
+    "max_local_residual": 6.938893903907228e-18,
+    "max_latent_error": 0.00015058729223094147,
+    "strict_crossings": [
+     2,
+     0
+    ],
+    "merged_switches": [
+     5,
+     5
+    ],
+    "max_merged_jump": 0.00770856506282902,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.0002563939184452302,
+     0.00016488358734267905,
+     3.764682305773537e-05
+    ],
+    "front_terminal": [
+     0.00020414420038672443,
+     9.406095555775096e-05,
+     -1.1033251312575487e-07
+    ],
+    "mass_closure": 7.632783294297951e-16,
+    "motion_signs": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=KC4,grid=32]",
+   "note": ""
+  },
+  {
+   "id": "M16.KC4.N33.D",
+   "value": {
+    "reversal_error_s": [
+     0.00012344731079572124,
+     7.056109362191254e-05
+    ],
+    "peak_flux_errors": [
+     0.0038889069959210073,
+     0.00555251009172892,
+     0.01868480025800512
+    ],
+    "near_turn_net_error": [
+     0.00035824592713984416,
+     0.00022011496329588098
+    ],
+    "peak_integrated_errors": [
+     0.0002875734029552657,
+     7.427958317185457e-05,
+     0.0003533200996213015
+    ],
+    "profile_error": [
+     0.00013873802299651088,
+     0.00018367407901950973
+    ],
+    "sensible_error": [
+     -0.000113846858753311,
+     -0.00018367407901950973
+    ],
+    "max_profile_error_at_turns": 0.00038808480518840317,
+    "max_energy_residual": 1.1474436852065839e-14,
+    "max_phase_residual": 1.1157741397482823e-14,
+    "max_local_residual": 1.0369377340287145e-17,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     4,
+     1
+    ],
+    "merged_switches": [
+     2,
+     3
+    ],
+    "max_merged_jump": 0.007321163894397742,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=KC4,grid=33]",
+   "note": ""
+  },
+  {
+   "id": "M16.KC4.N33.E",
+   "value": {
+    "reversal_error_s": [
+     1.2942962839879169e-05,
+     0.00010706226881485037
+    ],
+    "peak_flux_errors": [
+     0.003965006642799684,
+     0.005539650371824421,
+     0.018542674030451956
+    ],
+    "near_turn_net_error": [
+     4.2672536784582604e-05,
+     0.00028551674924459647
+    ],
+    "peak_integrated_errors": [
+     0.00017828824672716514,
+     6.065674391386722e-05,
+     0.00014287332833196054
+    ],
+    "profile_error": [
+     0.00013262062616463743,
+     0.00017837409988681843
+    ],
+    "sensible_error": [
+     -0.00010715415659416057,
+     -0.00017837409988681843
+    ],
+    "max_profile_error_at_turns": 0.0003673124918720088,
+    "max_energy_residual": 1.1102230246251565e-14,
+    "max_phase_residual": 1.6611712005953905e-14,
+    "max_local_residual": 1.0379965252127824e-17,
+    "max_latent_error": 0.0001428733283308503,
+    "strict_crossings": [
+     4,
+     1
+    ],
+    "merged_switches": [
+     2,
+     3
+    ],
+    "max_merged_jump": 0.007291313909520092,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00025952842113430297,
+     0.00016082296195263357,
+     3.571833208271258e-05
+    ],
+    "front_terminal": [
+     -5.733894027915021e-06,
+     9.971642358452826e-05,
+     1.3097146150942152e-06
+    ],
+    "mass_closure": 9.992007221626409e-16,
+    "motion_signs": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=KC4,grid=33]",
+   "note": ""
+  },
+  {
+   "id": "M16.KC4.N64.D",
+   "value": {
+    "reversal_error_s": [
+     3.277718644451033e-05,
+     2.0384015963825775e-05
+    ],
+    "peak_flux_errors": [
+     0.0026041666667177216,
+     0.0019987746940227334,
+     0.011718749999971578
+    ],
+    "near_turn_net_error": [
+     9.513679753236914e-05,
+     6.208116386474671e-05
+    ],
+    "peak_integrated_errors": [
+     7.624910661396811e-05,
+     1.9832069732217406e-05,
+     9.356706208407672e-05
+    ],
+    "profile_error": [
+     3.6683497350164925e-05,
+     4.9239359147973176e-05
+    ],
+    "sensible_error": [
+     -2.999996808152252e-05,
+     -4.9239359147973176e-05
+    ],
+    "max_profile_error_at_turns": 0.00010196059171949048,
+    "max_energy_residual": 2.5862165599181697e-14,
+    "max_phase_residual": 2.5451862839531714e-14,
+    "max_local_residual": 3.469446951953614e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     6,
+     1
+    ],
+    "merged_switches": [
+     7,
+     7
+    ],
+    "max_merged_jump": 0.0038803060721279703,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=KC4,grid=64]",
+   "note": ""
+  },
+  {
+   "id": "M16.KC4.N64.E",
+   "value": {
+    "reversal_error_s": [
+     3.4668792774916746e-06,
+     2.9129922028525712e-05
+    ],
+    "peak_flux_errors": [
+     0.0026041666667177216,
+     0.0019676180634333163,
+     0.011718749999971578
+    ],
+    "near_turn_net_error": [
+     1.148092111913357e-05,
+     7.711863761583615e-05
+    ],
+    "peak_integrated_errors": [
+     4.732456368494731e-05,
+     1.5553933462975067e-05,
+     3.7944071557216574e-05
+    ],
+    "profile_error": [
+     3.524535718471732e-05,
+     4.808059355507408e-05
+    ],
+    "sensible_error": [
+     -2.841140337159624e-05,
+     -4.808059355507408e-05
+    ],
+    "max_profile_error_at_turns": 9.784075461384477e-05,
+    "max_energy_residual": 1.709743457922741e-14,
+    "max_phase_residual": 2.883804306463844e-14,
+    "max_local_residual": 3.469446951953614e-18,
+    "max_latent_error": 3.7944071562989734e-05,
+    "strict_crossings": [
+     6,
+     1
+    ],
+    "merged_switches": [
+     7,
+     7
+    ],
+    "max_merged_jump": 0.003882272818324095,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00014474606559211622,
+     9.427142235107766e-05,
+     9.486017890747434e-06
+    ],
+    "front_terminal": [
+     6.625119714920302e-05,
+     7.789734364438416e-05,
+     2.825142384477175e-07
+    ],
+    "mass_closure": 2.1094237467877974e-15,
+    "motion_signs": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=KC4,grid=64]",
+   "note": ""
+  },
+  {
+   "id": "M16.SH.N32.D",
+   "value": {
+    "reversal_error_s": [
+     3.576658501464047e-05,
+     7.555406111281471e-05
+    ],
+    "peak_flux_errors": [
+     0.010416666666713334,
+     0.008151044315590415,
+     0.046874999999953815
+    ],
+    "near_turn_net_error": [
+     0.00022252341254236363,
+     0.000433064575519726
+    ],
+    "peak_integrated_errors": [
+     0.0005071176352979823,
+     9.414807510932377e-05,
+     0.0005614413700407717
+    ],
+    "profile_error": [
+     0.0002919819469390169,
+     0.0005029079885133548
+    ],
+    "sensible_error": [
+     -0.0002453941887232642,
+     -0.0005029079885133548
+    ],
+    "max_profile_error_at_turns": 0.0008740689071776781,
+    "max_energy_residual": 1.3321212622569023e-14,
+    "max_phase_residual": 1.2240208846492351e-14,
+    "max_local_residual": 6.938893903907228e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     6,
+     3
+    ],
+    "merged_switches": [
+     11,
+     11
+    ],
+    "max_merged_jump": 0.015281921464688653,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=SH,grid=32]",
+   "note": ""
+  },
+  {
+   "id": "M16.SH.N32.E",
+   "value": {
+    "reversal_error_s": [
+     -4.47308838140148e-05,
+     5.15612117162334e-05
+    ],
+    "peak_flux_errors": [
+     0.010416666666713334,
+     0.007812499999908351,
+     0.046874999999953815
+    ],
+    "near_turn_net_error": [
+     0.0002755316504774452,
+     0.00035212710279663995
+    ],
+    "peak_integrated_errors": [
+     0.0003062728555318639,
+     0.0001934719821810038,
+     0.00017185849563403077
+    ],
+    "profile_error": [
+     0.000300126153636451,
+     0.0005252956751075611
+    ],
+    "sensible_error": [
+     -0.00025357681405697036,
+     -0.0005252956751075611
+    ],
+    "max_profile_error_at_turns": 0.0009838409326072151,
+    "max_energy_residual": 7.993605777301127e-15,
+    "max_phase_residual": 7.771561172376096e-15,
+    "max_local_residual": 6.938893903907228e-18,
+    "max_latent_error": 0.00017185849563405853,
+    "strict_crossings": [
+     6,
+     3
+    ],
+    "merged_switches": [
+     11,
+     11
+    ],
+    "max_merged_jump": 0.015350001624083287,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00033656967713080466,
+     0.00024505406300523447,
+     8.592924781702926e-05
+    ],
+    "front_terminal": [
+     0.00012027960244687108,
+     0.00017259134678115906,
+     -9.229391443987822e-06
+    ],
+    "mass_closure": 1.033895191682177e-15,
+    "motion_signs": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=SH,grid=32]",
+   "note": ""
+  },
+  {
+   "id": "M16.SH.N33.D",
+   "value": {
+    "reversal_error_s": [
+     4.740939995107052e-05,
+     6.0431587707854284e-05
+    ],
+    "peak_flux_errors": [
+     0.007400614787255963,
+     0.011098950669821354,
+     0.03736481182112472
+    ],
+    "near_turn_net_error": [
+     0.00027593210297638393,
+     0.00031285785698820234
+    ],
+    "peak_integrated_errors": [
+     0.0004774233610282952,
+     8.86729783755591e-05,
+     0.0005270752882391427
+    ],
+    "profile_error": [
+     0.0002698171283998423,
+     0.0005041685429245966
+    ],
+    "sensible_error": [
+     -0.00022564732008787912,
+     -0.0005041685429245966
+    ],
+    "max_profile_error_at_turns": 0.0008203829586986713,
+    "max_energy_residual": 1.796436263634682e-14,
+    "max_phase_residual": 1.1185496973098452e-14,
+    "max_local_residual": 1.0355824813131076e-17,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     7,
+     4
+    ],
+    "merged_switches": [
+     9,
+     10
+    ],
+    "max_merged_jump": 0.014637539093897534,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=SH,grid=33]",
+   "note": ""
+  },
+  {
+   "id": "M16.SH.N33.E",
+   "value": {
+    "reversal_error_s": [
+     -3.47461595223697e-05,
+     4.801033688883738e-05
+    ],
+    "peak_flux_errors": [
+     0.007768661583045954,
+     0.011047726616438523,
+     0.03679603832459133
+    ],
+    "near_turn_net_error": [
+     0.00017979763195130616,
+     0.00025740655395090073
+    ],
+    "peak_integrated_errors": [
+     0.00028682448867223265,
+     0.00018432279929925244,
+     0.0001619382733401148
+    ],
+    "profile_error": [
+     0.0002755060536352887,
+     0.0005198501207839648
+    ],
+    "sensible_error": [
+     -0.00023138548740656917,
+     -0.0005198501207839648
+    ],
+    "max_profile_error_at_turns": 0.0009223195254325382,
+    "max_energy_residual": 1.199040866595169e-14,
+    "max_phase_residual": 2.961519918187605e-14,
+    "max_local_residual": 1.0371071406181653e-17,
+    "max_latent_error": 0.00016193827334065602,
+    "strict_crossings": [
+     7,
+     4
+    ],
+    "merged_switches": [
+     9,
+     10
+    ],
+    "max_merged_jump": 0.014539557284659388,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00032354252938293637,
+     0.0002346215831585674,
+     8.096913667032801e-05
+    ],
+    "front_terminal": [
+     0.00027819457447375573,
+     0.00016969128282029455,
+     -8.969593757846006e-06
+    ],
+    "mass_closure": 7.494005416219807e-16,
+    "motion_signs": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=SH,grid=33]",
+   "note": ""
+  },
+  {
+   "id": "M16.SH.N64.D",
+   "value": {
+    "reversal_error_s": [
+     1.2839164513001045e-05,
+     1.6255601738457415e-05
+    ],
+    "peak_flux_errors": [
+     0.0052083333333797594,
+     0.004048358264999086,
+     0.023437499999953815
+    ],
+    "near_turn_net_error": [
+     7.390041299482064e-05,
+     8.492560845807517e-05
+    ],
+    "peak_integrated_errors": [
+     0.00012625540861255224,
+     2.2710285703553268e-05,
+     0.00013955009589894374
+    ],
+    "profile_error": [
+     7.327982883906676e-05,
+     0.0001252933908731695
+    ],
+    "sensible_error": [
+     -6.146632856187647e-05,
+     -0.0001252933908731695
+    ],
+    "max_profile_error_at_turns": 0.00021888403805503878,
+    "max_energy_residual": 1.5601533736794848e-14,
+    "max_phase_residual": 3.269606807521086e-14,
+    "max_local_residual": 3.469446951953614e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     13,
+     7
+    ],
+    "merged_switches": [
+     18,
+     18
+    ],
+    "max_merged_jump": 0.007715759251418097,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=SH,grid=64]",
+   "note": ""
+  },
+  {
+   "id": "M16.SH.N64.E",
+   "value": {
+    "reversal_error_s": [
+     -8.943116579507304e-06,
+     1.294520860573023e-05
+    ],
+    "peak_flux_errors": [
+     0.0052083333333797594,
+     0.003930032709569302,
+     0.023437499999953815
+    ],
+    "near_turn_net_error": [
+     4.682780085585314e-05,
+     7.051136971192307e-05
+    ],
+    "peak_integrated_errors": [
+     7.605145428968285e-05,
+     4.8167146572852815e-05,
+     4.057434886514666e-05
+    ],
+    "profile_error": [
+     7.512626185424822e-05,
+     0.00013035887518781294
+    ],
+    "sensible_error": [
+     -6.332022336688672e-05,
+     -0.00013035887518781294
+    ],
+    "max_profile_error_at_turns": 0.00024587571646449326,
+    "max_energy_residual": 2.3092638912203256e-14,
+    "max_phase_residual": 2.6922908347160046e-14,
+    "max_local_residual": 3.469446951953614e-18,
+    "max_latent_error": 4.057434886606259e-05,
+    "strict_crossings": [
+     13,
+     7
+    ],
+    "merged_switches": [
+     18,
+     18
+    ],
+    "max_merged_jump": 0.007723759726473434,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00018026011041383239,
+     0.0001301461945336646,
+     2.0287174433031296e-05
+    ],
+    "front_terminal": [
+     8.173134491784584e-05,
+     0.0001281656066728365,
+     -2.0587253051207455e-06
+    ],
+    "mass_closure": 1.1796119636642288e-15,
+    "motion_signs": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=SH,grid=64]",
+   "note": ""
+  },
+  {
+   "id": "M16.SL.N32.D",
+   "value": {
+    "reversal_error_s": [
+     0.00012868396185899966,
+     0.00013180227666431676
+    ],
+    "peak_flux_errors": [
+     0.0026041666667177216,
+     0.0019531249999113556,
+     0.011718749999975131
+    ],
+    "near_turn_net_error": [
+     0.0008182071977953509,
+     0.0008975508312094593
+    ],
+    "peak_integrated_errors": [
+     0.0004906259579517958,
+     2.3764061921061064e-05,
+     0.00048370001046604827
+    ],
+    "profile_error": [
+     0.00022105151302839908,
+     0.0001138653943122108
+    ],
+    "sensible_error": [
+     6.13858195397081e-05,
+     -0.0001138653943122108
+    ],
+    "max_profile_error_at_turns": 0.0012455327440573977,
+    "max_energy_residual": 1.3362168359634663e-14,
+    "max_phase_residual": 1.3402473575396812e-14,
+    "max_local_residual": 6.938893903907228e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     1,
+     1
+    ],
+    "merged_switches": [
+     2,
+     2
+    ],
+    "max_merged_jump": 0.0036056501453269885,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=SL,grid=32]",
+   "note": ""
+  },
+  {
+   "id": "M16.SL.N32.E",
+   "value": {
+    "reversal_error_s": [
+     8.855630407511583e-05,
+     0.000140505587484685
+    ],
+    "peak_flux_errors": [
+     0.0026041666667177216,
+     0.0019531249999113556,
+     0.011718749999975131
+    ],
+    "near_turn_net_error": [
+     0.0005692728511363931,
+     0.0009292266487972434
+    ],
+    "peak_integrated_errors": [
+     0.0004371776324636478,
+     9.701943637052679e-05,
+     0.000355530701375395
+    ],
+    "profile_error": [
+     0.0002257444026318416,
+     0.00012140840275591832
+    ],
+    "sensible_error": [
+     5.560767033754241e-05,
+     -0.00012140840275591832
+    ],
+    "max_profile_error_at_turns": 0.0012864167237680733,
+    "max_energy_residual": 1.3766765505351941e-14,
+    "max_phase_residual": 9.99721139205434e-15,
+    "max_local_residual": 6.938893903907228e-18,
+    "max_latent_error": 0.00035553070137872567,
+    "strict_crossings": [
+     1,
+     1
+    ],
+    "merged_switches": [
+     2,
+     2
+    ],
+    "max_merged_jump": 0.0036081078429870406,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.0001807529830928356,
+     8.672544066334886e-05,
+     4.444133767234071e-05
+    ],
+    "front_terminal": [
+     -2.1689181092243714e-05,
+     6.202616898876023e-05,
+     -4.36599763542489e-06
+    ],
+    "mass_closure": 1.124100812432971e-15,
+    "motion_signs": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=SL,grid=32]",
+   "note": ""
+  },
+  {
+   "id": "M16.SL.N33.D",
+   "value": {
+    "reversal_error_s": [
+     0.00013826888266132986,
+     0.00013198738175512759
+    ],
+    "peak_flux_errors": [
+     0.0021348834592926328,
+     0.002777015916245426,
+     0.009342938013029878
+    ],
+    "near_turn_net_error": [
+     0.0008627098942581846,
+     0.0008905205378857417
+    ],
+    "peak_integrated_errors": [
+     0.00048733612095808176,
+     2.065309011811678e-05,
+     0.0004782995469130302
+    ],
+    "profile_error": [
+     0.00019560936876445318,
+     0.00011194677768920409
+    ],
+    "sensible_error": [
+     6.995636469541004e-05,
+     -0.00011194677768920409
+    ],
+    "max_profile_error_at_turns": 0.001132854821363629,
+    "max_energy_residual": 1.9375180713293583e-14,
+    "max_phase_residual": 1.4401674297559452e-14,
+    "max_local_residual": 1.0377847669759688e-17,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     1,
+     1
+    ],
+    "merged_switches": [
+     2,
+     3
+    ],
+    "max_merged_jump": 0.0036611198312364035,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=SL,grid=33]",
+   "note": ""
+  },
+  {
+   "id": "M16.SL.N33.E",
+   "value": {
+    "reversal_error_s": [
+     9.605986910576902e-05,
+     0.0001390997505260616
+    ],
+    "peak_flux_errors": [
+     0.002107549627538618,
+     0.002773794291815757,
+     0.009307416124499701
+    ],
+    "near_turn_net_error": [
+     0.0006033130640312745,
+     0.0009216734815715721
+    ],
+    "peak_integrated_errors": [
+     0.00043399713112601823,
+     9.481716023240772e-05,
+     0.00035070574020812373
+    ],
+    "profile_error": [
+     0.0002010378350560802,
+     0.00012049448133905243
+    ],
+    "sensible_error": [
+     6.329672125593761e-05,
+     -0.00012049448133905243
+    ],
+    "max_profile_error_at_turns": 0.0011755246338056274,
+    "max_energy_residual": 1.7763568394002505e-14,
+    "max_phase_residual": 7.91033905045424e-15,
+    "max_local_residual": 1.0371071406181653e-17,
+    "max_latent_error": 0.0003507057402103442,
+    "strict_crossings": [
+     1,
+     1
+    ],
+    "merged_switches": [
+     2,
+     3
+    ],
+    "max_merged_jump": 0.0036536357110101836,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00016809623498648119,
+     9.24529782602157e-05,
+     4.383821752629302e-05
+    ],
+    "front_terminal": [
+     0.00010313560968921998,
+     5.490660734197572e-05,
+     -5.047752392961513e-06
+    ],
+    "mass_closure": 7.28583859910259e-16,
+    "motion_signs": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=SL,grid=33]",
+   "note": ""
+  },
+  {
+   "id": "M16.SL.N64.D",
+   "value": {
+    "reversal_error_s": [
+     3.200956072779704e-05,
+     3.656425269538133e-05
+    ],
+    "peak_flux_errors": [
+     0.0013020833333843218,
+     0.0009811066144897191,
+     0.005859374999975131
+    ],
+    "near_turn_net_error": [
+     0.00020384656939498313,
+     0.00024354096530188052
+    ],
+    "peak_integrated_errors": [
+     0.00012317677680662165,
+     5.448180212308529e-06,
+     0.00012143781919249363
+    ],
+    "profile_error": [
+     5.225129238468694e-05,
+     2.9767469059954846e-05
+    ],
+    "sensible_error": [
+     1.86693692345518e-05,
+     -2.9767469059954846e-05
+    ],
+    "max_profile_error_at_turns": 0.0003111224332265527,
+    "max_energy_residual": 1.734655374527848e-14,
+    "max_phase_residual": 1.2776238400569184e-14,
+    "max_local_residual": 3.469446951953614e-18,
+    "max_latent_error": 0.0,
+    "strict_crossings": [
+     2,
+     2
+    ],
+    "merged_switches": [
+     7,
+     7
+    ],
+    "max_merged_jump": 0.0019374045854587685,
+    "zero_contacts": 0,
+    "checks_all_pass": true
+   },
+   "source": "milestone_16.json:stage_D|stage_F[config=SL,grid=64]",
+   "note": ""
+  },
+  {
+   "id": "M16.SL.N64.E",
+   "value": {
+    "reversal_error_s": [
+     2.197650507390625e-05,
+     3.7801627445821495e-05
+    ],
+    "peak_flux_errors": [
+     0.0013020833333843218,
+     0.0009765624999112689,
+     0.005859374999975131
+    ],
+    "near_turn_net_error": [
+     0.0001415594299563061,
+     0.00025612407560493544
+    ],
+    "peak_integrated_errors": [
+     0.0001097639930791594,
+     2.4412958600228407e-05,
+     8.912749387457453e-05
+    ],
+    "profile_error": [
+     5.3798131411866254e-05,
+     3.2244078662432266e-05
+    ],
+    "sensible_error": [
+     1.6706423748489286e-05,
+     -3.2244078662432266e-05
+    ],
+    "max_profile_error_at_turns": 0.00032146694917481266,
+    "max_energy_residual": 1.687538997430238e-14,
+    "max_phase_residual": 1.1012024625500771e-14,
+    "max_local_residual": 3.469446951953614e-18,
+    "max_latent_error": 8.912749386613683e-05,
+    "strict_crossings": [
+     2,
+     2
+    ],
+    "merged_switches": [
+     7,
+     7
+    ],
+    "max_merged_jump": 0.0019378746398066582,
+    "zero_contacts": 0,
+    "checks_all_pass": true,
+    "front_max_half_logit_mass": [
+     0.00012094294084530333,
+     7.769531402895824e-05,
+     1.1140936733267104e-05
+    ],
+    "front_terminal": [
+     0.00011737177959258993,
+     6.805641457996447e-05,
+     -1.4608813296845824e-06
+    ],
+    "mass_closure": 2.1649348980190553e-15,
+    "motion_signs": [
+     1,
+     -1,
+     1
+    ]
+   },
+   "source": "milestone_16.json:stage_E|stage_F[config=SL,grid=64]",
+   "note": ""
+  },
+  {
+   "id": "M16.orders.D",
+   "value": {
+    "initial_net_flux": 0.6777061514238887,
+    "post_window_net_flux": 0.9858616841106799,
+    "accumulated_net_heat": 2.0093202605779847,
+    "reversal_time": 1.9439415597897565,
+    "terminal_profile": 2.0067820370599305
+   },
+   "source": "milestone_16.json:analysis.B0L_D_orders",
+   "note": ""
+  },
+  {
+   "id": "M16.orders.E",
+   "value": {
+    "initial_net_flux": 0.6777061514238887,
+    "post_window_net_flux": 0.9590868693264294,
+    "accumulated_net_heat": 1.99799822314761,
+    "reversal_time": 1.9321740655669293,
+    "terminal_profile": 1.9939410457295899,
+    "phase_mass_front": 1.9979982390429547,
+    "half_height_front": 0.6843495608984371,
+    "logit_front": 0.5597354296290821
+   },
+   "source": "milestone_16.json:analysis.B0L_E_orders",
+   "note": ""
+  },
+  {
+   "id": "M16.cycles",
+   "value": {
+    "32": {
+     "per_cycle_max_mass_error": [
+      6.497025263163536e-05,
+      4.373329007889559e-05,
+      3.8881001018231665e-05
+     ],
+     "per_cycle_endpoint_mass_error": [
+      -4.869541776031383e-06,
+      -1.5778137951838467e-05,
+      -1.816316919434069e-05
+     ],
+     "per_cycle_signed_heat": [
+      -1.9478167107012112e-05,
+      -4.363438470300629e-05,
+      -9.540124979334763e-06
+     ],
+     "per_cycle_abs_heat": [
+      0.00042774688018763345,
+      0.00031147295552928366,
+      0.0003106138910035767
+     ],
+     "classification": "bounded (not monotonically increasing)"
+    },
+    "33": {
+     "per_cycle_max_mass_error": [
+      6.070552085435388e-05,
+      4.073979387564375e-05,
+      3.579400579212244e-05
+     ],
+     "per_cycle_endpoint_mass_error": [
+      -2.2834061135235117e-06,
+      -1.2672500130483932e-05,
+      -1.5268036547055885e-05
+     ],
+     "per_cycle_signed_heat": [
+      -9.133624442991817e-06,
+      -4.1556376071394396e-05,
+      -1.0382145697818146e-05
+     ],
+     "per_cycle_abs_heat": [
+      0.00038228111452893906,
+      0.00028483401207297416,
+      0.0002844275775763383
+     ],
+     "classification": "bounded (not monotonically increasing)"
+    },
+    "35": {
+     "per_cycle_max_mass_error": [
+      5.393843918688468e-05,
+      3.640499806156772e-05,
+      3.213627927800555e-05
+     ],
+     "per_cycle_endpoint_mass_error": [
+      -2.1131251261019557e-06,
+      -1.1163730221919188e-05,
+      -1.3390268949975415e-05
+     ],
+     "per_cycle_signed_heat": [
+      -8.452500521283213e-06,
+      -3.620242036461718e-05,
+      -8.906154931320742e-06
+     ],
+     "per_cycle_abs_heat": [
+      0.00034234996252666084,
+      0.0002543979080093133,
+      0.00025431604702894376
+     ],
+     "classification": "bounded (not monotonically increasing)"
+    },
+    "64": {
+     "per_cycle_max_mass_error": [
+      1.624104284803085e-05,
+      1.0694530788613044e-05,
+      9.422500994227256e-06
+     ],
+     "per_cycle_endpoint_mass_error": [
+      -8.705720799806471e-07,
+      -3.6330581725252387e-06,
+      -4.305622371081341e-06
+     ],
+     "per_cycle_signed_heat": [
+      -3.4822883050456e-06,
+      -1.1049944358854091e-05,
+      -2.69025698562686e-06
+     ],
+     "per_cycle_abs_heat": [
+      0.00010646196060595633,
+      7.837882878187078e-05,
+      7.722085258811936e-05
+     ],
+     "classification": "bounded (not monotonically increasing)"
+    },
+    "66": {
+     "per_cycle_max_mass_error": [
+      1.5291071583600768e-05,
+      1.0047575952798482e-05,
+      8.910077461288246e-06
+     ],
+     "per_cycle_endpoint_mass_error": [
+      -7.760169351556101e-07,
+      -3.430909313983932e-06,
+      -4.055753392129269e-06
+     ],
+     "per_cycle_signed_heat": [
+      -3.1040677406224404e-06,
+      -1.061956956993626e-05,
+      -2.499376424491828e-06
+     ],
+     "per_cycle_abs_heat": [
+      9.997079599585347e-05,
+      7.3843530380737e-05,
+      7.263767893824576e-05
+     ],
+     "classification": "bounded (not monotonically increasing)"
+    },
+    "70": {
+     "per_cycle_max_mass_error": [
+      1.3584641950448173e-05,
+      9.027773850700527e-06,
+      8.041132846914323e-06
+     ],
+     "per_cycle_endpoint_mass_error": [
+      -6.29258996798221e-07,
+      -3.04986050270184e-06,
+      -3.5828787628977565e-06
+     ],
+     "per_cycle_signed_heat": [
+      -2.5170359823079025e-06,
+      -9.68240607734927e-06,
+      -2.132072841387611e-06
+     ],
+     "per_cycle_abs_heat": [
+      8.886642117002586e-05,
+      6.597170504212225e-05,
+      6.47685179000066e-05
+     ],
+     "classification": "bounded (not monotonically increasing)"
+    },
+    "128": {
+     "per_cycle_max_mass_error": [
+      4.058985170640739e-06,
+      2.706664143148352e-06,
+      2.381158193620614e-06
+     ],
+     "per_cycle_endpoint_mass_error": [
+      -2.3841755691922373e-07,
+      -9.143332430072704e-07,
+      -1.072433329141198e-06
+     ],
+     "per_cycle_signed_heat": [
+      -9.536698877266048e-07,
+      -2.703661677871949e-06,
+      -6.323997743251653e-07
+     ],
+     "per_cycle_abs_heat": [
+      2.7006479859959557e-05,
+      1.9794630301088256e-05,
+      1.9690943869591138e-05
+     ],
+     "classification": "bounded (not monotonically increasing)"
+    },
+    "132": {
+     "per_cycle_max_mass_error": [
+      3.813978476596702e-06,
+      2.544808560100975e-06,
+      2.2418996131756685e-06
+     ],
+     "per_cycle_endpoint_mass_error": [
+      -2.2522656784040862e-07,
+      -8.528217629866219e-07,
+      -9.958005978694118e-07
+     ],
+     "per_cycle_signed_heat": [
+      -9.009061192610801e-07,
+      -2.5103797807179973e-06,
+      -5.719147120331058e-07
+     ],
+     "per_cycle_abs_heat": [
+      2.5438587988927702e-05,
+      1.857072997002387e-05,
+      1.850818054454575e-05
+     ],
+     "classification": "bounded (not monotonically increasing)"
+    },
+    "140": {
+     "per_cycle_max_mass_error": [
+      3.3849301885879868e-06,
+      2.2622725266430166e-06,
+      1.984907272656322e-06
+     ],
+     "per_cycle_endpoint_mass_error": [
+      -1.996852828645146e-07,
+      -7.391938333656256e-07,
+      -9.059535015509823e-07
+     ],
+     "per_cycle_signed_heat": [
+      -7.987408578991051e-07,
+      -2.1580328866122045e-06,
+      -6.670375332085143e-07
+     ],
+     "per_cycle_abs_heat": [
+      2.2599968497577128e-05,
+      1.647809019601801e-05,
+      1.6641881768345405e-05
+     ],
+     "classification": "bounded (not monotonically increasing)"
+    }
+   },
+   "source": "milestone_16.json:analysis.B0L_cycles",
+   "note": ""
+  },
+  {
+   "id": "M16.transient",
+   "value": {
+    "CQ_D": {
+     "grids": [
+      32,
+      33,
+      35,
+      64,
+      66,
+      70,
+      128
+     ],
+     "post_window_order": 0.9680067550441558,
+     "early_integral_order": 3.0087309765336765,
+     "accumulated_heat_order": 2.024767348928445,
+     "early_fraction_of_heat": [
+      0.4053332547080762,
+      0.36890401517213073,
+      0.34105334735710524,
+      0.19232769747192502,
+      0.19043154551334848,
+      0.18198723695864147,
+      0.09859431638339919
+     ],
+     "implied_early_position_shift_m": [
+      2.029500830098316e-05,
+      1.788283827503677e-05,
+      1.5017999189465852e-05,
+      2.4763930684571957e-06,
+      2.25658560594344e-06,
+      1.8890884981226589e-06,
+      3.0628318691014694e-07
+     ],
+     "classification": "persistent first-order"
+    },
+    "CQ_E": {
+     "grids": [
+      32,
+      33,
+      35,
+      64,
+      66,
+      70,
+      128
+     ],
+     "post_window_order": 0.9406588783525348,
+     "early_integral_order": 2.9000454672207776,
+     "accumulated_heat_order": 2.0643525214524003,
+     "early_fraction_of_heat": [
+      0.5856455430767067,
+      0.5443867001255883,
+      0.5220747800689193,
+      0.32033620145295777,
+      0.315973523495675,
+      0.3053099760664427,
+      0.1763771453132607
+     ],
+     "implied_early_position_shift_m": [
+      1.6792310489820423e-05,
+      1.4811929714347998e-05,
+      1.2567411308015094e-05,
+      2.2445783153587103e-06,
+      2.0512245367728566e-06,
+      1.7262488924436083e-06,
+      2.9133622490860274e-07
+     ],
+     "classification": "persistent first-order"
+    },
+    "CL_D": {
+     "grids": [
+      32,
+      33,
+      35,
+      64,
+      66,
+      70,
+      128
+     ],
+     "post_window_order": 0.28435815514291707,
+     "early_integral_order": 2.9118846990052223,
+     "accumulated_heat_order": 2.016932283342741,
+     "early_fraction_of_heat": [
+      0.2757064294982275,
+      0.252231593478423,
+      0.24924107298338638,
+      0.14763190995179223,
+      0.14316107784048163,
+      0.13470116906133792,
+      0.07666425785824114
+     ],
+     "implied_early_position_shift_m": [
+      1.0869194929970296e-05,
+      9.830515778827043e-06,
+      8.34177723008371e-06,
+      1.4575833590962248e-06,
+      1.3320469729621236e-06,
+      1.121058687962135e-06,
+      1.8918714228817217e-07
+     ],
+     "classification": "n/a (e(0)=0 by construction)"
+    },
+    "CL_E": {
+     "grids": [
+      32,
+      33,
+      35,
+      64,
+      66,
+      70,
+      128
+     ],
+     "post_window_order": 0.21353627849396725,
+     "early_integral_order": 2.7645160921283667,
+     "accumulated_heat_order": 2.011784602237569,
+     "early_fraction_of_heat": [
+      0.3738939269418179,
+      0.34166520555002117,
+      0.3452672161121599,
+      0.22620215882022277,
+      0.21988278273864142,
+      0.20773728318852056,
+      0.12494993650157987
+     ],
+     "implied_early_position_shift_m": [
+      8.426430552447519e-06,
+      7.637929667716124e-06,
+      6.576334281041163e-06,
+      1.2805405745738437e-06,
+      1.174765570031029e-06,
+      9.957004796963805e-07,
+      1.7722498456440505e-07
+     ],
+     "classification": "n/a (e(0)=0 by construction)"
+    }
+   },
+   "source": "milestone_16.json:analysis.transient_classification",
+   "note": ""
+  },
+  {
+   "id": "M16.spikes",
+   "value": [
+    {
+     "config": "CQ",
+     "grid": 64,
+     "steps": 9103,
+     "early_window": 0.0048828125,
+     "switch_steps": 4,
+     "max_late_net_error": 0.0044092445145671455,
+     "max_late_net_error_time": 0.03133582335493793,
+     "max_late_within_switch_window": 0.0044092445145671455,
+     "max_late_outside_switch_window": 0.0030913104172436423,
+     "steps_since_last_switch_at_worst": 0,
+     "switch_window_steps": 5,
+     "e_fold_times_after_switch": [
+      2.7463473580138417e-05,
+      2.7463473580138417e-05,
+      2.7463473580138417e-05
+     ],
+     "icv_diffusion_time": 0.00048828125
+    },
+    {
+     "config": "CQ",
+     "grid": 128,
+     "steps": 36409,
+     "early_window": 0.001220703125,
+     "switch_steps": 7,
+     "max_late_net_error": 0.00212706382393546,
+     "max_late_net_error_time": 0.015648603367299296,
+     "max_late_within_switch_window": 0.00212706382393546,
+     "max_late_outside_switch_window": 0.00163137709539396,
+     "steps_since_last_switch_at_worst": 0,
+     "switch_window_steps": 5,
+     "e_fold_times_after_switch": [
+      6.86643412343102e-06,
+      9.613007772803427e-05,
+      0.0001029965118514653,
+      0.0001029965118514653,
+      0.0001029965118514653,
+      6.86643412343102e-06,
+      6.86643412343102e-06
+     ],
+     "icv_diffusion_time": 0.0001220703125
+    }
+   ],
+   "source": "milestone_16.json:analysis.spikes",
+   "note": ""
+  },
+  {
+   "id": "M16.static_identity",
+   "value": {
+    "cases": 288,
+    "max_relative_identity_residual": 2.289829842524104e-13,
+    "max_linear_error": 0.0,
+    "passed": true
+   },
+   "source": "milestone_16.json:static_identity",
+   "note": ""
+  },
+  {
+   "id": "M16.decision",
+   "value": {
+    "recommendation": "GO",
+    "failed_criteria": [],
+    "unexecuted_cases": [],
+    "failed_runs": [
+     "stage_A attempt 1: JSON non-finite value (code fix, rerun)",
+     "stage_D attempt 1: tuple/list sign comparison (code fix, rerun)",
+     "reference screen: brentq rtol (M15 only)"
+    ],
+    "next_scope": "Close the matched-density planar campaign; optionally propose and separately verify a second-order interface-flux reconstruction, subject to approval"
+   },
+   "source": "milestone_16.json:decision",
+   "note": ""
+  },
+  {
+   "id": "M16.ledger_total",
+   "value": 853.92,
+   "source": "milestone_16.json:cpu_total",
+   "note": ""
+  },
+  {
+   "id": "M15.uncertainty",
+   "value": {
+    "position": 9.954259638789154e-13,
+    "flux": 1.2926992809525473e-11,
+    "jump": 1.4597878461586333e-11,
+    "heat": 4.8621107140434106e-12,
+    "turn_time": 6.445399769461346e-13,
+    "turn_position": 1.744160371686121e-13,
+    "inventory": 4.263256414560601e-14
+   },
+   "source": "milestone_15.json:stage_A.uncertainty",
+   "note": ""
+  },
+  {
+   "id": "M15.turns",
+   "value": [
+    {
+     "time": 0.3752951768863922,
+     "position": 0.5648989505718517,
+     "sign_before": 1,
+     "sign_after": -1,
+     "slope": -5.181552860999972
+    },
+    {
+     "time": 0.833625675326721,
+     "position": 0.5033691942231654,
+     "sign_before": -1,
+     "sign_after": 1,
+     "slope": 5.85089374327552
+    }
+   ],
+   "source": "milestone_15.json:stage_A.physical.turns",
+   "note": ""
+  },
+  {
+   "id": "M15.benchmarks",
+   "value": {
+    "neumann_advancing": {
+     "position_error": 4.3853809472693683e-14,
+     "flux_error": 2.0548007739762397e-12,
+     "energy_residual": 4.816147480823929e-13,
+     "displacement": 0.1753765091160392,
+     "expected_sign": 1,
+     "passed": true
+    },
+    "receding_solidification": {
+     "position_error": 1.1102230246251565e-15,
+     "flux_error": 6.52811138479592e-14,
+     "energy_residual": 1.5076828674409626e-13,
+     "displacement": -0.11250000000000104,
+     "expected_sign": -1,
+     "passed": true
+    }
+   },
+   "source": "milestone_15.json:stage_A.benchmarks",
+   "note": ""
+  },
+  {
+   "id": "M15.B",
+   "value": {
+    "32": {
+     "reversal_error_s": [
+      0.00011170579537256309,
+      0.00011629219226572118
+     ],
+     "max_energy_residual": 1.3740690443103665e-14,
+     "front": null,
+     "pass_": true
+    },
+    "33": {
+     "reversal_error_s": [
+      9.093665624065883e-05,
+      0.0001015123663371531
+     ],
+     "max_energy_residual": 8.40180789524192e-15,
+     "front": null,
+     "pass_": true
+    },
+    "35": {
+     "reversal_error_s": [
+      8.599805431230845e-05,
+      9.072062409987147e-05
+     ],
+     "max_energy_residual": 1.96954540350458e-14,
+     "front": null,
+     "pass_": true
+    },
+    "64": {
+     "reversal_error_s": [
+      2.7929440526819338e-05,
+      2.9588476171515943e-05
+     ],
+     "max_energy_residual": 1.2819958853174662e-14,
+     "front": null,
+     "pass_": true
+    },
+    "66": {
+     "reversal_error_s": [
+      2.6738366091905164e-05,
+      2.785509110603268e-05
+     ],
+     "max_energy_residual": 2.575290512524947e-14,
+     "front": null,
+     "pass_": true
+    },
+    "70": {
+     "reversal_error_s": [
+      2.0065824110571118e-05,
+      2.48205151355263e-05
+     ],
+     "max_energy_residual": 2.5242367874753202e-14,
+     "front": null,
+     "pass_": true
+    },
+    "128": {
+     "reversal_error_s": [
+      7.010014377917262e-06,
+      7.815694203938683e-06
+     ],
+     "max_energy_residual": 1.0005250751163319e-13,
+     "front": null,
+     "pass_": true
+    },
+    "132": {
+     "reversal_error_s": [
+      6.009272121687559e-06,
+      7.407608773268848e-06
+     ],
+     "max_energy_residual": 1.0561588428370343e-13,
+     "front": null,
+     "pass_": true
+    },
+    "140": {
+     "reversal_error_s": [
+      5.730797265512955e-06,
+      6.751750575961779e-06
+     ],
+     "max_energy_residual": 3.5211644120207095e-14,
+     "front": null,
+     "pass_": true
+    }
+   },
+   "source": "milestone_15.json:stage_B",
+   "note": ""
+  },
+  {
+   "id": "M15.C",
+   "value": {
+    "32": {
+     "reversal_error_s": [
+      4.289026747555935e-05,
+      0.00011613468567273078
+     ],
+     "max_energy_residual": 1.2434497875801753e-14,
+     "front": [
+      0.00025309186425537256,
+      0.00014825906265303335,
+      6.496969407943087e-05
+     ],
+     "pass_": true
+    },
+    "33": {
+     "reversal_error_s": [
+      3.022777076977512e-05,
+      0.00010617376852584126
+     ],
+     "max_energy_residual": 8.43769498715119e-15,
+     "front": [
+      0.00022695906644021324,
+      0.0001511403625824581,
+      6.070552085435388e-05
+     ],
+     "pass_": true
+    },
+    "35": {
+     "reversal_error_s": [
+      3.09552761293963e-05,
+      9.445576084177176e-05
+     ],
+     "max_energy_residual": 8.881784197001252e-15,
+     "front": [
+      0.00023069370459194438,
+      0.0001439961431471959,
+      5.393837443812277e-05
+     ],
+     "pass_": true
+    },
+    "64": {
+     "reversal_error_s": [
+      1.0654970936274655e-05,
+      2.9480454807440104e-05
+     ],
+     "max_energy_residual": 1.4654943925052066e-14,
+     "front": [
+      0.00016276284365979166,
+      0.00011539358057099935,
+      1.6241038130804242e-05
+     ],
+     "pass_": true
+    },
+    "66": {
+     "reversal_error_s": [
+      1.0261767134756017e-05,
+      2.777306289314385e-05
+     ],
+     "max_energy_residual": 3.68594044175552e-14,
+     "front": [
+      0.0001661225535942723,
+      0.00011203011249572015,
+      1.5291071583600768e-05
+     ],
+     "pass_": true
+    },
+    "70": {
+     "reversal_error_s": [
+      6.319123360520873e-06,
+      2.474983905653705e-05
+     ],
+     "max_energy_residual": 1.3100631690576847e-14,
+     "front": [
+      0.00015705356801487547,
+      0.00010751322765167881,
+      1.3584584153791823e-05
+     ],
+     "pass_": true
+    },
+    "128": {
+     "reversal_error_s": [
+      2.6703068260469642e-06,
+      7.729258906130632e-06
+     ],
+     "max_energy_residual": 4.4986236957811343e-13,
+     "front": [
+      0.00010427160687298542,
+      7.929546869767101e-05,
+      4.058980528576228e-06
+     ],
+     "pass_": true
+    },
+    "132": {
+     "reversal_error_s": [
+      2.072493123950192e-06,
+      7.322031961409792e-06
+     ],
+     "max_energy_residual": 3.532729664357248e-13,
+     "front": [
+      0.00010107436656336954,
+      7.927698084186918e-05,
+      3.81397847648568e-06
+     ],
+     "pass_": true
+    },
+    "140": {
+     "reversal_error_s": [
+      2.1561858686292013e-06,
+      6.664284796897846e-06
+     ],
+     "max_energy_residual": 4.001243780749064e-13,
+     "front": [
+      9.936873406912738e-05,
+      7.603033693459604e-05,
+      3.3849279061914928e-06
+     ],
+     "pass_": true
+    }
+   },
+   "source": "milestone_15.json:stage_C",
+   "note": ""
+  },
+  {
+   "id": "M15.decision",
+   "value": {
+    "recommendation": "GO",
+    "failed_criteria": [],
+    "unexecuted_stages": [],
+    "next_scope": "Matched-density planar robustness across material ratios and Stefan numbers with an independently solved forward reference, subject to approval"
+   },
+   "source": "milestone_15.json:decision",
+   "note": ""
+  },
+  {
+   "id": "M14.A",
+   "value": [
+    {
+     "grid": 32,
+     "offset": 0,
+     "reversal_error_s": [
+      0.0001060028128720969,
+      5.57777196741327e-05
+     ],
+     "pass_": true
+    },
+    {
+     "grid": 32,
+     "offset": 0.015625,
+     "reversal_error_s": [
+      0.0001059880964741633,
+      5.554858432943455e-05
+     ],
+     "pass_": true
+    },
+    {
+     "grid": 32,
+     "offset": 0.5,
+     "reversal_error_s": [
+      8.453555568332938e-05,
+      4.8579148694272156e-05
+     ],
+     "pass_": true
+    },
+    {
+     "grid": 64,
+     "offset": 0,
+     "reversal_error_s": [
+      2.6567049635828344e-05,
+      1.403236786190476e-05
+     ],
+     "pass_": true
+    },
+    {
+     "grid": 64,
+     "offset": 0.015625,
+     "reversal_error_s": [
+      2.657012954038196e-05,
+      1.4001695724297214e-05
+     ],
+     "pass_": true
+    },
+    {
+     "grid": 64,
+     "offset": 0.5,
+     "reversal_error_s": [
+      2.2566143209667988e-05,
+      1.248732209502279e-05
+     ],
+     "pass_": true
+    }
+   ],
+   "source": "milestone_14.json:stage_A",
+   "note": ""
+  },
+  {
+   "id": "M14.B",
+   "value": [
+    {
+     "grid": 32,
+     "offset": 0,
+     "reversal_error_s": [
+      -2.728100311336079e-05,
+      5.45339634608899e-05
+     ],
+     "pass_": true
+    },
+    {
+     "grid": 32,
+     "offset": 0.015625,
+     "reversal_error_s": [
+      -2.732417779313656e-05,
+      5.434716476471202e-05
+     ],
+     "pass_": true
+    },
+    {
+     "grid": 32,
+     "offset": 0.5,
+     "reversal_error_s": [
+      -4.186503508729622e-05,
+      5.216287960996269e-05
+     ],
+     "pass_": true
+    },
+    {
+     "grid": 64,
+     "offset": 0,
+     "reversal_error_s": [
+      -6.790155203689752e-06,
+      1.3611510236599678e-05
+     ],
+     "pass_": true
+    },
+    {
+     "grid": 64,
+     "offset": 0.015625,
+     "reversal_error_s": [
+      -6.792564541030499e-06,
+      1.358620439728675e-05
+     ],
+     "pass_": true
+    },
+    {
+     "grid": 64,
+     "offset": 0.5,
+     "reversal_error_s": [
+      -9.245729964191263e-06,
+      1.3371593502564671e-05
+     ],
+     "pass_": true
+    }
+   ],
+   "source": "milestone_14.json:stage_B",
+   "note": ""
+  },
+  {
+   "id": "M14.decision",
+   "value": {
+    "recommendation": "GO",
+    "failed_criteria": [],
+    "unexecuted_stages": [],
+    "next_scope": "Independent matched-density boundary-driven reversal robustness"
+   },
+   "source": "milestone_14.json:decision",
+   "note": ""
+  },
+  {
+   "id": "M13.B",
+   "value": [
+    {
+     "grid": 32,
+     "reversal_error_s": 1.6561005270865348e-05,
+     "pass_": true
+    },
+    {
+     "grid": 32,
+     "reversal_error_s": 1.9315693060129036e-05,
+     "pass_": true
+    },
+    {
+     "grid": 64,
+     "reversal_error_s": 4.932970853133156e-06,
+     "pass_": true
+    },
+    {
+     "grid": 64,
+     "reversal_error_s": 4.603370132361118e-06,
+     "pass_": true
+    },
+    {
+     "grid": 128,
+     "reversal_error_s": 1.2401879148637995e-06,
+     "pass_": true
+    },
+    {
+     "grid": 128,
+     "reversal_error_s": 1.2171316091103002e-06,
+     "pass_": true
+    }
+   ],
+   "source": "milestone_13.json:stage_B",
+   "note": ""
+  },
+  {
+   "id": "M13.decision",
+   "value": {
+    "recommendation": "GO",
+    "failed_criteria": [],
+    "unexecuted_stages": [],
+    "next_scope": "Matched-density planar repeated reversal and turn-alignment robustness"
+   },
+   "source": "milestone_13.json:decision",
+   "note": ""
+  },
+  {
+   "id": "M4.decision",
+   "value": "CONDITIONAL GO",
+   "source": "milestone_4.json:decision",
+   "note": ""
+  },
+  {
+   "id": "M5.decision",
+   "value": "CONDITIONAL GO",
+   "source": "milestone_5.json:decision",
+   "note": ""
+  },
+  {
+   "id": "M6.decision",
+   "value": {
+    "m5_original": "CONDITIONAL GO (unchanged; M5 criteria alignment and mass failed)",
+    "m6_amended_phase_only": {
+     "K2": "pass",
+     "K1": "pass (relative criteria not applicable)"
+    },
+    "coupled_non_regression": "N1-N8 pass on all four cases; K1 rerun reproduces M4 sensitivity bitwise",
+    "default_kernel_recommendation": "Recommend cut_source_kernel='logistic' as the new default for cut-cell runs; code default left 'central' pending approval",
+    "m7_recommendation": "CONDITIONAL GO",
+    "m7_reason": "bounded discrepancy: coarse A/B phi=0.5 spread 1.70 um, 15x the K1 coarse spread (fine 0.17x); systematic fine-grid round-off drift of the phase-mass residual (-1.6e-15 m/s)",
+    "failed_attempt": "first coupled attempt (119.5 CPU s) completed all eight trajectories but crashed in post-processing on records[0] lacking safeguard counters before results were written; rerun with checkpointing",
+    "tests": "86 passed, 3 strict expected failures",
+    "total_cpu_seconds_approx": {
+     "residual": 12.5,
+     "failed_coupled_attempt": 119.5,
+     "coupled": 117.8,
+     "rescore": 0.1
+    },
+    "provenance": {
+     "commit": "db8199c20b69605a0f8bc70af19a240570ba3552",
+     "branch": "research/heat-flux-closure",
+     "dirty": false,
+     "python": "3.12.2",
+     "numpy": "2.5.5",
+     "scipy": "1.18.1",
+     "platform": "macOS-26.6.2-arm64-arm-64bit",
+     "machine": "arm64"
+    }
+   },
+   "source": "milestone_6.json:decision",
+   "note": ""
+  },
+  {
+   "id": "M7.decision",
+   "value": "CONDITIONAL GO",
+   "source": "milestone_7.json:decision",
+   "note": ""
+  },
+  {
+   "id": "M8.decision",
+   "value": "GO (within the matched-density planar benchmark only)",
+   "source": "milestone_8.json:decision",
+   "note": ""
+  },
+  {
+   "id": "M9.decision",
+   "value": "GO",
+   "source": "milestone_9.json:decision",
+   "note": ""
+  },
+  {
+   "id": "M10.decision",
+   "value": "GO",
+   "source": "milestone_10.json:decision",
+   "note": ""
+  },
+  {
+   "id": "M12.decision",
+   "value": "GO",
+   "source": "milestone_12.json:decision",
+   "note": ""
+  }
+ ],
+ "passed": true,
+ "cpu_seconds_this_run": 0.249153,
+ "run_ledger": [
+  {
+   "links": false,
+   "cpu_seconds": 0.278709,
+   "passed": true
+  },
+  {
+   "links": false,
+   "cpu_seconds": 0.308279,
+   "passed": true
+  },
+  {
+   "links": true,
+   "cpu_seconds": 0.24485500000000002,
+   "passed": true
+  },
+  {
+   "links": true,
+   "cpu_seconds": 0.249153,
+   "passed": true
+  }
+ ],
+ "documents": {
+  "created": [
+   "docs/audit/MILESTONE_17_REPORT.md",
+   "docs/audit/PLANAR_STEFAN_VERIFICATION_SUMMARY.md",
+   "docs/audit/PLANAR_VERIFICATION_LIMITATIONS.md",
+   "docs/audit/PLANAR_VERIFICATION_QUALIFICATION.md",
+   "docs/audit/SECOND_ORDER_FLUX_RECONSTRUCTION_PROPOSAL.md",
+   "docs/audit/MILESTONE_18_CURVED_INTERFACE_PROPOSAL.md",
+   "scripts/heatflux_audit/m17_consistency.py",
+   "scripts/heatflux_audit/results/milestone_17.json"
+  ],
+  "updated": [
+   "README.md"
+  ],
+  "historical_documents_modified": []
+ },
+ "qualification": {
+  "statement": "Strong to Discuss \u2014 conservative matched-density planar Stefan verification within the demonstrated benchmark envelope.",
+  "kind": "numerical verification, not experimental validation",
+  "full_3d_boiling": "unverified",
+  "general_run_2d_heat_flux": "unverified",
+  "roccon_diffuse_formulation": "not verified; sharp operator matches it only through integrated identities"
+ },
+ "cpu": {
+  "ceiling": 60,
+  "entries": [
+   {
+    "item": "archived JSON key scan",
+    "cpu_seconds": 0.11,
+    "measured": true
+   },
+   {
+    "item": "JSON key inspection for claims (untimed)",
+    "cpu_seconds": 0.5,
+    "measured": false
+   },
+   {
+    "item": "consistency run 1 (user+sys incl. git)",
+    "cpu_seconds": 2.0,
+    "measured": true
+   },
+   {
+    "item": "claims summary print (untimed)",
+    "cpu_seconds": 0.5,
+    "measured": false
+   },
+   {
+    "item": "M16 sensible/profile parse",
+    "cpu_seconds": 0.02,
+    "measured": true
+   },
+   {
+    "item": "consistency run 2 with report cross-check (untimed)",
+    "cpu_seconds": 2.0,
+    "measured": false
+   },
+   {
+    "item": "document edit helpers and greps (untimed)",
+    "cpu_seconds": 1.0,
+    "measured": false
+   },
+   {
+    "item": "final consistency run with link check (estimate, see run_ledger)",
+    "cpu_seconds": 2.5,
+    "measured": false
+   }
+  ],
+  "total_charged": 8.63
+ },
+ "decision": {
+  "recommendation": "GO",
+  "statement": "matched-density planar verification campaign formally closed",
+  "new_numerical_results": false,
+  "next_scope": "M18a: cylindrical two-sided cut-cell thermal operator on an annulus, isolated prescribed motion, subject to approval"
+ },
+ "inconsistencies": [
+  {
+   "id": 1,
+   "finding": "M16 report states B0L profile error at turns/terminal <=0.11%; evidence max 0.1199% (coupled N=32)",
+   "severity": "documentation; tolerance 3%",
+   "disposition": "historical report unchanged; corrected in summary"
+  },
+  {
+   "id": 2,
+   "finding": "README quoted unreproducible 5.7%/24%/-0.97 K for general path",
+   "severity": "public documentation",
+   "disposition": "README corrected to Phase 0 reconstruction"
+  },
+  {
+   "id": 3,
+   "finding": "README test expectation 45 passed vs archived 126 passed + 3 xfail",
+   "severity": "public documentation",
+   "disposition": "README corrected"
+  },
+  {
+   "id": 4,
+   "finding": "two-sided coupling lives in scripts/heatflux_audit driver, not src",
+   "severity": "scope clarity",
+   "disposition": "stated in all consolidated documents"
+  }
+ ],
+ "historical_regression": {
+  "source": "milestone_16.json:final_regression",
+  "passed": 126,
+  "strict_xfailed": 3,
+  "rerun_in_M17": false
+ }
+}

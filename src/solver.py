@@ -5,15 +5,19 @@ Time-stepping follows Roccon (2025) Section 2.5:
   2. Advance energy      T (explicit Euler)
   3. Advance Navier-Stokes  u via projection-correction
 """
+from functools import partial
+
 import numpy as np
 from .params import SimParams
 from .phase_field import ac_rhs_2d, ac_rhs_3d, mdot_volumetric
 from .flow import ns_step_2d, ns_step_3d
-from .energy import energy_rhs_2d, energy_rhs_3d, mdot_from_heatflux_2d
+from .energy import energy_rhs_2d, energy_rhs_3d, mdot_from_heatflux_2d, mdot_from_probes_2d
+from .mirrored_stefan import MirroredStefan
 
 
 def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
-           callback=None, superheated_phase='vapour', *, planar_cutcell=None):
+           callback=None, superheated_phase='vapour', *,
+           heat_flux_closure='legacy', mirrored_stefan=None, planar_cutcell=None):
     """
     2-D boiling simulation.
 
@@ -27,7 +31,13 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
                         state = dict(phi, ux, uy, T, pres)
     superheated_phase : 'vapour' or 'liquid' — which phase is superheated
                         (controls which phase is held at T_sat)
-    planar_cutcell    : optional PlanarCutCellOptions (src.planar_heatflux,
+    heat_flux_closure : 'legacy' or 'probe'; selects the rate in heat_flux mode
+    mirrored_stefan   : optional MirroredStefanOptions for the motionless,
+                        transversely uniform wall-bounded benchmark.
+                        This option handles wall and interfacial fluxes.
+                        The periodic path retains its legacy energy equation
+                        with either rate closure.
+    planar_cutcell    : optional PlanarCutCellOptions (src.planar_heatflux, M19,
                         experimental). Selects a separate opt-in route for a
                         transversely uniform planar vapour front with a hot wall
                         at x = 0 and saturated liquid to x = Lx, using the planar
@@ -39,16 +49,34 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
     dict with final fields {'phi', 'ux', 'uy', 'T', 'pres', 't'}
     """
     if planar_cutcell is not None:
+        if mirrored_stefan is not None or heat_flux_closure != "legacy":
+            raise ValueError("planar_cutcell cannot be combined with mirrored_stefan or a closure choice")
         from .planar_heatflux import run_planar_cutcell
         return run_planar_cutcell(p, phi0, ux0, uy0, T0, superheated_phase, planar_cutcell, callback)
+    rates = {"legacy": mdot_from_heatflux_2d, "probe": mdot_from_probes_2d}
+    if heat_flux_closure not in rates:
+        raise ValueError("Unknown 2-D heat-flux closure")
+    if mirrored_stefan is not None and (p.mode != "heat_flux" or superheated_phase != "vapour"):
+        raise ValueError("Mirrored Stefan requires vapour-driven heat_flux mode")
+
     phi  = phi0.copy()
     ux   = np.zeros_like(phi) if ux0 is None else ux0.copy()
     uy   = np.zeros_like(phi) if uy0 is None else uy0.copy()
     T    = np.full_like(phi, p.T_sat, dtype=float) if T0 is None else T0.copy()
     pres = np.zeros_like(phi)
 
+    wall = None
+    if mirrored_stefan is not None:
+        phi = phi.astype(float, copy=False)
+        T = T.astype(float, copy=False)
+        wall = MirroredStefan(p, phi, T, ux, uy, mirrored_stefan)
+    rate_for = rates[heat_flux_closure]
+    if wall is not None and heat_flux_closure == "probe":
+        # Sample upstream of the two cells sharing the latent heat flux.
+        rate_for = partial(rate_for, probe_cells=2.0)
     n_steps = int(round(p.t_end / p.dt))
     t = 0.0
+    first_bound_violation = None
 
     print(f"2-D boiling simulation  |  grid {p.Nx}×{p.Ny}  |  "
           f"dt={p.dt:.2e} s  |  {n_steps} steps  |  mode='{p.mode}'")
@@ -58,8 +86,45 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
         # ── 1. Vaporisation rate ──────────────────────────────────────────────
         if p.mode == 'prescribed':
             mdot_vol = mdot_volumetric(phi, p.mdot_surf, p.eps)
+        elif wall is not None and wall.cutcell:
+            mdot_vol = wall.interface_rate(phi, T)
         else:
-            mdot_vol = mdot_from_heatflux_2d(T, phi, p)
+            mdot_vol = rate_for(T, phi, p)
+
+        if wall is not None:
+            phi_new, T_new = wall.step(phi, T, mdot_vol)
+            if phi_new is not phi:
+                phi, T = phi_new, T_new
+                t = (step + 1) * p.dt
+            if wall.options.track_cell_crossings and first_bound_violation is None:
+                tol = 1e-8
+                checks = ((wall.min_temperature < p.T_sat - tol, T, np.argmin, "temperature_min"),
+                          (wall.max_temperature > p.T_wall + tol, T, np.argmax, "temperature_max"),
+                          (wall.min_phase < -tol, phi, np.argmin, "phase_min"),
+                          (wall.max_phase > 1 + tol, phi, np.argmax, "phase_max"))
+                for exceeded, field, extremum, metric in checks:
+                    if exceeded:
+                        cell = int(extremum(field[0]))
+                        first_bound_violation = dict(elapsed=t, metric=metric, cell=cell,
+                                                     value=float(field[0, cell]),
+                                                     x=(cell + 0.5 - wall.split) * p.dx)
+                        break
+            index = step + 1 if wall.options.track_cell_crossings else step
+            sample = (index % p.save_every == 0 or step in (0, n_steps - 1)
+                      or wall.status != "complete" or wall.cell_crossings)
+            limit = wall.options.energy_residual_limit
+            if sample and (callback is not None or limit is not None):
+                budgets = wall.diagnostics(phi, T, mdot_vol)
+                if limit is not None and np.max(np.abs(budgets["physical_energy_residual"])) > limit:
+                    wall.status = budgets["status"] = "stopped: physical energy residual limit"
+                if wall.options.track_cell_crossings:
+                    budgets["cell_crossings"] = wall.cell_crossings
+                    budgets["first_bound_violation"] = first_bound_violation
+                if callback is not None:
+                    callback(step, t, dict(phi=phi, ux=ux, uy=uy, T=T, pres=pres, budgets=budgets))
+            if wall.status != "complete":
+                break
+            continue
 
         # ── 2. Allen-Cahn (Eq. 14) ────────────────────────────────────────────
         A    = ac_rhs_2d(phi, ux, uy, mdot_vol, p)
@@ -96,7 +161,11 @@ def run_2d(p: SimParams, phi0, ux0=None, uy0=None, T0=None,
             callback(step, t, dict(phi=phi, ux=ux, uy=uy, T=T, pres=pres))
 
     print(f"Done.  t_final = {t:.6f} s")
-    return dict(phi=phi, ux=ux, uy=uy, T=T, pres=pres, t=t)
+    result = dict(phi=phi, ux=ux, uy=uy, T=T, pres=pres, t=t)
+    if wall is not None:
+        final_rate = rate_for(T, phi, p) if wall.status == "complete" else mdot_vol
+        result["budgets"] = wall.diagnostics(phi, T, final_rate)
+    return result
 
 
 def run_3d(p: SimParams, phi0, ux0=None, uy0=None, uz0=None, T0=None,

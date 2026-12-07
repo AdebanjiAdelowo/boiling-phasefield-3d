@@ -1,0 +1,2906 @@
+{
+ "provenance": {
+  "commit": "d21cd7678cf50c1a82893c0790199d9ebfb164d0",
+  "branch": "research/heat-flux-closure",
+  "dirty": false,
+  "python": "3.12.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "stage_A": [
+  {
+   "grid": 32,
+   "offset": 0,
+   "steps": 4552,
+   "dt": 0.00010984182776801405,
+   "checks": {
+    "peak_flux": true,
+    "integrated": true,
+    "sign": true,
+    "reversal": true,
+    "temperature": true,
+    "crossing": true,
+    "profile": true,
+    "sensible": true,
+    "latent": true,
+    "energy": true
+   },
+   "reversal_times": [
+    0.25009691459121997
+   ],
+   "reversal_error_s": 9.691459121996537e-05,
+   "sign_transitions": [
+    "forward_to_backward"
+   ],
+   "crossings": [
+    1,
+    1
+   ],
+   "peak_flux_errors": [
+    0.008194498807852424,
+    0.005895907327389908,
+    0.030019685454854672
+   ],
+   "peak_net_error_near_turn": 0.0006396928482641506,
+   "interface_heat": [
+    1.0003515046391622,
+    0.9997641002047758
+   ],
+   "exact_interface_heat": [
+    0.9999999999999999,
+    1.0
+   ],
+   "signed_heat_error": [
+    0.00035150463916233665,
+    -0.00023589979522420368,
+    0.0005874044343865403
+   ],
+   "wall_heat": [
+    0.47963275575460607,
+    1.384583563299965
+   ],
+   "exact_wall_heat": [
+    0.4789172923294228,
+    1.385291066176021
+   ],
+   "terminal_sensible": [
+    0.2326184569037759,
+    -0.607134843758524
+   ],
+   "exact_terminal_sensible": [
+    0.2322544981177524,
+    -0.6076064468393529
+   ],
+   "sensible_error": [
+    0.0015670688360100544,
+    0.000776165367043143
+   ],
+   "profile_error": [
+    0.0015670688360100544,
+    0.000776165367043143
+   ],
+   "max_latent_error": 0.0,
+   "terminal_latent": 0.0,
+   "motion_impulse": -0.0005874044343838287,
+   "max_energy_residual": 3.582420818326604e-15,
+   "max_phase_residual": 3.83026943495679e-15,
+   "max_local_residual": 1.0403258658177317e-17,
+   "minimum_temperature": [
+    0.0,
+    -0.8536115108274517
+   ],
+   "maximum_temperature": [
+    1.4598073437264967,
+    0.0
+   ],
+   "snapshots": [
+    {
+     "time": 0.0,
+     "numerical_flux": [
+      2.8229445966619866,
+      1.192924911207132,
+      1.6300196854548545
+     ],
+     "reference_flux": [
+      2.8,
+      1.2,
+      1.5999999999999999
+     ],
+     "numerical_speed": 0.40750492136371363,
+     "numerical_position": 0.5,
+     "reference_position": 0.5
+    },
+    {
+     "time": 0.12499999999999999,
+     "numerical_flux": [
+      2.4004214970904427,
+      1.599712530479645,
+      0.8007089666107978
+     ],
+     "reference_flux": [
+      2.4,
+      1.5999999999999999,
+      0.8
+     ],
+     "numerical_speed": 0.20017724165269946,
+     "numerical_position": 0.5375,
+     "reference_position": 0.5375
+    },
+    {
+     "time": 0.22495606326889278,
+     "numerical_flux": [
+      2.0803884770361987,
+      1.9195158375755783,
+      0.16087263946062036
+     ],
+     "reference_flux": [
+      2.080140597539543,
+      1.919859402460457,
+      0.1602811950790859
+     ],
+     "numerical_speed": 0.04021815986515509,
+     "numerical_position": 0.5494982409864066,
+     "reference_position": 0.5494982409864066
+    },
+    {
+     "time": 0.24999999999999997,
+     "numerical_flux": [
+      2.000301476719666,
+      1.9996813165361211,
+      0.0006201601835447157
+     ],
+     "reference_flux": [
+      2.0,
+      2.0,
+      0.0
+     ],
+     "numerical_speed": 0.00015504004588617892,
+     "numerical_position": 0.55,
+     "reference_position": 0.55
+    },
+    {
+     "time": 0.27504393673110716,
+     "numerical_flux": [
+      1.920200162093339,
+      2.079841602054848,
+      -0.1596414399615087
+     ],
+     "reference_flux": [
+      1.9198594024604567,
+      2.080140597539543,
+      -0.16028119507908611
+     ],
+     "numerical_speed": -0.039910359990377176,
+     "numerical_position": 0.5494982409864066,
+     "reference_position": 0.5494982409864066
+    },
+    {
+     "time": 0.375,
+     "numerical_flux": [
+      1.6005699612363407,
+      2.39977121961528,
+      -0.7992012583789394
+     ],
+     "reference_flux": [
+      1.5999999999999996,
+      2.4000000000000004,
+      -0.8000000000000007
+     ],
+     "numerical_speed": -0.19980031459473485,
+     "numerical_position": 0.5375,
+     "reference_position": 0.5375
+    },
+    {
+     "time": 0.499890158172232,
+     "numerical_flux": [
+      1.2011638252552796,
+      2.7997467837926666,
+      -1.598582958537387
+     ],
+     "reference_flux": [
+      1.2003514938488573,
+      2.7996485061511427,
+      -1.5992970123022854
+     ],
+     "numerical_speed": -0.39964573963434674,
+     "numerical_position": 0.5000439270789255,
+     "reference_position": 0.5000439270789255
+    }
+   ]
+  },
+  {
+   "grid": 32,
+   "offset": 0.5,
+   "steps": 4552,
+   "dt": 0.00010984182776801405,
+   "checks": {
+    "peak_flux": true,
+    "integrated": true,
+    "sign": true,
+    "reversal": true,
+    "temperature": true,
+    "crossing": true,
+    "profile": true,
+    "sensible": true,
+    "latent": true,
+    "energy": true
+   },
+   "reversal_times": [
+    0.25009952975955924
+   ],
+   "reversal_error_s": 9.952975955923593e-05,
+   "sign_transitions": [
+    "forward_to_backward"
+   ],
+   "crossings": [
+    2,
+    2
+   ],
+   "peak_flux_errors": [
+    0.00512566865851262,
+    0.008342655885342208,
+    0.02132002362276908
+   ],
+   "peak_net_error_near_turn": 0.0006571862241118165,
+   "interface_heat": [
+    1.0003450353803882,
+    0.9997799419948207
+   ],
+   "exact_interface_heat": [
+    0.9999999999999999,
+    1.0
+   ],
+   "signed_heat_error": [
+    0.0003450353803883255,
+    -0.0002200580051793244,
+    0.0005650933855676499
+   ],
+   "wall_heat": [
+    0.4436712639934468,
+    1.3578597853349461
+   ],
+   "exact_wall_heat": [
+    0.4429470303101777,
+    1.3585420131499208
+   ],
+   "terminal_sensible": [
+    0.24426020983825042,
+    -0.5662465264695524
+   ],
+   "exact_terminal_sensible": [
+    0.2438810115353704,
+    -0.5667086962793448
+   ],
+   "sensible_error": [
+    0.0015548496395547012,
+    0.0008155332939599127
+   ],
+   "profile_error": [
+    0.0015548496395547012,
+    0.0008155332939599127
+   ],
+   "max_latent_error": 0.0,
+   "terminal_latent": 0.0,
+   "motion_impulse": -0.0005650933855672793,
+   "max_energy_residual": 5.854041210118233e-15,
+   "max_phase_residual": 4.773959005888173e-15,
+   "max_local_residual": 1.0401564592282808e-17,
+   "minimum_temperature": [
+    0.0,
+    -0.8174664810380471
+   ],
+   "maximum_temperature": [
+    1.5020621658370827,
+    0.0
+   ],
+   "snapshots": [
+    {
+     "time": 0.0,
+     "numerical_flux": [
+      2.8115712084984668,
+      1.1963563368978487,
+      1.615214871600618
+     ],
+     "reference_flux": [
+      2.8,
+      1.2,
+      1.5999999999999999
+     ],
+     "numerical_speed": 0.4038037179001545,
+     "numerical_position": 0.515625,
+     "reference_position": 0.515625
+    },
+    {
+     "time": 0.12499999999999999,
+     "numerical_flux": [
+      2.4001668364663615,
+      1.59971642745703,
+      0.8004504090093316
+     ],
+     "reference_flux": [
+      2.4,
+      1.5999999999999999,
+      0.8
+     ],
+     "numerical_speed": 0.2001126022523329,
+     "numerical_position": 0.553125,
+     "reference_position": 0.553125
+    },
+    {
+     "time": 0.22495606326889278,
+     "numerical_flux": [
+      2.080442651982148,
+      1.9195411640557587,
+      0.16090148792638925
+     ],
+     "reference_flux": [
+      2.080140597539543,
+      1.919859402460457,
+      0.1602811950790859
+     ],
+     "numerical_speed": 0.04022537198159731,
+     "numerical_position": 0.5651232409864066,
+     "reference_position": 0.5651232409864066
+    },
+    {
+     "time": 0.24999999999999997,
+     "numerical_flux": [
+      2.000319598671366,
+      1.9996826815388244,
+      0.0006369171325415479
+     ],
+     "reference_flux": [
+      2.0,
+      2.0,
+      0.0
+     ],
+     "numerical_speed": 0.00015922928313538698,
+     "numerical_position": 0.565625,
+     "reference_position": 0.565625
+    },
+    {
+     "time": 0.27504393673110716,
+     "numerical_flux": [
+      1.9202057785765807,
+      2.0798296918228347,
+      -0.15962391324625402
+     ],
+     "reference_flux": [
+      1.9198594024604567,
+      2.080140597539543,
+      -0.16028119507908611
+     ],
+     "numerical_speed": -0.039905978311563506,
+     "numerical_position": 0.5651232409864066,
+     "reference_position": 0.5651232409864066
+    },
+    {
+     "time": 0.375,
+     "numerical_flux": [
+      1.6004709022434072,
+      2.399845535056477,
+      -0.7993746328130698
+     ],
+     "reference_flux": [
+      1.5999999999999996,
+      2.4000000000000004,
+      -0.8000000000000007
+     ],
+     "numerical_speed": -0.19984365820326744,
+     "numerical_position": 0.553125,
+     "reference_position": 0.553125
+    },
+    {
+     "time": 0.499890158172232,
+     "numerical_flux": [
+      1.2009097269911446,
+      2.8002232602080688,
+      -1.5993135332169242
+     ],
+     "reference_flux": [
+      1.2003514938488573,
+      2.7996485061511427,
+      -1.5992970123022854
+     ],
+     "numerical_speed": -0.39982838330423104,
+     "numerical_position": 0.5156689270789255,
+     "reference_position": 0.5156689270789255
+    }
+   ]
+  },
+  {
+   "grid": 64,
+   "offset": 0,
+   "steps": 18205,
+   "dt": 2.7464982147761604e-05,
+   "checks": {
+    "peak_flux": true,
+    "integrated": true,
+    "sign": true,
+    "reversal": true,
+    "temperature": true,
+    "crossing": true,
+    "profile": true,
+    "sensible": true,
+    "latent": true,
+    "energy": true
+   },
+   "reversal_times": [
+    0.2500250873396813
+   ],
+   "reversal_error_s": 2.5087339681317822e-05,
+   "sign_transitions": [
+    "forward_to_backward"
+   ],
+   "crossings": [
+    3,
+    3
+   ],
+   "peak_flux_errors": [
+    0.004132574463738191,
+    0.003036385918459376,
+    0.015214871600618185
+   ],
+   "peak_net_error_near_turn": 0.0001648113840109211,
+   "interface_heat": [
+    1.0000870918094948,
+    0.9999420745989268
+   ],
+   "exact_interface_heat": [
+    0.9999999999999999,
+    1.0
+   ],
+   "signed_heat_error": [
+    8.709180949495465e-05,
+    -5.792540107318889e-05,
+    0.00014501721056814354
+   ],
+   "wall_heat": [
+    0.4790954467590424,
+    1.3851151578894223
+   ],
+   "exact_wall_heat": [
+    0.4789172923294228,
+    1.385291066176021
+   ],
+   "terminal_sensible": [
+    0.23234556073788215,
+    -0.607488463953832
+   ],
+   "exact_terminal_sensible": [
+    0.2322544981177524,
+    -0.6076064468393529
+   ],
+   "sensible_error": [
+    0.00039208119053782864,
+    0.00019417648732110375
+   ],
+   "profile_error": [
+    0.00039208119053782864,
+    0.00019417648732110375
+   ],
+   "max_latent_error": 0.0,
+   "terminal_latent": 0.0,
+   "motion_impulse": -0.0001450172105622152,
+   "max_energy_residual": 7.106240509230366e-15,
+   "max_phase_residual": 7.216449660063518e-15,
+   "max_local_residual": 5.203323394983167e-18,
+   "minimum_temperature": [
+    0.0,
+    -0.8723378099311668
+   ],
+   "maximum_temperature": [
+    1.4812877913891156,
+    0.0
+   ],
+   "snapshots": [
+    {
+     "time": 0.0,
+     "numerical_flux": [
+      2.8115712084984668,
+      1.1963563368978487,
+      1.615214871600618
+     ],
+     "reference_flux": [
+      2.8,
+      1.2,
+      1.5999999999999999
+     ],
+     "numerical_speed": 0.4038037179001545,
+     "numerical_position": 0.5,
+     "reference_position": 0.5
+    },
+    {
+     "time": 0.12499313375446305,
+     "numerical_flux": [
+      2.400155225586271,
+      1.599898124970463,
+      0.8002571006158079
+     ],
+     "reference_flux": [
+      2.400021971985718,
+      1.5999780280142817,
+      0.8000439439714362
+     ],
+     "numerical_speed": 0.20006427515395198,
+     "numerical_position": 0.5374986267131764,
+     "reference_position": 0.5374986267131764
+    },
+    {
+     "time": 0.22499313375446306,
+     "numerical_flux": [
+      2.080100140677822,
+      1.919898350909994,
+      0.16020178976782806
+     ],
+     "reference_flux": [
+      2.080021971985718,
+      1.9199780280142817,
+      0.1600439439714363
+     ],
+     "numerical_speed": 0.040050447441957016,
+     "numerical_position": 0.5494997253124623,
+     "reference_position": 0.5494997253124623
+    },
+    {
+     "time": 0.2499862675089261,
+     "numerical_flux": [
+      2.0001254768347576,
+      1.9998770351544306,
+      0.0002484416803270051
+     ],
+     "reference_flux": [
+      2.0000439439714364,
+      1.9999560560285636,
+      8.788794287273305e-05
+     ],
+     "numerical_speed": 6.211042008175127e-05,
+     "numerical_position": 0.549999999849135,
+     "reference_position": 0.549999999849135
+    },
+    {
+     "time": 0.27500686624553694,
+     "numerical_flux": [
+      1.920065663094325,
+      2.079944790203305,
+      -0.1598791271089799
+     ],
+     "reference_flux": [
+      1.9199780280142815,
+      2.080021971985718,
+      -0.1600439439714365
+     ],
+     "numerical_speed": -0.03996978177724497,
+     "numerical_position": 0.5494997253124623,
+     "reference_position": 0.5494997253124623
+    },
+    {
+     "time": 0.3750068662455369,
+     "numerical_flux": [
+      1.6001490025415241,
+      2.3999610030537424,
+      -0.7998120005122182
+     ],
+     "reference_flux": [
+      1.5999780280142817,
+      2.4000219719857183,
+      -0.8000439439714366
+     ],
+     "numerical_speed": -0.19995300012805456,
+     "numerical_position": 0.5374986267131764,
+     "reference_position": 0.5374986267131764
+    },
+    {
+     "time": 0.4999725350178522,
+     "numerical_flux": [
+      1.2002927913778656,
+      2.799942668437658,
+      -1.5996498770597922
+     ],
+     "reference_flux": [
+      1.2000878879428727,
+      2.799912112057127,
+      -1.5998242241142544
+     ],
+     "numerical_speed": -0.39991246926494806,
+     "numerical_position": 0.5000109853893989,
+     "reference_position": 0.5000109853893989
+    }
+   ]
+  },
+  {
+   "grid": 64,
+   "offset": 0.5,
+   "steps": 18205,
+   "dt": 2.7464982147761604e-05,
+   "checks": {
+    "peak_flux": true,
+    "integrated": true,
+    "sign": true,
+    "reversal": true,
+    "temperature": true,
+    "crossing": true,
+    "profile": true,
+    "sensible": true,
+    "latent": true,
+    "energy": true
+   },
+   "reversal_times": [
+    0.2500246189908971
+   ],
+   "reversal_error_s": 2.4618990897118387e-05,
+   "sign_transitions": [
+    "forward_to_backward"
+   ],
+   "crossings": [
+    3,
+    3
+   ],
+   "peak_flux_errors": [
+    0.003451763085771281,
+    0.004377263866712781,
+    0.010999328293699095
+   ],
+   "peak_net_error_near_turn": 0.0001629714716411268,
+   "interface_heat": [
+    1.0000866939413973,
+    0.9999435882366526
+   ],
+   "exact_interface_heat": [
+    0.9999999999999999,
+    1.0
+   ],
+   "signed_heat_error": [
+    8.669394139737552e-05,
+    -5.641176334736375e-05,
+    0.00014310570474473927
+   ],
+   "wall_heat": [
+    0.46126849135351267,
+    1.3715926005879442
+   ],
+   "exact_wall_heat": [
+    0.46108892569428467,
+    1.3717660205989457
+   ],
+   "terminal_sensible": [
+    0.23815624730426838,
+    -0.5868235843569767
+   ],
+   "exact_terminal_sensible": [
+    0.2380633755864422,
+    -0.5869405926046295
+   ],
+   "sensible_error": [
+    0.00039011342083747477,
+    0.0001993527950309155
+   ],
+   "profile_error": [
+    0.00039011342083747477,
+    0.0001993527950309155
+   ],
+   "max_latent_error": 0.0,
+   "terminal_latent": 0.0,
+   "motion_impulse": -0.00014310570474691475,
+   "max_energy_residual": 4.511554975092369e-15,
+   "max_phase_residual": 4.884981308350689e-15,
+   "max_local_residual": 5.2031116367463534e-18,
+   "minimum_temperature": [
+    0.0,
+    -0.8539350422487321
+   ],
+   "maximum_temperature": [
+    1.502301313361056,
+    0.0
+   ],
+   "snapshots": [
+    {
+     "time": 0.0,
+     "numerical_flux": [
+      2.8058096828711436,
+      1.1981515977995405,
+      1.6076580850716031
+     ],
+     "reference_flux": [
+      2.8,
+      1.2,
+      1.5999999999999999
+     ],
+     "numerical_speed": 0.4019145212679008,
+     "numerical_position": 0.5078125,
+     "reference_position": 0.5078125
+    },
+    {
+     "time": 0.12499313375446305,
+     "numerical_flux": [
+      2.4000951703385915,
+      1.5999124581038775,
+      0.800182712234714
+     ],
+     "reference_flux": [
+      2.400021971985718,
+      1.5999780280142817,
+      0.8000439439714362
+     ],
+     "numerical_speed": 0.2000456780586785,
+     "numerical_position": 0.5453111267131764,
+     "reference_position": 0.5453111267131764
+    },
+    {
+     "time": 0.22499313375446306,
+     "numerical_flux": [
+      2.0800916224170503,
+      1.919897201086741,
+      0.16019442133030926
+     ],
+     "reference_flux": [
+      2.080021971985718,
+      1.9199780280142817,
+      0.1600439439714363
+     ],
+     "numerical_speed": 0.040048605332577314,
+     "numerical_position": 0.5573122253124623,
+     "reference_position": 0.5573122253124623
+    },
+    {
+     "time": 0.2499862675089261,
+     "numerical_flux": [
+      2.0001225449176583,
+      1.9998771051008464,
+      0.00024543981681190985
+     ],
+     "reference_flux": [
+      2.0000439439714364,
+      1.9999560560285636,
+      8.788794287273305e-05
+     ],
+     "numerical_speed": 6.135995420297746e-05,
+     "numerical_position": 0.557812499849135,
+     "reference_position": 0.557812499849135
+    },
+    {
+     "time": 0.27500686624553694,
+     "numerical_flux": [
+      1.9200646712561855,
+      2.079945639076113,
+      -0.15988096781992733
+     ],
+     "reference_flux": [
+      1.9199780280142815,
+      2.080021971985718,
+      -0.1600439439714365
+     ],
+     "numerical_speed": -0.03997024195498183,
+     "numerical_position": 0.5573122253124623,
+     "reference_position": 0.5573122253124623
+    },
+    {
+     "time": 0.3750068662455369,
+     "numerical_flux": [
+      1.6001028254064547,
+      2.399975351202718,
+      -0.7998725257962633
+     ],
+     "reference_flux": [
+      1.5999780280142817,
+      2.4000219719857183,
+      -0.8000439439714366
+     ],
+     "numerical_speed": -0.19996813144906583,
+     "numerical_position": 0.5453111267131764,
+     "reference_position": 0.5453111267131764
+    },
+    {
+     "time": 0.4999725350178522,
+     "numerical_flux": [
+      1.2002283809664136,
+      2.800066323796784,
+      -1.5998379428303706
+     ],
+     "reference_flux": [
+      1.2000878879428727,
+      2.799912112057127,
+      -1.5998242241142544
+     ],
+     "numerical_speed": -0.39995948570759265,
+     "numerical_position": 0.5078234853893989,
+     "reference_position": 0.5078234853893989
+    }
+   ]
+  },
+  {
+   "grid": 128,
+   "offset": 0,
+   "steps": 72818,
+   "dt": 6.86643412343102e-06,
+   "checks": {
+    "peak_flux": true,
+    "integrated": true,
+    "sign": true,
+    "reversal": true,
+    "temperature": true,
+    "crossing": true,
+    "profile": true,
+    "sensible": true,
+    "latent": true,
+    "energy": true
+   },
+   "reversal_times": [
+    0.25000629804388064
+   ],
+   "reversal_error_s": 6.298043880637039e-06,
+   "sign_transitions": [
+    "forward_to_backward"
+   ],
+   "crossings": [
+    6,
+    6
+   ],
+   "peak_flux_errors": [
+    0.0020748867396942166,
+    0.0015403351670495447,
+    0.00765808507160326
+   ],
+   "peak_net_error_near_turn": 4.1128618891494995e-05,
+   "interface_heat": [
+    1.0000217411287076,
+    0.9999855594938619
+   ],
+   "exact_interface_heat": [
+    0.9999999999999999,
+    1.0
+   ],
+   "signed_heat_error": [
+    2.1741128707675195e-05,
+    -1.4440506138080345e-05,
+    3.618163484575554e-05
+   ],
+   "wall_heat": [
+    0.47896180932389726,
+    1.3852471208687196
+   ],
+   "exact_wall_heat": [
+    0.4789172923294228,
+    1.385291066176021
+   ],
+   "terminal_sensible": [
+    0.23227727398352543,
+    -0.607576942038194
+   ],
+   "exact_terminal_sensible": [
+    0.2322544981177524,
+    -0.6076064468393529
+   ],
+   "sensible_error": [
+    9.806426122043019e-05,
+    4.855906534958478e-05
+   ],
+   "profile_error": [
+    9.806426122043019e-05,
+    4.855906534958478e-05
+   ],
+   "max_latent_error": 0.0,
+   "terminal_latent": 0.0,
+   "motion_impulse": -3.618163483793572e-05,
+   "max_energy_residual": 7.56335369767741e-15,
+   "max_phase_residual": 8.326672684688674e-15,
+   "max_local_residual": 2.602058744185609e-18,
+   "minimum_temperature": [
+    0.0,
+    -0.8817058061828678
+   ],
+   "maximum_temperature": [
+    1.4918853094081295,
+    0.0
+   ],
+   "snapshots": [
+    {
+     "time": 0.0,
+     "numerical_flux": [
+      2.8058096828711436,
+      1.1981515977995405,
+      1.6076580850716031
+     ],
+     "reference_flux": [
+      2.8,
+      1.2,
+      1.5999999999999999
+     ],
+     "numerical_speed": 0.4019145212679008,
+     "numerical_position": 0.5,
+     "reference_position": 0.5
+    },
+    {
+     "time": 0.12499656678293829,
+     "numerical_flux": [
+      2.4000274905397885,
+      1.5999730979704487,
+      0.8000543925693397
+     ],
+     "reference_flux": [
+      2.400010986294597,
+      1.5999890137054025,
+      0.8000219725891946
+     ],
+     "numerical_speed": 0.20001359814233494,
+     "numerical_position": 0.5374993133471581,
+     "reference_position": 0.5374993133471581
+    },
+    {
+     "time": 0.22499931335658765,
+     "numerical_flux": [
+      2.0800221727718595,
+      1.919977610697058,
+      0.16004456207480144
+     ],
+     "reference_flux": [
+      2.0800021972589193,
+      1.9199978027410805,
+      0.16000439451783888
+     ],
+     "numerical_speed": 0.04001114051870036,
+     "numerical_position": 0.5494999725338863,
+     "reference_position": 0.5494999725338863
+    },
+    {
+     "time": 0.25,
+     "numerical_flux": [
+      2.000020455873284,
+      1.9999801484919786,
+      4.0307381305559886e-05
+     ],
+     "reference_flux": [
+      1.9999999999999998,
+      2.0,
+      -2.220446049250313e-16
+     ],
+     "numerical_speed": 1.0076845326389972e-05,
+     "numerical_position": 0.55,
+     "reference_position": 0.55
+    },
+    {
+     "time": 0.2750006866434123,
+     "numerical_flux": [
+      1.9200196284982511,
+      2.079982894070026,
+      -0.15996326557177465
+     ],
+     "reference_flux": [
+      1.9199978027410802,
+      2.0800021972589193,
+      -0.1600043945178391
+     ],
+     "numerical_speed": -0.03999081639294366,
+     "numerical_position": 0.5494999725338863,
+     "reference_position": 0.5494999725338863
+    },
+    {
+     "time": 0.3750034332170617,
+     "numerical_flux": [
+      1.6000194613482763,
+      2.400000843251441,
+      -0.7999813819031647
+     ],
+     "reference_flux": [
+      1.5999890137054023,
+      2.4000109862945975,
+      -0.8000219725891953
+     ],
+     "numerical_speed": -0.19999534547579118,
+     "numerical_position": 0.5374993133471581,
+     "reference_position": 0.5374993133471581
+    },
+    {
+     "time": 0.49999313356587655,
+     "numerical_flux": [
+      1.2000736551325408,
+      2.7999867619415704,
+      -1.5999131068090295
+     ],
+     "reference_flux": [
+      1.2000219725891947,
+      2.799978027410805,
+      -1.5999560548216103
+     ],
+     "numerical_speed": -0.3999782767022574,
+     "numerical_position": 0.500002746535931,
+     "reference_position": 0.500002746535931
+    }
+   ]
+  },
+  {
+   "grid": 128,
+   "offset": 0.5,
+   "steps": 72818,
+   "dt": 6.86643412343102e-06,
+   "checks": {
+    "peak_flux": true,
+    "integrated": true,
+    "sign": true,
+    "reversal": true,
+    "temperature": true,
+    "crossing": true,
+    "profile": true,
+    "sensible": true,
+    "latent": true,
+    "energy": true
+   },
+   "reversal_times": [
+    0.25000622711091247
+   ],
+   "reversal_error_s": 6.22711091247119e-06,
+   "sign_transitions": [
+    "forward_to_backward"
+   ],
+   "crossings": [
+    6,
+    6
+   ],
+   "peak_flux_errors": [
+    0.0019115136304615936,
+    0.0022401446322230893,
+    0.005583495613779688
+   ],
+   "peak_net_error_near_turn": 4.1126616229236745e-05,
+   "interface_heat": [
+    1.0000216611738382,
+    0.9999857823611226
+   ],
+   "exact_interface_heat": [
+    0.9999999999999999,
+    1.0
+   ],
+   "signed_heat_error": [
+    2.1661173838283254e-05,
+    -1.4217638877433991e-05,
+    3.5878812715717245e-05
+   ],
+   "wall_heat": [
+    0.4700870300847681,
+    1.3784470447033759
+   ],
+   "exact_wall_heat": [
+    0.4700423701261467,
+    1.378490665087802
+   ],
+   "terminal_sensible": [
+    0.23518065061855534,
+    -0.5971895465007091
+   ],
+   "exact_terminal_sensible": [
+    0.23515765183376797,
+    -0.5972189492462602
+   ],
+   "sensible_error": [
+    9.78015582653936e-05,
+    4.9232773990684585e-05
+   ],
+   "profile_error": [
+    9.78015582653936e-05,
+    4.9232773990684585e-05
+   ],
+   "max_latent_error": 0.0,
+   "terminal_latent": 0.0,
+   "motion_impulse": -3.587881271582602e-05,
+   "max_energy_residual": 1.2003744352673262e-14,
+   "max_phase_residual": 1.0158540675320182e-14,
+   "max_local_residual": 2.602058744185609e-18,
+   "minimum_temperature": [
+    0.0,
+    -0.8724206937162632
+   ],
+   "maximum_temperature": [
+    1.5023617634563018,
+    0.0
+   ],
+   "snapshots": [
+    {
+     "time": 0.0,
+     "numerical_flux": [
+      2.802910780706368,
+      1.1990691511424725,
+      1.6038416295638953
+     ],
+     "reference_flux": [
+      2.8,
+      1.2,
+      1.5999999999999999
+     ],
+     "numerical_speed": 0.4009604073909738,
+     "numerical_position": 0.50390625,
+     "reference_position": 0.50390625
+    },
+    {
+     "time": 0.12499656678293829,
+     "numerical_flux": [
+      2.4000414724166155,
+      1.599969468497679,
+      0.8000720039189364
+     ],
+     "reference_flux": [
+      2.400010986294597,
+      1.5999890137054025,
+      0.8000219725891946
+     ],
+     "numerical_speed": 0.2000180009797341,
+     "numerical_position": 0.5414055633471581,
+     "reference_position": 0.5414055633471581
+    },
+    {
+     "time": 0.22499931335658765,
+     "numerical_flux": [
+      2.0800206800090035,
+      1.919977933664819,
+      0.16004274634418447
+     ],
+     "reference_flux": [
+      2.0800021972589193,
+      1.9199978027410805,
+      0.16000439451783888
+     ],
+     "numerical_speed": 0.04001068658604612,
+     "numerical_position": 0.5534062225338863,
+     "reference_position": 0.5534062225338863
+    },
+    {
+     "time": 0.25,
+     "numerical_flux": [
+      2.000020118352788,
+      1.9999802651784804,
+      3.9853174307769024e-05
+     ],
+     "reference_flux": [
+      1.9999999999999998,
+      2.0,
+      -2.220446049250313e-16
+     ],
+     "numerical_speed": 9.963293576942256e-06,
+     "numerical_position": 0.55390625,
+     "reference_position": 0.55390625
+    },
+    {
+     "time": 0.2750006866434123,
+     "numerical_flux": [
+      1.92001967803137,
+      2.0799829456231946,
+      -0.15996326759182455
+     ],
+     "reference_flux": [
+      1.9199978027410802,
+      2.0800021972589193,
+      -0.1600043945178391
+     ],
+     "numerical_speed": -0.03999081689795614,
+     "numerical_position": 0.5534062225338863,
+     "reference_position": 0.5534062225338863
+    },
+    {
+     "time": 0.3750034332170617,
+     "numerical_flux": [
+      1.6000285828992127,
+      2.3999964936497316,
+      -0.7999679107505189
+     ],
+     "reference_flux": [
+      1.5999890137054023,
+      2.4000109862945975,
+      -0.8000219725891953
+     ],
+     "numerical_speed": -0.19999197768762972,
+     "numerical_position": 0.5414055633471581,
+     "reference_position": 0.5414055633471581
+    },
+    {
+     "time": 0.49999313356587655,
+     "numerical_flux": [
+      1.2000573511854105,
+      2.8000190102632225,
+      -1.599961659077812
+     ],
+     "reference_flux": [
+      1.2000219725891947,
+      2.799978027410805,
+      -1.5999560548216103
+     ],
+     "numerical_speed": -0.399990414769453,
+     "numerical_position": 0.503908996535931,
+     "reference_position": 0.503908996535931
+    }
+   ]
+  }
+ ],
+ "reference_audits": [
+  {
+   "start": 0.5,
+   "turn_time": 0.24999999999999997,
+   "pde_residual": 4.691855792771094e-10,
+   "series_difference": 0.0,
+   "saturation_residual": 0.0,
+   "jump_residual": 4.440892098500626e-16,
+   "phase_residual": [
+    1.1102230246251565e-16,
+    1.1102230246251565e-16
+   ],
+   "global_residual": 3.3306690738754696e-16,
+   "inventory_error": 1.249000902703301e-16,
+   "phase_sign_error": 0.0,
+   "temperature_magnitude_bounds": [
+    1.5023820413361804,
+    0.8910751970770275
+   ],
+   "initial_flux": [
+    2.8,
+    1.2
+   ],
+   "final_flux": [
+    1.1999999999999997,
+    2.8
+   ],
+   "passed": true
+  },
+  {
+   "start": 0.515625,
+   "turn_time": 0.24999999999999997,
+   "pde_residual": 4.42639702669112e-10,
+   "series_difference": 0.0,
+   "saturation_residual": 0.0,
+   "jump_residual": 4.440892098500626e-16,
+   "phase_residual": [
+    1.1102230246251565e-16,
+    1.6653345369377348e-16
+   ],
+   "global_residual": 4.440892098500626e-16,
+   "inventory_error": 1.3877787807814457e-16,
+   "phase_sign_error": 0.0,
+   "temperature_magnitude_bounds": [
+    1.54363306169932,
+    0.8540433620886725
+   ],
+   "initial_flux": [
+    2.8,
+    1.2
+   ],
+   "final_flux": [
+    1.1999999999999997,
+    2.8
+   ],
+   "passed": true
+  }
+ ],
+ "stage_A_provenance": {
+  "commit": "d21cd7678cf50c1a82893c0790199d9ebfb164d0",
+  "branch": "research/heat-flux-closure",
+  "dirty": false,
+  "python": "3.12.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "pilot_A": {
+  "cpu_seconds": 0.017732999999999888,
+  "projection_cpu_seconds": 25.42247212499984,
+  "cap_cpu_seconds": 70.0
+ },
+ "stage_A_pass": true,
+ "stage_A_cpu": 14.679288,
+ "baseline": {
+  "passed": 105,
+  "strict_xfailed": 3,
+  "wall_seconds": 69.44,
+  "cpu_seconds": 67.92999999999999,
+  "xfail_cases": [
+   "tests/test_heat_flux_closure.py::test_legacy_stefan_rate_matches_analytical_rate - Legacy closure still localizes the jump twice",
+   "tests/test_heat_flux_closure.py::test_legacy_source_closes_constant_property_energy_budget - Legacy energy input drops the phase-change term from Eq. (11)",
+   "tests/test_mirrored_stefan_2d.py::test_repeated_crossings_preserve_temperature_bounds - The M2 thermal stencil cools newly activated vapour below saturation"
+  ]
+ },
+ "stage_A_regression": {
+  "passed": 107,
+  "strict_xfailed": 3,
+  "wall_seconds": 69.03,
+  "cpu_seconds": 68.19,
+  "xfail_cases": [
+   "tests/test_heat_flux_closure.py::test_legacy_stefan_rate_matches_analytical_rate - Legacy closure still localizes the jump twice",
+   "tests/test_heat_flux_closure.py::test_legacy_source_closes_constant_property_energy_budget - Legacy energy input drops the phase-change term from Eq. (11)",
+   "tests/test_mirrored_stefan_2d.py::test_repeated_crossings_preserve_temperature_bounds - The M2 thermal stencil cools newly activated vapour below saturation"
+  ]
+ },
+ "historical_replay": {
+  "m4": {
+   "archive_case": "coarse_A",
+   "initialization": "cell_average",
+   "kernel": "central",
+   "terminal_differences": {
+    "front": 0.0,
+    "vapour_volume": 0.0,
+    "sensible_change": 0.0,
+    "wall_heat": 0.0,
+    "mass_change": 0.0,
+    "physical_energy_residual": 0.0,
+    "energy_update_residual": 0.0
+   },
+   "checks": {
+    "front_position": true,
+    "front_displacement": true,
+    "latent": true,
+    "sensible": true,
+    "wall": true,
+    "energy_and_mass": true,
+    "reflection": true,
+    "geometry": true,
+    "bounds": true,
+    "repeated_crossings": true
+   },
+   "passed": true,
+   "cpu_seconds": 4.600703
+  },
+  "m6": {
+   "archive_case": "coarse_A",
+   "initialization": "cell_average",
+   "kernel": "logistic",
+   "terminal_differences": {
+    "front": 0.0,
+    "vapour_volume": 0.0,
+    "sensible_change": 0.0,
+    "wall_heat": 0.0,
+    "mass_change": 0.0,
+    "physical_energy_residual": 0.0,
+    "energy_update_residual": 0.0
+   },
+   "checks": {
+    "front_position": true,
+    "front_displacement": true,
+    "latent": true,
+    "sensible": true,
+    "wall": true,
+    "energy_and_mass": true,
+    "reflection": true,
+    "geometry": true,
+    "bounds": true,
+    "repeated_crossings": true
+   },
+   "passed": true,
+   "cpu_seconds": 4.565847
+  },
+  "cpu_seconds": 9.233197
+ },
+ "stage_A_gate": true,
+ "stage_B_budget": {
+  "spent": 160.032485,
+  "regression_reserve": 84.9125,
+  "projected_cpu": 66.05679599999999,
+  "remaining_for_campaign": 175.055015,
+  "eligible": true
+ },
+ "stage_B": [
+  {
+   "grid": 32,
+   "offset": 0,
+   "steps": 4552,
+   "dt": 0.00010984182776801405,
+   "checks": {
+    "peak_flux": true,
+    "integrated": true,
+    "sign": true,
+    "reversal": true,
+    "temperature": true,
+    "crossing": true,
+    "profile": true,
+    "sensible": true,
+    "latent": true,
+    "energy": true,
+    "phase_bounds": true,
+    "phase_crossing": true,
+    "phase_mass": true,
+    "mass_reversal": true,
+    "E1": true,
+    "E2": true
+   },
+   "reversal_times": [
+    0.25001656100527087
+   ],
+   "reversal_error_s": 1.6561005270865348e-05,
+   "sign_transitions": [
+    "forward_to_backward"
+   ],
+   "crossings": [
+    1,
+    1
+   ],
+   "peak_flux_errors": [
+    0.008194498807852424,
+    0.005895907327389908,
+    0.030019685454854672
+   ],
+   "peak_net_error_near_turn": 0.00010663322212534077,
+   "interface_heat": [
+    1.000238948598861,
+    0.9999305822032735
+   ],
+   "exact_interface_heat": [
+    0.9999999999999999,
+    1.0
+   ],
+   "signed_heat_error": [
+    0.00023894859886108843,
+    -6.941779672653414e-05,
+    0.0003083663955876226
+   ],
+   "wall_heat": [
+    0.47956669413370523,
+    1.3846738486754542
+   ],
+   "exact_wall_heat": [
+    0.4789172923294228,
+    1.385291066176021
+   ],
+   "terminal_sensible": [
+    0.23266495132317105,
+    -0.6070586471355099
+   ],
+   "exact_terminal_sensible": [
+    0.2322544981177524,
+    -0.6076064468393529
+   ],
+   "sensible_error": [
+    0.0017672562156817973,
+    0.0009015699334535588
+   ],
+   "profile_error": [
+    0.0017672562156817973,
+    0.0009015699334535588
+   ],
+   "max_latent_error": 0.00030836639558540213,
+   "terminal_latent": 0.00030836639558540213,
+   "motion_impulse": -1.6294739809825153e-15,
+   "max_energy_residual": 2.4424906541753444e-15,
+   "max_phase_residual": 4.3298697960381105e-15,
+   "max_local_residual": 1.0403258658177317e-17,
+   "minimum_temperature": [
+    0.0,
+    -0.8536085297195264
+   ],
+   "maximum_temperature": [
+    1.4598073437264967,
+    0.0
+   ],
+   "snapshots": [
+    {
+     "time": 0.0,
+     "numerical_flux": [
+      2.8229445966619866,
+      1.192924911207132,
+      1.6300196854548545
+     ],
+     "reference_flux": [
+      2.8,
+      1.2,
+      1.5999999999999999
+     ],
+     "numerical_speed": 0.40750492136371363,
+     "numerical_position": 0.5,
+     "reference_position": 0.5
+    },
+    {
+     "time": 0.12499999999999999,
+     "numerical_flux": [
+      2.400154406655885,
+      1.5998950057147858,
+      0.8002594009410993
+     ],
+     "reference_flux": [
+      2.4,
+      1.5999999999999999,
+      0.8
+     ],
+     "numerical_speed": 0.20006485023527482,
+     "numerical_position": 0.537533603990961,
+     "reference_position": 0.5375
+    },
+    {
+     "time": 0.22495606326889278,
+     "numerical_flux": [
+      2.0801678520374853,
+      1.9197884864490617,
+      0.16037936558842358
+     ],
+     "reference_flux": [
+      2.080140597539543,
+      1.919859402460457,
+      0.1602811950790859
+     ],
+     "numerical_speed": 0.040094841397105896,
+     "numerical_position": 0.5495442178814298,
+     "reference_position": 0.5494982409864066
+    },
+    {
+     "time": 0.24999999999999997,
+     "numerical_flux": [
+      2.0000887756968098,
+      1.9999827873817326,
+      0.00010598831507713236
+     ],
+     "reference_flux": [
+      2.0,
+      2.0,
+      0.0
+     ],
+     "numerical_speed": 2.649707876928309e-05,
+     "numerical_position": 0.5500488220411073,
+     "reference_position": 0.55
+    },
+    {
+     "time": 0.27504393673110716,
+     "numerical_flux": [
+      1.9199967530843538,
+      2.080173089935529,
+      -0.16017633685117527
+     ],
+     "reference_flux": [
+      1.9198594024604567,
+      2.080140597539543,
+      -0.16028119507908611
+     ],
+     "numerical_speed": -0.04004408421279382,
+     "numerical_position": 0.5495499286469141,
+     "reference_position": 0.5494982409864066
+    },
+    {
+     "time": 0.375,
+     "numerical_flux": [
+      1.6004012266608263,
+      2.400246938906357,
+      -0.7998457122455309
+     ],
+     "reference_flux": [
+      1.5999999999999996,
+      2.4000000000000004,
+      -0.8000000000000007
+     ],
+     "numerical_speed": -0.19996142806138273,
+     "numerical_position": 0.5375637835598467,
+     "reference_position": 0.5375
+    },
+    {
+     "time": 0.499890158172232,
+     "numerical_flux": [
+      1.2010618527170684,
+      2.8003973763987737,
+      -1.5993355236817053
+     ],
+     "reference_flux": [
+      1.2003514938488573,
+      2.7996485061511427,
+      -1.5992970123022854
+     ],
+     "numerical_speed": -0.3998338809204263,
+     "numerical_position": 0.5001210100831803,
+     "reference_position": 0.5000439270789255
+    }
+   ],
+   "phase_diagnostics": {
+    "estimators": [
+     "half_height",
+     "local_logit",
+     "phase_mass"
+    ],
+    "initial": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "final": [
+     0.49992311487182006,
+     0.4999216668326141,
+     0.5000770915988964
+    ],
+    "max_absolute_errors": [
+     0.00020073950802723672,
+     0.00013468265258853584,
+     7.709159889635053e-05
+    ],
+    "terminal_errors": [
+     -7.688512817993765e-05,
+     -7.833316738592444e-05,
+     7.709159889635053e-05
+    ],
+    "max_mass_closure": 5.169475958410885e-16,
+    "phase_range": [
+     2.7322274973995708e-05,
+     0.9999897364305139
+    ],
+    "actual_mass_motion_signs": [
+     1,
+     -1
+    ]
+   }
+  },
+  {
+   "grid": 32,
+   "offset": 0.5,
+   "steps": 4552,
+   "dt": 0.00010984182776801405,
+   "checks": {
+    "peak_flux": true,
+    "integrated": true,
+    "sign": true,
+    "reversal": true,
+    "temperature": true,
+    "crossing": true,
+    "profile": true,
+    "sensible": true,
+    "latent": true,
+    "energy": true,
+    "phase_bounds": true,
+    "phase_crossing": true,
+    "phase_mass": true,
+    "mass_reversal": true,
+    "E1": true,
+    "E2": true
+   },
+   "reversal_times": [
+    0.25001931569306013
+   ],
+   "reversal_error_s": 1.9315693060129036e-05,
+   "sign_transitions": [
+    "forward_to_backward"
+   ],
+   "crossings": [
+    2,
+    2
+   ],
+   "peak_flux_errors": [
+    0.005212811830288563,
+    0.008324552556166659,
+    0.021144929857363826
+   ],
+   "peak_net_error_near_turn": 0.00012774717549635106,
+   "interface_heat": [
+    1.0002365720368525,
+    0.9999450112293918
+   ],
+   "exact_interface_heat": [
+    0.9999999999999999,
+    1.0
+   ],
+   "signed_heat_error": [
+    0.000236572036852567,
+    -5.4988770608166426e-05,
+    0.00029156080746073343
+   ],
+   "wall_heat": [
+    0.44360961430140855,
+    1.3579526622865312
+   ],
+   "exact_wall_heat": [
+    0.4429470303101777,
+    1.3585420131499208
+   ],
+   "terminal_sensible": [
+    0.24430702348974684,
+    -0.5661743341865603
+   ],
+   "exact_terminal_sensible": [
+    0.2438810115353704,
+    -0.5667086962793448
+   ],
+   "sensible_error": [
+    0.0017468024742658167,
+    0.0009429219920090272
+   ],
+   "profile_error": [
+    0.0017468024742658167,
+    0.0009429219920090272
+   ],
+   "max_latent_error": 0.000293573367152522,
+   "terminal_latent": 0.00029156080746428614,
+   "motion_impulse": -4.385464115316877e-16,
+   "max_energy_residual": 6.661338147750939e-15,
+   "max_phase_residual": 5.10702591327572e-15,
+   "max_local_residual": 1.0391400196915757e-17,
+   "minimum_temperature": [
+    0.0,
+    -0.8174633889567932
+   ],
+   "maximum_temperature": [
+    1.5020621658370827,
+    0.0
+   ],
+   "snapshots": [
+    {
+     "time": 0.0,
+     "numerical_flux": [
+      2.8115712084984668,
+      1.1963563368978487,
+      1.615214871600618
+     ],
+     "reference_flux": [
+      2.8,
+      1.2,
+      1.5999999999999999
+     ],
+     "numerical_speed": 0.4038037179001545,
+     "numerical_position": 0.515625,
+     "reference_position": 0.515625
+    },
+    {
+     "time": 0.12499999999999999,
+     "numerical_flux": [
+      2.39993213239721,
+      1.599882448171376,
+      0.8000496842258338
+     ],
+     "reference_flux": [
+      2.4,
+      1.5999999999999999,
+      0.8
+     ],
+     "numerical_speed": 0.20001242105645844,
+     "numerical_position": 0.5531580836774609,
+     "reference_position": 0.553125
+    },
+    {
+     "time": 0.22495606326889278,
+     "numerical_flux": [
+      2.080224022873404,
+      1.9198150574065744,
+      0.16040896546682948
+     ],
+     "reference_flux": [
+      2.080140597539543,
+      1.919859402460457,
+      0.1602811950790859
+     ],
+     "numerical_speed": 0.04010224136670737,
+     "numerical_position": 0.5651680404263606,
+     "reference_position": 0.5651232409864066
+    },
+    {
+     "time": 0.24999999999999997,
+     "numerical_flux": [
+      2.000109494813495,
+      1.9999858723777144,
+      0.00012362243578079024
+     ],
+     "reference_flux": [
+      2.0,
+      2.0,
+      0.0
+     ],
+     "numerical_speed": 3.090560894519756e-05,
+     "numerical_position": 0.5656727857243511,
+     "reference_position": 0.565625
+    },
+    {
+     "time": 0.27504393673110716,
+     "numerical_flux": [
+      1.9200049092329694,
+      2.0801636502316394,
+      -0.16015874099867
+     ],
+     "reference_flux": [
+      1.9198594024604567,
+      2.080140597539543,
+      -0.16028119507908611
+     ],
+     "numerical_speed": -0.0400396852496675,
+     "numerical_position": 0.5651739964890737,
+     "reference_position": 0.5651232409864066
+    },
+    {
+     "time": 0.375,
+     "numerical_flux": [
+      1.6003208794137498,
+      2.4003038144622937,
+      -0.7999829350485439
+     ],
+     "reference_flux": [
+      1.5999999999999996,
+      2.4000000000000004,
+      -0.8000000000000007
+     ],
+     "numerical_speed": -0.19999573376213597,
+     "numerical_position": 0.5531869978577895,
+     "reference_position": 0.553125
+    },
+    {
+     "time": 0.499890158172232,
+     "numerical_flux": [
+      1.2008552168076452,
+      2.8007834404531304,
+      -1.5999282236454853
+     ],
+     "reference_flux": [
+      1.2003514938488573,
+      2.7996485061511427,
+      -1.5992970123022854
+     ],
+     "numerical_speed": -0.3999820559113713,
+     "numerical_position": 0.5157418249619617,
+     "reference_position": 0.5156689270789255
+    }
+   ],
+   "phase_diagnostics": {
+    "estimators": [
+     "half_height",
+     "local_logit",
+     "phase_mass"
+    ],
+    "initial": [
+     0.5156257685463009,
+     0.5156257417537748,
+     0.515625
+    ],
+    "final": [
+     0.5155278786201154,
+     0.5155313437688429,
+     0.5156978902018661
+    ],
+    "max_absolute_errors": [
+     0.00023064789527260654,
+     0.00012724303941558102,
+     7.33933417881305e-05
+    ],
+    "terminal_errors": [
+     -9.712137988460157e-05,
+     -9.365623115709099e-05,
+     7.289020186607154e-05
+    ],
+    "max_mass_closure": 4.597017211338539e-16,
+    "phase_range": [
+     3.8202726152612945e-05,
+     0.9999926463184252
+    ],
+    "actual_mass_motion_signs": [
+     1,
+     -1
+    ]
+   }
+  },
+  {
+   "grid": 64,
+   "offset": 0,
+   "steps": 18205,
+   "dt": 2.7464982147761604e-05,
+   "checks": {
+    "peak_flux": true,
+    "integrated": true,
+    "sign": true,
+    "reversal": true,
+    "temperature": true,
+    "crossing": true,
+    "profile": true,
+    "sensible": true,
+    "latent": true,
+    "energy": true,
+    "phase_bounds": true,
+    "phase_crossing": true,
+    "phase_mass": true,
+    "mass_reversal": true,
+    "E1": true,
+    "E2": true
+   },
+   "reversal_times": [
+    0.25000493297085313
+   ],
+   "reversal_error_s": 4.932970853133156e-06,
+   "sign_transitions": [
+    "forward_to_backward"
+   ],
+   "crossings": [
+    3,
+    3
+   ],
+   "peak_flux_errors": [
+    0.004132574463738191,
+    0.003036385918459376,
+    0.015214871600618185
+   ],
+   "peak_net_error_near_turn": 3.38027483446357e-05,
+   "interface_heat": [
+    1.0000593827889808,
+    0.9999832077453029
+   ],
+   "exact_interface_heat": [
+    0.9999999999999999,
+    1.0
+   ],
+   "signed_heat_error": [
+    5.9382788980877343e-05,
+    -1.6792254697084452e-05,
+    7.61750436779618e-05
+   ],
+   "wall_heat": [
+    0.47907923595275903,
+    1.3851374038014348
+   ],
+   "exact_wall_heat": [
+    0.4789172923294228,
+    1.385291066176021
+   ],
+   "terminal_sensible": [
+    0.23235705895210246,
+    -0.6074695767194686
+   ],
+   "exact_terminal_sensible": [
+    0.2322544981177524,
+    -0.6076064468393529
+   ],
+   "sensible_error": [
+    0.00044158815084845355,
+    0.00022526113835076827
+   ],
+   "profile_error": [
+    0.00044158815084845355,
+    0.00022526113835076827
+   ],
+   "max_latent_error": 7.617504368262473e-05,
+   "terminal_latent": 7.617504368262473e-05,
+   "motion_impulse": -1.1571597893375589e-15,
+   "max_energy_residual": 7.105427357601002e-15,
+   "max_phase_residual": 7.105427357601002e-15,
+   "max_local_residual": 5.203958669693608e-18,
+   "minimum_temperature": [
+    0.0,
+    -0.8723374385047636
+   ],
+   "maximum_temperature": [
+    1.4812877913891156,
+    0.0
+   ],
+   "snapshots": [
+    {
+     "time": 0.0,
+     "numerical_flux": [
+      2.8115712084984668,
+      1.1963563368978487,
+      1.615214871600618
+     ],
+     "reference_flux": [
+      2.8,
+      1.2,
+      1.5999999999999999
+     ],
+     "numerical_speed": 0.4038037179001545,
+     "numerical_position": 0.5,
+     "reference_position": 0.5
+    },
+    {
+     "time": 0.12499313375446305,
+     "numerical_flux": [
+      2.4000844914238555,
+      1.5999458370537651,
+      0.8001386543700904
+     ],
+     "reference_flux": [
+      2.400021971985718,
+      1.5999780280142817,
+      0.8000439439714362
+     ],
+     "numerical_speed": 0.2000346635925226,
+     "numerical_position": 0.5375071320382986,
+     "reference_position": 0.5374986267131764
+    },
+    {
+     "time": 0.22499313375446306,
+     "numerical_flux": [
+      2.080044143279205,
+      1.9199663937194207,
+      0.16007774955978427
+     ],
+     "reference_flux": [
+      2.080021971985718,
+      1.9199780280142817,
+      0.1600439439714363
+     ],
+     "numerical_speed": 0.040019437389946066,
+     "numerical_position": 0.549511001894225,
+     "reference_position": 0.5494997253124623
+    },
+    {
+     "time": 0.2499862675089261,
+     "numerical_flux": [
+      2.0000716738499817,
+      1.99995221370652,
+      0.00011946014346175815
+     ],
+     "reference_flux": [
+      2.0000439439714364,
+      1.9999560560285636,
+      8.788794287273305e-05
+     ],
+     "numerical_speed": 2.9865035865439538e-05,
+     "numerical_position": 0.5500120292938522,
+     "reference_position": 0.549999999849135
+    },
+    {
+     "time": 0.27500686624553694,
+     "numerical_flux": [
+      1.9200142378404923,
+      2.080027456914694,
+      -0.16001321907420163
+     ],
+     "reference_flux": [
+      1.9199780280142815,
+      2.080021971985718,
+      -0.1600439439714365
+     ],
+     "numerical_speed": -0.04000330476855041,
+     "numerical_position": 0.5495124986474234,
+     "reference_position": 0.5494997253124623
+    },
+    {
+     "time": 0.3750068662455369,
+     "numerical_flux": [
+      1.600107967407146,
+      2.4000771780995716,
+      -0.7999692106924257
+     ],
+     "reference_flux": [
+      1.5999780280142817,
+      2.4000219719857183,
+      -0.8000439439714366
+     ],
+     "numerical_speed": -0.19999230267310641,
+     "numerical_position": 0.5375142063386333,
+     "reference_position": 0.5374986267131764
+    },
+    {
+     "time": 0.4999725350178522,
+     "numerical_flux": [
+      1.2002674800940927,
+      2.8001036265208983,
+      -1.5998361464268056
+     ],
+     "reference_flux": [
+      1.2000878879428727,
+      2.799912112057127,
+      -1.5998242241142544
+     ],
+     "numerical_speed": -0.3999590366067014,
+     "numerical_position": 0.5000300286287209,
+     "reference_position": 0.5000109853893989
+    }
+   ],
+   "phase_diagnostics": {
+    "estimators": [
+     "half_height",
+     "local_logit",
+     "phase_mass"
+    ],
+    "initial": [
+     0.4999999999999999,
+     0.4999999999999999,
+     0.49999999999999994
+    ],
+    "final": [
+     0.49989179333032613,
+     0.4998897293718358,
+     0.5000190437609207
+    ],
+    "max_absolute_errors": [
+     0.00016138070677540473,
+     0.00011027062816421074,
+     1.9043760920656183e-05
+    ],
+    "terminal_errors": [
+     -0.00010820666967387149,
+     -0.00011027062816421074,
+     1.9043760920656183e-05
+    ],
+    "max_mass_closure": 4.961309141293668e-16,
+    "phase_range": [
+     7.723760373179917e-10,
+     0.9999999995524039
+    ],
+    "actual_mass_motion_signs": [
+     1,
+     -1
+    ]
+   }
+  },
+  {
+   "grid": 64,
+   "offset": 0.5,
+   "steps": 18205,
+   "dt": 2.7464982147761604e-05,
+   "checks": {
+    "peak_flux": true,
+    "integrated": true,
+    "sign": true,
+    "reversal": true,
+    "temperature": true,
+    "crossing": true,
+    "profile": true,
+    "sensible": true,
+    "latent": true,
+    "energy": true,
+    "phase_bounds": true,
+    "phase_crossing": true,
+    "phase_mass": true,
+    "mass_reversal": true,
+    "E1": true,
+    "E2": true
+   },
+   "reversal_times": [
+    0.25000460337013236
+   ],
+   "reversal_error_s": 4.603370132361118e-06,
+   "sign_transitions": [
+    "forward_to_backward"
+   ],
+   "crossings": [
+    3,
+    3
+   ],
+   "peak_flux_errors": [
+    0.003469990531273336,
+    0.004372743081122767,
+    0.010955756393364213
+   ],
+   "peak_net_error_near_turn": 2.970929983625581e-05,
+   "interface_heat": [
+    1.0000592382899973,
+    0.9999849117007266
+   ],
+   "exact_interface_heat": [
+    0.9999999999999999,
+    1.0
+   ],
+   "signed_heat_error": [
+    5.923828999743197e-05,
+    -1.5088299273435801e-05,
+    7.432658927086777e-05
+   ],
+   "wall_heat": [
+    0.4612526721157429,
+    1.3716153858286515
+   ],
+   "exact_wall_heat": [
+    0.46108892569428467,
+    1.3717660205989457
+   ],
+   "terminal_sensible": [
+    0.23816788371790065,
+    -0.5868050461336141
+   ],
+   "exact_terminal_sensible": [
+    0.2380633755864422,
+    -0.5869405926046295
+   ],
+   "sensible_error": [
+    0.00043899289926893083,
+    0.00023093729199056344
+   ],
+   "profile_error": [
+    0.00043899289926893083,
+    0.00023093729199056344
+   ],
+   "max_latent_error": 7.472600361513315e-05,
+   "terminal_latent": 7.432658927175595e-05,
+   "motion_impulse": 2.608802824854346e-15,
+   "max_energy_residual": 7.549516567451064e-15,
+   "max_phase_residual": 7.216449660063518e-15,
+   "max_local_residual": 5.2035351532199806e-18,
+   "minimum_temperature": [
+    0.0,
+    -0.8539346628964276
+   ],
+   "maximum_temperature": [
+    1.502301313361056,
+    0.0
+   ],
+   "snapshots": [
+    {
+     "time": 0.0,
+     "numerical_flux": [
+      2.8058096828711436,
+      1.1981515977995405,
+      1.6076580850716031
+     ],
+     "reference_flux": [
+      2.8,
+      1.2,
+      1.5999999999999999
+     ],
+     "numerical_speed": 0.4019145212679008,
+     "numerical_position": 0.5078125,
+     "reference_position": 0.5078125
+    },
+    {
+     "time": 0.12499313375446305,
+     "numerical_flux": [
+      2.4000340737507146,
+      1.5999548714640226,
+      0.800079202286692
+     ],
+     "reference_flux": [
+      2.400021971985718,
+      1.5999780280142817,
+      0.8000439439714362
+     ],
+     "numerical_speed": 0.200019800571673,
+     "numerical_position": 0.5453192918394008,
+     "reference_position": 0.5453111267131764
+    },
+    {
+     "time": 0.22499313375446306,
+     "numerical_flux": [
+      2.080036761396322,
+      1.9199651134155118,
+      0.16007164798081042
+     ],
+     "reference_flux": [
+      2.080021971985718,
+      1.9199780280142817,
+      0.1600439439714363
+     ],
+     "numerical_speed": 0.040017911995202604,
+     "numerical_position": 0.5573235040376967,
+     "reference_position": 0.5573122253124623
+    },
+    {
+     "time": 0.2499862675089261,
+     "numerical_flux": [
+      2.0000697112750063,
+      1.9999523624220379,
+      0.00011734885296843522
+     ],
+     "reference_flux": [
+      2.0000439439714364,
+      1.9999560560285636,
+      8.788794287273305e-05
+     ],
+     "numerical_speed": 2.9337213242108806e-05,
+     "numerical_position": 0.5578245072844941,
+     "reference_position": 0.557812499849135
+    },
+    {
+     "time": 0.27500686624553694,
+     "numerical_flux": [
+      1.9200140964615118,
+      2.0800285747661054,
+      -0.1600144783045936
+     ],
+     "reference_flux": [
+      1.9199780280142815,
+      2.080021971985718,
+      -0.1600439439714365
+     ],
+     "numerical_speed": -0.0400036195761484,
+     "numerical_position": 0.5573249678243266,
+     "reference_position": 0.5573122253124623
+    },
+    {
+     "time": 0.3750068662455369,
+     "numerical_flux": [
+      1.6000629892581657,
+      2.400091902289803,
+      -0.8000289130316374
+     ],
+     "reference_flux": [
+      1.5999780280142817,
+      2.4000219719857183,
+      -0.8000439439714366
+     ],
+     "numerical_speed": -0.20000722825790934,
+     "numerical_position": 0.5453268459336558,
+     "reference_position": 0.5453111267131764
+    },
+    {
+     "time": 0.4999725350178522,
+     "numerical_flux": [
+      1.200212293647123,
+      2.800210143125662,
+      -1.599997849478539
+     ],
+     "reference_flux": [
+      1.2000878879428727,
+      2.799912112057127,
+      -1.5998242241142544
+     ],
+     "numerical_speed": -0.39999946236963474,
+     "numerical_position": 0.5078420676254112,
+     "reference_position": 0.5078234853893989
+    }
+   ],
+   "phase_diagnostics": {
+    "estimators": [
+     "half_height",
+     "local_logit",
+     "phase_mass"
+    ],
+    "initial": [
+     0.5078125000089568,
+     0.5078125000086445,
+     0.5078125
+    ],
+    "final": [
+     0.5076894695736341,
+     0.5076938584911848,
+     0.5078310816473179
+    ],
+    "max_absolute_errors": [
+     0.00014780947353987273,
+     0.00011879356122468376,
+     1.8681500903783288e-05
+    ],
+    "terminal_errors": [
+     -0.00012303042636585548,
+     -0.0001186415088152426,
+     1.8581647317938987e-05
+    ],
+    "max_mass_closure": 8.396061623727746e-16,
+    "phase_range": [
+     1.0779375945759672e-09,
+     0.9999999996325716
+    ],
+    "actual_mass_motion_signs": [
+     1,
+     -1
+    ]
+   }
+  },
+  {
+   "grid": 128,
+   "offset": 0,
+   "steps": 72818,
+   "dt": 6.86643412343102e-06,
+   "checks": {
+    "peak_flux": true,
+    "integrated": true,
+    "sign": true,
+    "reversal": true,
+    "temperature": true,
+    "crossing": true,
+    "profile": true,
+    "sensible": true,
+    "latent": true,
+    "energy": true,
+    "phase_bounds": true,
+    "phase_crossing": true,
+    "phase_mass": true,
+    "mass_reversal": true,
+    "E1": true,
+    "E2": true
+   },
+   "reversal_times": [
+    0.25000124018791486
+   ],
+   "reversal_error_s": 1.2401879148637995e-06,
+   "sign_transitions": [
+    "forward_to_backward"
+   ],
+   "crossings": [
+    6,
+    6
+   ],
+   "peak_flux_errors": [
+    0.0020748867396942166,
+    0.0015403351670495447,
+    0.00765808507160326
+   ],
+   "peak_net_error_near_turn": 8.970023982035613e-06,
+   "interface_heat": [
+    1.0000148319425473,
+    0.9999958359312352
+   ],
+   "exact_interface_heat": [
+    0.9999999999999999,
+    1.0
+   ],
+   "signed_heat_error": [
+    1.4831942547366417e-05,
+    -4.164068764800355e-06,
+    1.8996011312166772e-05
+   ],
+   "wall_heat": [
+    0.4789577738258198,
+    1.3852526752340597
+   ],
+   "exact_wall_heat": [
+    0.4789172923294228,
+    1.385291066176021
+   ],
+   "terminal_sensible": [
+    0.23228014767159982,
+    -0.6075722199661564
+   ],
+   "exact_terminal_sensible": [
+    0.2322544981177524,
+    -0.6076064468393529
+   ],
+   "sensible_error": [
+    0.00011043727486583762,
+    5.633066168812372e-05
+   ],
+   "profile_error": [
+    0.00011043727486583762,
+    5.633066168812372e-05
+   ],
+   "max_latent_error": 1.899601121957417e-05,
+   "terminal_latent": 1.899601121957417e-05,
+   "motion_impulse": -9.192709288238299e-14,
+   "max_energy_residual": 9.681144774731365e-14,
+   "max_phase_residual": 8.493206138382448e-15,
+   "max_local_residual": 2.602058744185609e-18,
+   "minimum_temperature": [
+    0.0,
+    -0.8817057596978172
+   ],
+   "maximum_temperature": [
+    1.4918853094081295,
+    0.0
+   ],
+   "snapshots": [
+    {
+     "time": 0.0,
+     "numerical_flux": [
+      2.8058096828711436,
+      1.1981515977995405,
+      1.6076580850716031
+     ],
+     "reference_flux": [
+      2.8,
+      1.2,
+      1.5999999999999999
+     ],
+     "numerical_speed": 0.4019145212679008,
+     "numerical_position": 0.5,
+     "reference_position": 0.5
+    },
+    {
+     "time": 0.12499656678293829,
+     "numerical_flux": [
+      2.400012181473343,
+      1.5999836485166234,
+      0.8000285329567194
+     ],
+     "reference_flux": [
+      2.400010986294597,
+      1.5999890137054025,
+      0.8000219725891946
+     ],
+     "numerical_speed": 0.20000713323917985,
+     "numerical_position": 0.5375013585527791,
+     "reference_position": 0.5374993133471581
+    },
+    {
+     "time": 0.22499931335658765,
+     "numerical_flux": [
+      2.080008050919589,
+      1.9199946860701242,
+      0.1600133648494646
+     ],
+     "reference_flux": [
+      2.0800021972589193,
+      1.9199978027410805,
+      0.16000439451783888
+     ],
+     "numerical_speed": 0.04000334121236615,
+     "numerical_position": 0.5495027926870188,
+     "reference_position": 0.5494999725338863
+    },
+    {
+     "time": 0.25,
+     "numerical_flux": [
+      2.0000069251195476,
+      1.999998987879129,
+      7.937240418476321e-06
+     ],
+     "reference_flux": [
+      1.9999999999999998,
+      2.0,
+      -2.220446049250313e-16
+     ],
+     "numerical_speed": 1.9843101046190803e-06,
+     "numerical_position": 0.55000301012281,
+     "reference_position": 0.55
+    },
+    {
+     "time": 0.2750006866434123,
+     "numerical_flux": [
+      1.9200067356502186,
+      2.08000357625137,
+      -0.15999684060115116
+     ],
+     "reference_flux": [
+      1.9199978027410802,
+      2.0800021972589193,
+      -0.1600043945178391
+     ],
+     "numerical_speed": -0.03999921015028779,
+     "numerical_position": 0.5495031680326505,
+     "reference_position": 0.5494999725338863
+    },
+    {
+     "time": 0.3750034332170617,
+     "numerical_flux": [
+      1.6000094552586182,
+      2.4000295959073523,
+      -0.8000201406487342
+     ],
+     "reference_flux": [
+      1.5999890137054023,
+      2.4000109862945975,
+      -0.8000219725891953
+     ],
+     "numerical_speed": -0.20000503516218354,
+     "numerical_position": 0.5375032342017239,
+     "reference_position": 0.5374993133471581
+    },
+    {
+     "time": 0.49999313356587655,
+     "numerical_flux": [
+      1.2000673887780764,
+      2.8000268464106917,
+      -1.5999594576326153
+     ],
+     "reference_flux": [
+      1.2000219725891947,
+      2.799978027410805,
+      -1.5999560548216103
+     ],
+     "numerical_speed": -0.3999898644081538,
+     "numerical_position": 0.5000074955068587,
+     "reference_position": 0.500002746535931
+    }
+   ],
+   "phase_diagnostics": {
+    "estimators": [
+     "half_height",
+     "local_logit",
+     "phase_mass"
+    ],
+    "initial": [
+     0.5,
+     0.5,
+     0.49999999999999994
+    ],
+    "final": [
+     0.49992009812297655,
+     0.4999185587422821,
+     0.5000047490028049
+    ],
+    "max_absolute_errors": [
+     0.00010934764994463553,
+     8.34682326946723e-05,
+     4.749002804893543e-06
+    ],
+    "terminal_errors": [
+     -7.99018770234472e-05,
+     -8.144125771791799e-05,
+     4.749002804893543e-06
+    ],
+    "max_mass_closure": 2.3703261575747092e-14,
+    "phase_range": [
+     4.196428661319313e-19,
+     1.0
+    ],
+    "actual_mass_motion_signs": [
+     1,
+     -1
+    ]
+   }
+  },
+  {
+   "grid": 128,
+   "offset": 0.5,
+   "steps": 72818,
+   "dt": 6.86643412343102e-06,
+   "checks": {
+    "peak_flux": true,
+    "integrated": true,
+    "sign": true,
+    "reversal": true,
+    "temperature": true,
+    "crossing": true,
+    "profile": true,
+    "sensible": true,
+    "latent": true,
+    "energy": true,
+    "phase_bounds": true,
+    "phase_crossing": true,
+    "phase_mass": true,
+    "mass_reversal": true,
+    "E1": true,
+    "E2": true
+   },
+   "reversal_times": [
+    0.2500012171316091
+   ],
+   "reversal_error_s": 1.2171316091103002e-06,
+   "sign_transitions": [
+    "forward_to_backward"
+   ],
+   "crossings": [
+    6,
+    6
+   ],
+   "peak_flux_errors": [
+    0.0019157204994869849,
+    0.0022390149909208294,
+    0.005572628919677358
+   ],
+   "peak_net_error_near_turn": 7.79043431076154e-06,
+   "interface_heat": [
+    1.0000147925077305,
+    0.9999960670410563
+   ],
+   "exact_interface_heat": [
+    0.9999999999999999,
+    1.0
+   ],
+   "signed_heat_error": [
+    1.4792507730621018e-05,
+    -3.932958943742015e-06,
+    1.8725466674363034e-05
+   ],
+   "wall_heat": [
+    0.4700830498493567,
+    1.3784526535387691
+   ],
+   "exact_wall_heat": [
+    0.4700423701261467,
+    1.378490665087802
+   ],
+   "terminal_sensible": [
+    0.23518353904925102,
+    -0.5971848706561569
+   ],
+   "exact_terminal_sensible": [
+    0.23515765183376797,
+    -0.5972189492462602
+   ],
+   "sensible_error": [
+    0.00011008451258627075,
+    5.706213800865265e-05
+   ],
+   "profile_error": [
+    0.00011008451258627075,
+    5.706213800865265e-05
+   ],
+   "max_latent_error": 1.879189845688245e-05,
+   "terminal_latent": 1.8725466585323147e-05,
+   "motion_impulse": -8.032833920341749e-14,
+   "max_energy_residual": 1.09051656593806e-13,
+   "max_phase_residual": 1.587618925213974e-14,
+   "max_local_residual": 2.6020322744060072e-18,
+   "minimum_temperature": [
+    0.0,
+    -0.8724206468223837
+   ],
+   "maximum_temperature": [
+    1.5023617634563018,
+    0.0
+   ],
+   "snapshots": [
+    {
+     "time": 0.0,
+     "numerical_flux": [
+      2.802910780706368,
+      1.1990691511424725,
+      1.6038416295638953
+     ],
+     "reference_flux": [
+      2.8,
+      1.2,
+      1.5999999999999999
+     ],
+     "numerical_speed": 0.4009604073909738,
+     "numerical_position": 0.50390625,
+     "reference_position": 0.50390625
+    },
+    {
+     "time": 0.12499656678293829,
+     "numerical_flux": [
+      2.40002475651198,
+      1.5999808421450472,
+      0.8000439143669327
+     ],
+     "reference_flux": [
+      2.400010986294597,
+      1.5999890137054025,
+      0.8000219725891946
+     ],
+     "numerical_speed": 0.20001097859173317,
+     "numerical_position": 0.5414076310770527,
+     "reference_position": 0.5414055633471581
+    },
+    {
+     "time": 0.22499931335658765,
+     "numerical_flux": [
+      2.080006860251608,
+      1.9199948535613955,
+      0.16001200669021265
+     ],
+     "reference_flux": [
+      2.0800021972589193,
+      1.9199978027410805,
+      0.16000439451783888
+     ],
+     "numerical_speed": 0.04000300167255316,
+     "numerical_position": 0.5534090291851548,
+     "reference_position": 0.5534062225338863
+    },
+    {
+     "time": 0.25,
+     "numerical_flux": [
+      2.000006802912953,
+      1.9999990132713727,
+      7.789641580213669e-06
+     ],
+     "reference_flux": [
+      1.9999999999999998,
+      2.0,
+      -2.220446049250313e-16
+     ],
+     "numerical_speed": 1.947410395053417e-06,
+     "numerical_position": 0.5539092423474264,
+     "reference_position": 0.55390625
+    },
+    {
+     "time": 0.2750006866434123,
+     "numerical_flux": [
+      1.9200069263702295,
+      2.0800036011891803,
+      -0.15999667481895075
+     ],
+     "reference_flux": [
+      1.9199978027410802,
+      2.0800021972589193,
+      -0.1600043945178391
+     ],
+     "numerical_speed": -0.039999168704737686,
+     "numerical_position": 0.5534094007931498,
+     "reference_position": 0.5534062225338863
+    },
+    {
+     "time": 0.3750034332170617,
+     "numerical_flux": [
+      1.6000182841601536,
+      2.4000257984642057,
+      -0.8000075143040521
+     ],
+     "reference_flux": [
+      1.5999890137054023,
+      2.4000109862945975,
+      -0.8000219725891953
+     ],
+     "numerical_speed": -0.20000187857601304,
+     "numerical_position": 0.5414094727238313,
+     "reference_position": 0.5414055633471581
+    },
+    {
+     "time": 0.49999313356587655,
+     "numerical_flux": [
+      1.2000528194865296,
+      2.8000557264758923,
+      -1.6000029069893626
+     ],
+     "reference_flux": [
+      1.2000219725891947,
+      2.799978027410805,
+      -1.5999560548216103
+     ],
+     "numerical_speed": -0.40000072674734066,
+     "numerical_position": 0.5039136779452857,
+     "reference_position": 0.503908996535931
+    }
+   ],
+   "phase_diagnostics": {
+    "estimators": [
+     "half_height",
+     "local_logit",
+     "phase_mass"
+    ],
+    "initial": [
+     0.50390625,
+     0.50390625,
+     0.50390625
+    ],
+    "final": [
+     0.503816912161015,
+     0.5038201004476427,
+     0.5039109313666463
+    ],
+    "max_absolute_errors": [
+     0.0001063157549475724,
+     8.637189976434811e-05,
+     4.6979746142206125e-06
+    ],
+    "terminal_errors": [
+     -8.933783898501524e-05,
+     -8.614955235730637e-05,
+     4.681366646330787e-06
+    ],
+    "max_mass_closure": 2.7547408798511697e-14,
+    "phase_range": [
+     5.856587980724675e-19,
+     1.0
+    ],
+    "actual_mass_motion_signs": [
+     1,
+     -1
+    ]
+   }
+  }
+ ],
+ "stage_B_provenance": {
+  "commit": "6709c7fd79bf1bf97feacef9616b56830e832141",
+  "branch": "research/heat-flux-closure",
+  "dirty": false,
+  "python": "3.12.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "pilot_B": {
+  "cpu_seconds": 0.03498899999999999,
+  "projection_cpu_seconds": 50.161105124999985,
+  "cap_cpu_seconds": 174.055015
+ },
+ "stage_B_pass": true,
+ "stage_B_cpu": 31.397952,
+ "final_regression": {
+  "passed": 108,
+  "strict_xfailed": 3,
+  "wall_seconds": 70.89,
+  "cpu_seconds": 69.33,
+  "xfail_cases": [
+   "tests/test_heat_flux_closure.py::test_legacy_stefan_rate_matches_analytical_rate - Legacy closure still localizes the jump twice",
+   "tests/test_heat_flux_closure.py::test_legacy_source_closes_constant_property_energy_budget - Legacy energy input drops the phase-change term from Eq. (11)",
+   "tests/test_mirrored_stefan_2d.py::test_repeated_crossings_preserve_temperature_bounds - The M2 thermal stencil cools newly activated vapour below saturation"
+  ]
+ },
+ "selected_coupled_replays": {
+  "cases": {
+   "m11_advancing": {
+    "grid": 32,
+    "offset": 0.5,
+    "terminal_differences": {
+     "e1_m": 0.0,
+     "e2_m": 0.0,
+     "latent_energy": 0.0,
+     "max_global_residual": 0.0
+    },
+    "passed": true
+   },
+   "m12_advancing": {
+    "grid": 32,
+    "offset": 0.5,
+    "terminal_differences": {
+     "e1_m": 0.0,
+     "e2_m": 0.0,
+     "latent_energy": 0.0,
+     "physical_energy_residual": 0.0
+    },
+    "passed": true
+   },
+   "m12_receding": {
+    "grid": 32,
+    "offset": 0.5,
+    "terminal_differences": {
+     "e1_m": 0.0,
+     "e2_m": 0.0,
+     "latent_energy": 0.0,
+     "physical_energy_residual": 0.0
+    },
+    "passed": true
+   }
+  },
+  "cpu_seconds": 1.129419
+ },
+ "selected_coupled_replay_cpu_charge": 2.26,
+ "total_cpu_seconds": 263.020437,
+ "decision": {
+  "recommendation": "GO",
+  "failed_criteria": [],
+  "unexecuted_stages": [],
+  "next_scope": "Matched-density planar repeated reversal and turn-alignment robustness"
+ }
+}

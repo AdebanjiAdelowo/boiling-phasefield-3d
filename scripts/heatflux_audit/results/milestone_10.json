@@ -1,0 +1,3389 @@
+{
+ "provenance": {
+  "commit": "521a622e3ff62de73f543fa4d2d4ef52008a21ad",
+  "branch": "research/heat-flux-closure",
+  "dirty": false,
+  "python": "3.12.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "moving_cases": [
+  {
+   "cells": 16,
+   "offset": 0,
+   "speed": 0.2,
+   "steps": 1334,
+   "dt": 0.00046851574212893553,
+   "crossings": [
+    2,
+    0
+   ],
+   "position": 0.625,
+   "position_range": [
+    0.5,
+    0.625
+   ],
+   "cumulative_heat": [
+    1.095606250812839,
+    0.32891876966661504,
+    0.8752257807949441,
+    0.3749616812223369
+   ],
+   "cumulative_motion_mismatch": -0.00026409957260706583,
+   "max_local_residual": 6.928729508540177e-18,
+   "max_phase_step_residual": 2.8514517136368767e-17,
+   "max_cumulative_residual": 2.3068027522887835e-15,
+   "max_temperature_to_boundary_ratio": 0.9434924292410571,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.008385678172292188,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    0.00036124927191050205,
+    -6.131004426090936e-05
+   ],
+   "relative_integrated_flux_error": [
+    0.0002580351942217872,
+    -0.0001021834071015526
+   ],
+   "terminal_relative_inventory_error": 0.0008827234963747665,
+   "terminal_absolute_inventory_error": 0.0005794358243060966,
+   "analytical_boundary_heat": [
+    1.0958965242325036,
+    0.3288937068345787
+   ],
+   "boundary_heat_error": [
+    -0.0002902734196645884,
+    2.5062832036348848e-05
+   ],
+   "analytical_energy_residual": 4.440892098500626e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.125,
+   "speed": 0.2,
+   "steps": 1334,
+   "dt": 0.00046851574212893553,
+   "crossings": [
+    2,
+    0
+   ],
+   "position": 0.6328125,
+   "position_range": [
+    0.5078125,
+    0.6328125
+   ],
+   "cumulative_heat": [
+    1.0990329704393185,
+    0.3296896020994781,
+    0.8752392724355348,
+    0.3749646352772013
+   ],
+   "cumulative_motion_mismatch": -0.00027463715833178865,
+   "max_local_residual": 6.928729508540177e-18,
+   "max_phase_step_residual": 3.2498960120252995e-17,
+   "max_cumulative_residual": 1.4988010832439613e-15,
+   "max_temperature_to_boundary_ratio": 0.9441068430272501,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.009441290502414601,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    0.00038283589685583763,
+    -5.658355647786273e-05
+   ],
+   "relative_integrated_flux_error": [
+    0.00027345421203975713,
+    -9.430592746317856e-05
+   ],
+   "terminal_relative_inventory_error": 0.0008846749650028813,
+   "terminal_absolute_inventory_error": 0.0005923708251839048,
+   "analytical_boundary_heat": [
+    1.0993265575063529,
+    0.32966545549966064
+   ],
+   "boundary_heat_error": [
+    -0.0002935870670344176,
+    2.4146599817476133e-05
+   ],
+   "analytical_energy_residual": 1.1102230246251565e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.5,
+   "speed": 0.2,
+   "steps": 1334,
+   "dt": 0.00046851574212893553,
+   "crossings": [
+    2,
+    0
+   ],
+   "position": 0.65625,
+   "position_range": [
+    0.53125,
+    0.65625
+   ],
+   "cumulative_heat": [
+    1.1093709485742753,
+    0.3320134687212073,
+    0.8753007481679534,
+    0.37496857452558563
+   ],
+   "cumulative_motion_mismatch": -0.0003321736423672335,
+   "max_local_residual": 6.928729508540177e-18,
+   "max_phase_step_residual": 2.9680034471790684e-17,
+   "max_cumulative_residual": 1.942890293094024e-15,
+   "max_temperature_to_boundary_ratio": 0.9458617143507128,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.009077120807887362,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    0.00048119706872551404,
+    -5.0280759062992786e-05
+   ],
+   "relative_integrated_flux_error": [
+    0.00034371219194679573,
+    -8.380126510498798e-05
+   ],
+   "terminal_relative_inventory_error": 0.0009346940222700399,
+   "terminal_absolute_inventory_error": 0.0006643153997977681,
+   "analytical_boundary_heat": [
+    1.109681205556112,
+    0.3319915839456144
+   ],
+   "boundary_heat_error": [
+    -0.0003102569818367318,
+    2.1884775592895256e-05
+   ],
+   "analytical_energy_residual": 1.1102230246251565e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.875,
+   "speed": 0.2,
+   "steps": 1334,
+   "dt": 0.00046851574212893553,
+   "crossings": [
+    2,
+    0
+   ],
+   "position": 0.6796875,
+   "position_range": [
+    0.5546875,
+    0.6796875
+   ],
+   "cumulative_heat": [
+    1.119812021385105,
+    0.3343553625066144,
+    0.875241697388089,
+    0.37496304844394873
+   ],
+   "cumulative_motion_mismatch": -0.0002786489441396745,
+   "max_local_residual": 1.3857459017080354e-17,
+   "max_phase_step_residual": 3.38000027272356e-17,
+   "max_cumulative_residual": 2.4424906541753444e-15,
+   "max_temperature_to_boundary_ratio": 0.9474922319384096,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.0073317180656222725,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    0.0003867158209425181,
+    -5.912248968198419e-05
+   ],
+   "relative_integrated_flux_error": [
+    0.0002762255863874178,
+    -9.8537482803381e-05
+   ],
+   "terminal_relative_inventory_error": 0.0008235941187122792,
+   "terminal_absolute_inventory_error": 0.0006212493432335909,
+   "analytical_boundary_heat": [
+    1.1201333848949153,
+    0.33433412561733034
+   ],
+   "boundary_heat_error": [
+    -0.0003213635098102685,
+    2.123688928407086e-05
+   ],
+   "analytical_energy_residual": 3.3306690738754696e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 32,
+   "offset": 0,
+   "speed": 0.2,
+   "steps": 5334,
+   "dt": 0.00011717285339332584,
+   "crossings": [
+    4,
+    0
+   ],
+   "position": 0.625,
+   "position_range": [
+    0.5,
+    0.625
+   ],
+   "cumulative_heat": [
+    1.0958235421012326,
+    0.32890001434622784,
+    0.8750563641539587,
+    0.3749905918399326
+   ],
+   "cumulative_motion_mismatch": -6.577231402702774e-05,
+   "max_local_residual": 3.4681764025327327e-18,
+   "max_phase_step_residual": 2.0647275122270825e-17,
+   "max_cumulative_residual": 4.7232183442158515e-15,
+   "max_temperature_to_boundary_ratio": 0.971745285535528,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.004179720120035313,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    9.018264633398054e-05,
+    -1.50530561078277e-05
+   ],
+   "relative_integrated_flux_error": [
+    6.441617595281153e-05,
+    -2.50884268463795e-05
+   ],
+   "terminal_relative_inventory_error": 0.00022099012945619843,
+   "terminal_absolute_inventory_error": 0.00014506195694444153,
+   "analytical_boundary_heat": [
+    1.0958965242325036,
+    0.3288937068345787
+   ],
+   "boundary_heat_error": [
+    -7.29821312710488e-05,
+    6.3075116491506655e-06
+   ],
+   "analytical_energy_residual": 4.440892098500626e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.125,
+   "speed": 0.2,
+   "steps": 5334,
+   "dt": 0.00011717285339332584,
+   "crossings": [
+    4,
+    0
+   ],
+   "position": 0.62890625,
+   "position_range": [
+    0.50390625,
+    0.62890625
+   ],
+   "cumulative_heat": [
+    1.0975367682821737,
+    0.3292855665273992,
+    0.8750581502692736,
+    0.3749909681719388
+   ],
+   "cumulative_motion_mismatch": -6.718209733263739e-05,
+   "max_local_residual": 3.4681764025327327e-18,
+   "max_phase_step_residual": 2.440810140807992e-17,
+   "max_cumulative_residual": 2.4424906541753444e-15,
+   "max_temperature_to_boundary_ratio": 0.9718997574453477,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.004704025949600732,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    9.304043083790958e-05,
+    -1.4450924897935202e-05
+   ],
+   "relative_integrated_flux_error": [
+    6.645745059837996e-05,
+    -2.408487482992901e-05
+   ],
+   "terminal_relative_inventory_error": 0.0002214670463446715,
+   "terminal_absolute_inventory_error": 0.00014682628660797137,
+   "analytical_boundary_heat": [
+    1.0976102010129534,
+    0.32927935506890377
+   ],
+   "boundary_heat_error": [
+    -7.343273077964341e-05,
+    6.211458495442024e-06
+   ],
+   "analytical_energy_residual": 0.0,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.5,
+   "speed": 0.2,
+   "steps": 5334,
+   "dt": 0.00011717285339332584,
+   "crossings": [
+    4,
+    0
+   ],
+   "position": 0.640625,
+   "position_range": [
+    0.515625,
+    0.640625
+   ],
+   "cumulative_heat": [
+    1.1026922031213529,
+    0.33044496061441975,
+    0.8750665633690634,
+    0.3749914818741059
+   ],
+   "cumulative_motion_mismatch": -7.508149495608008e-05,
+   "max_local_residual": 3.4681764025327327e-18,
+   "max_phase_step_residual": 2.4184484710004783e-17,
+   "max_cumulative_residual": 4.482173096218012e-15,
+   "max_temperature_to_boundary_ratio": 0.9723518324434648,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.004557394187586716,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    0.00010650139050150109,
+    -1.3629001430537357e-05
+   ],
+   "relative_integrated_flux_error": [
+    7.607242178675477e-05,
+    -2.2715002384228928e-05
+   ],
+   "terminal_relative_inventory_error": 0.00022861278839656895,
+   "terminal_absolute_inventory_error": 0.00015615031587334178,
+   "analytical_boundary_heat": [
+    1.102767326399852,
+    0.33043901507200435
+   ],
+   "boundary_heat_error": [
+    -7.512327849923395e-05,
+    5.9455424153975756e-06
+   ],
+   "analytical_energy_residual": 1.1102230246251565e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.875,
+   "speed": 0.2,
+   "steps": 5334,
+   "dt": 0.00011717285339332584,
+   "crossings": [
+    4,
+    0
+   ],
+   "position": 0.65234375,
+   "position_range": [
+    0.52734375,
+    0.65234375
+   ],
+   "cumulative_heat": [
+    1.1078720114720466,
+    0.3316085721534778,
+    0.8750582407213343,
+    0.37499074304577434
+   ],
+   "cumulative_motion_mismatch": -6.749767556065987e-05,
+   "max_local_residual": 6.910094783700582e-18,
+   "max_phase_step_residual": 2.5776906650842868e-17,
+   "max_cumulative_residual": 3.164135620181696e-15,
+   "max_temperature_to_boundary_ratio": 0.972787515378598,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.003655824256012963,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    9.31851541350337e-05,
+    -1.4811126761049564e-05
+   ],
+   "relative_integrated_flux_error": [
+    6.656082438207176e-05,
+    -2.468521126841594e-05
+   ],
+   "terminal_relative_inventory_error": 0.00021313166536298026,
+   "terminal_absolute_inventory_error": 0.00014998173580884288,
+   "analytical_boundary_heat": [
+    1.1079486825585052,
+    0.3316027591796869
+   ],
+   "boundary_heat_error": [
+    -7.667108645859066e-05,
+    5.812973790875198e-06
+   ],
+   "analytical_energy_residual": 0.0,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 64,
+   "offset": 0,
+   "speed": 0.2,
+   "steps": 21334,
+   "dt": 2.9295959501265587e-05,
+   "crossings": [
+    8,
+    0
+   ],
+   "position": 0.625,
+   "position_range": [
+    0.5,
+    0.625
+   ],
+   "cumulative_heat": [
+    1.0958782505692388,
+    0.3288952858292453,
+    0.8750140524710734,
+    0.3749976707487996
+   ],
+   "cumulative_motion_mismatch": -1.6381722270790856e-05,
+   "max_local_residual": 1.734564657299197e-18,
+   "max_phase_step_residual": 1.601739303257882e-17,
+   "max_cumulative_residual": 6.772360450213455e-15,
+   "max_temperature_to_boundary_ratio": 0.9858725124269254,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.002086592614901406,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    2.248395371751144e-05,
+    -3.726801920622691e-06
+   ],
+   "relative_integrated_flux_error": [
+    1.60599669410796e-05,
+    -6.2113365344451665e-06
+   ],
+   "terminal_relative_inventory_error": 5.520014027205828e-05,
+   "terminal_absolute_inventory_error": 3.6234380201399775e-05,
+   "analytical_boundary_heat": [
+    1.0958965242325036,
+    0.3288937068345787
+   ],
+   "boundary_heat_error": [
+    -1.827366326478952e-05,
+    1.578994666628919e-06
+   ],
+   "analytical_energy_residual": 3.3306690738754696e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.125,
+   "speed": 0.2,
+   "steps": 21334,
+   "dt": 2.9295959501265587e-05,
+   "crossings": [
+    8,
+    0
+   ],
+   "position": 0.626953125,
+   "position_range": [
+    0.501953125,
+    0.626953125
+   ],
+   "cumulative_heat": [
+    1.0967346921841419,
+    0.32908804371069544,
+    0.8750142861523417,
+    0.3749977171452646
+   ],
+   "cumulative_motion_mismatch": -1.6569007074249183e-05,
+   "max_local_residual": 1.734564657299197e-18,
+   "max_phase_step_residual": 1.6822074332470405e-17,
+   "max_cumulative_residual": 5.88418203051333e-15,
+   "max_temperature_to_boundary_ratio": 0.9859112499362891,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.002347875673392563,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    2.285784374667088e-05,
+    -3.6525675766174714e-06
+   ],
+   "relative_integrated_flux_error": [
+    1.632703124762206e-05,
+    -6.087612627769801e-06
+   ],
+   "terminal_relative_inventory_error": 5.528990076263134e-05,
+   "terminal_absolute_inventory_error": 3.647399357530452e-05,
+   "analytical_boundary_heat": [
+    1.0967530279202493,
+    0.32908647446030226
+   ],
+   "boundary_heat_error": [
+    -1.833573610743322e-05,
+    1.5692503931852286e-06
+   ],
+   "analytical_energy_residual": 1.1102230246251565e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.5,
+   "speed": 0.2,
+   "steps": 21334,
+   "dt": 2.9295959501265587e-05,
+   "crossings": [
+    8,
+    0
+   ],
+   "position": 0.6328125,
+   "position_range": [
+    0.5078125,
+    0.6328125
+   ],
+   "cumulative_heat": [
+    1.0993080201081606,
+    0.32966699414838496,
+    0.875015403759479,
+    0.3749977809583751
+   ],
+   "cumulative_motion_mismatch": -1.7622801103708945e-05,
+   "max_local_residual": 1.734564657299197e-18,
+   "max_phase_step_residual": 1.8421272536886524e-17,
+   "max_cumulative_residual": 6.716849298982197e-15,
+   "max_temperature_to_boundary_ratio": 0.9860260212458092,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.0022834357284967632,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    2.4646015166496227e-05,
+    -3.5504665998331575e-06
+   ],
+   "relative_integrated_flux_error": [
+    1.7604296547370423e-05,
+    -5.917444333055262e-06
+   ],
+   "terminal_relative_inventory_error": 5.630126541589682e-05,
+   "terminal_absolute_inventory_error": 3.769884802064475e-05,
+   "analytical_boundary_heat": [
+    1.0993265575063529,
+    0.32966545549966064
+   ],
+   "boundary_heat_error": [
+    -1.8537398192242094e-05,
+    1.5386487243196356e-06
+   ],
+   "analytical_energy_residual": 2.220446049250313e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.875,
+   "speed": 0.2,
+   "steps": 21334,
+   "dt": 2.9295959501265587e-05,
+   "crossings": [
+    8,
+    0
+   ],
+   "position": 0.638671875,
+   "position_range": [
+    0.513671875,
+    0.638671875
+   ],
+   "cumulative_heat": [
+    1.1018873993350085,
+    0.3302469699520226,
+    0.8750142783411918,
+    0.3749976898640018
+   ],
+   "cumulative_motion_mismatch": -1.6588477185524335e-05,
+   "max_local_residual": 3.466482336638224e-18,
+   "max_phase_step_residual": 1.754035827174205e-17,
+   "max_cumulative_residual": 5.595855403399755e-15,
+   "max_temperature_to_boundary_ratio": 0.9861386763850606,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.0018254116639304652,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    2.284534590701881e-05,
+    -3.6962175971044786e-06
+   ],
+   "relative_integrated_flux_error": [
+    1.6318104219235708e-05,
+    -6.160362661914813e-06
+   ],
+   "terminal_relative_inventory_error": 5.418950786288148e-05,
+   "terminal_absolute_inventory_error": 3.6829796408798565e-05,
+   "analytical_boundary_heat": [
+    1.1019061258763596,
+    0.3302454551741497
+   ],
+   "boundary_heat_error": [
+    -1.8726541351155035e-05,
+    1.5147778728574757e-06
+   ],
+   "analytical_energy_residual": 0.0,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 16,
+   "offset": 0,
+   "speed": -0.2,
+   "steps": 1334,
+   "dt": 0.00046851574212893553,
+   "crossings": [
+    0,
+    2
+   ],
+   "position": 0.375,
+   "position_range": [
+    0.375,
+    0.5
+   ],
+   "cumulative_heat": [
+    0.31487468994926204,
+    1.0357480217308073,
+    0.37493414464526936,
+    0.8751220179206574
+   ],
+   "cumulative_motion_mismatch": 0.00018787327538710827,
+   "max_local_residual": 1.4616400537820207e-17,
+   "max_phase_step_residual": 2.984266479766351e-17,
+   "max_cumulative_residual": 1.8318679906315083e-15,
+   "max_temperature_to_boundary_ratio": 0.9451675816886344,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.008379490002567103,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    -0.0001053685675690419,
+    0.00019522867305177272
+   ],
+   "relative_integrated_flux_error": [
+    -0.00017561427928169948,
+    0.00013944905217983767
+   ],
+   "terminal_relative_inventory_error": 0.0007580747973130576,
+   "terminal_absolute_inventory_error": 0.00039218922038220926,
+   "analytical_boundary_heat": [
+    0.31482917510306957,
+    1.0359068228296104
+   ],
+   "boundary_heat_error": [
+    4.55148461924737e-05,
+    -0.00015880109880317406
+   ],
+   "analytical_energy_residual": 2.220446049250313e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.125,
+   "speed": -0.2,
+   "steps": 1334,
+   "dt": 0.00046851574212893553,
+   "crossings": [
+    0,
+    2
+   ],
+   "position": 0.3828125,
+   "position_range": [
+    0.3828125,
+    0.5078125
+   ],
+   "cumulative_heat": [
+    0.31389417380338464,
+    1.033324477592496,
+    0.37492721103559096,
+    0.8751163615430684
+   ],
+   "cumulative_motion_mismatch": 0.000189150507478894,
+   "max_local_residual": 1.0403258658177317e-17,
+   "max_phase_step_residual": 2.6169929938368863e-17,
+   "max_cumulative_residual": 1.7208456881689926e-15,
+   "max_temperature_to_boundary_ratio": 0.9445361577332962,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.009309451088710063,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    -0.00011646234305440206,
+    0.00018617846890944811
+   ],
+   "relative_integrated_flux_error": [
+    -0.00019410390509078113,
+    0.00013298462064957408
+   ],
+   "terminal_relative_inventory_error": 0.0007728743833864563,
+   "terminal_absolute_inventory_error": 0.0003937363308723237,
+   "analytical_boundary_heat": [
+    0.3138468695826503,
+    1.0334817591951562
+   ],
+   "boundary_heat_error": [
+    4.730422073434548e-05,
+    -0.00015728160266026414
+   ],
+   "analytical_energy_residual": 2.220446049250313e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.5,
+   "speed": -0.2,
+   "steps": 1334,
+   "dt": 0.00046851574212893553,
+   "crossings": [
+    0,
+    2
+   ],
+   "position": 0.40625,
+   "position_range": [
+    0.40625,
+    0.53125
+   ],
+   "cumulative_heat": [
+    0.3109663819184648,
+    1.026087031717676,
+    0.37493806810454067,
+    0.8751517467293966
+   ],
+   "cumulative_motion_mismatch": 0.00021367862485791766,
+   "max_local_residual": 1.182796807545905e-17,
+   "max_phase_step_residual": 2.814859890315491e-17,
+   "max_cumulative_residual": 2.7200464103316335e-15,
+   "max_temperature_to_boundary_ratio": 0.946655024555095,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.012147846195268652,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    -9.909103273486597e-05,
+    0.0002427947670344821
+   ],
+   "relative_integrated_flux_error": [
+    -0.00016515172122488764,
+    0.00017342483359605865
+   ],
+   "terminal_relative_inventory_error": 0.000852724193925569,
+   "terminal_absolute_inventory_error": 0.00041530223333182445,
+   "analytical_boundary_heat": [
+    0.3109183042795925,
+    1.0262405776872776
+   ],
+   "boundary_heat_error": [
+    4.8077638872323636e-05,
+    -0.0001535459696015984
+   ],
+   "analytical_energy_residual": 1.1102230246251565e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.875,
+   "speed": -0.2,
+   "steps": 1334,
+   "dt": 0.00046851574212893553,
+   "crossings": [
+    0,
+    2
+   ],
+   "position": 0.4296875,
+   "position_range": [
+    0.4296875,
+    0.5546875
+   ],
+   "cumulative_heat": [
+    0.3080690644320582,
+    1.0189065806331197,
+    0.37493058911410354,
+    0.8751161986197474
+   ],
+   "cumulative_motion_mismatch": 0.000185609505643289,
+   "max_local_residual": 1.0403258658177317e-17,
+   "max_phase_step_residual": 2.642742795433417e-17,
+   "max_cumulative_residual": 2.248201624865942e-15,
+   "max_temperature_to_boundary_ratio": 0.9491565870102996,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.00855124945012864,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    -0.00011105741743433484,
+    0.00018591779159593536
+   ],
+   "relative_integrated_flux_error": [
+    -0.0001850956957238914,
+    0.00013279842256849354
+   ],
+   "terminal_relative_inventory_error": 0.000816966536911827,
+   "terminal_absolute_inventory_error": 0.0003811594829839734,
+   "analytical_boundary_heat": [
+    0.3080170659807699,
+    1.019050132159172
+   ],
+   "boundary_heat_error": [
+    5.199845128833758e-05,
+    -0.00014355152605238786
+   ],
+   "analytical_energy_residual": 0.0,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 32,
+   "offset": 0,
+   "speed": -0.2,
+   "steps": 5334,
+   "dt": 0.00011717285339332584,
+   "crossings": [
+    0,
+    4
+   ],
+   "position": 0.375,
+   "position_range": [
+    0.375,
+    0.5
+   ],
+   "cumulative_heat": [
+    0.3148405950882746,
+    1.035866801286647,
+    0.374983935072563,
+    0.8750304499855825
+   ],
+   "cumulative_motion_mismatch": 4.651491302131878e-05,
+   "max_local_residual": 5.2035351532199806e-18,
+   "max_phase_step_residual": 2.3622054833027928e-17,
+   "max_cumulative_residual": 2.6695632466752772e-15,
+   "max_temperature_to_boundary_ratio": 0.9725832347684861,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.004263208215206871,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    -2.5703883899219626e-05,
+    4.8719976932121156e-05
+   ],
+   "relative_integrated_flux_error": [
+    -4.283980649866237e-05,
+    3.479998352291196e-05
+   ],
+   "terminal_relative_inventory_error": 0.00018934306564188146,
+   "terminal_absolute_inventory_error": 9.795644118769061e-05,
+   "analytical_boundary_heat": [
+    0.31482917510306957,
+    1.0359068228296104
+   ],
+   "boundary_heat_error": [
+    1.1419985205041172e-05,
+    -4.002154296345317e-05
+   ],
+   "analytical_energy_residual": 0.0,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.125,
+   "speed": -0.2,
+   "steps": 5334,
+   "dt": 0.00011717285339332584,
+   "crossings": [
+    0,
+    4
+   ],
+   "position": 0.37890625,
+   "position_range": [
+    0.37890625,
+    0.50390625
+   ],
+   "cumulative_heat": [
+    0.31434920269072614,
+    1.0346537795697506,
+    0.3749830719866482,
+    0.8750297047712715
+   ],
+   "cumulative_motion_mismatch": 4.6632784626166865e-05,
+   "max_local_residual": 5.2035351532199806e-18,
+   "max_phase_step_residual": 2.5394047758683924e-17,
+   "max_cumulative_residual": 3.4416913763379853e-15,
+   "max_temperature_to_boundary_ratio": 0.9724264548031026,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.004671066747974129,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    -2.7084821362821643e-05,
+    4.752763403459426e-05
+   ],
+   "relative_integrated_flux_error": [
+    -4.5141368938110084e-05,
+    3.3948310024583304e-05
+   ],
+   "terminal_relative_inventory_error": 0.0001908914363637738,
+   "terminal_absolute_inventory_error": 9.799782036135964e-05,
+   "analytical_boundary_heat": [
+    0.3143376386298441,
+    1.034693580544603
+   ],
+   "boundary_heat_error": [
+    1.1564060882041094e-05,
+    -3.980097485234424e-05
+   ],
+   "analytical_energy_residual": 0.0,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.5,
+   "speed": -0.2,
+   "steps": 5334,
+   "dt": 0.00011717285339332584,
+   "crossings": [
+    0,
+    4
+   ],
+   "position": 0.390625,
+   "position_range": [
+    0.390625,
+    0.515625
+   ],
+   "cumulative_heat": [
+    0.3128794313562133,
+    1.031023340771639,
+    0.37498442654155784,
+    0.87503457116557
+   ],
+   "cumulative_motion_mismatch": 5.0144624014065084e-05,
+   "max_local_residual": 5.389670643379113e-18,
+   "max_phase_step_residual": 2.1846673775582914e-17,
+   "max_cumulative_residual": 2.942091015256665e-15,
+   "max_temperature_to_boundary_ratio": 0.9725730394369533,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.006106245709696645,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    -2.49175335074181e-05,
+    5.5313864912198696e-05
+   ],
+   "relative_integrated_flux_error": [
+    -4.1529222512437514e-05,
+    3.950990350861819e-05
+   ],
+   "terminal_relative_inventory_error": 0.00020125080606789558,
+   "terminal_absolute_inventory_error": 0.00010097888118683855,
+   "analytical_boundary_heat": [
+    0.312867628975561,
+    1.0310623726481591
+   ],
+   "boundary_heat_error": [
+    1.1802380652348177e-05,
+    -3.903187652021245e-05
+   ],
+   "analytical_energy_residual": -1.1102230246251565e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.875,
+   "speed": -0.2,
+   "steps": 5334,
+   "dt": 0.00011717285339332584,
+   "crossings": [
+    0,
+    4
+   ],
+   "position": 0.40234375,
+   "position_range": [
+    0.40234375,
+    0.52734375
+   ],
+   "cumulative_heat": [
+    0.3114167443306483,
+    1.0274057889762114,
+    0.3749834917943198,
+    0.8750297463346054
+   ],
+   "cumulative_motion_mismatch": 4.625454028652156e-05,
+   "max_local_residual": 8.527292438245855e-18,
+   "max_phase_step_residual": 2.5722696542218593e-17,
+   "max_cumulative_residual": 2.3869795029440866e-15,
+   "max_temperature_to_boundary_ratio": 0.9732474856577933,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.004320714787356739,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    -2.6413129088354026e-05,
+    4.759413536881141e-05
+   ],
+   "relative_integrated_flux_error": [
+    -4.402188181392338e-05,
+    3.399581097759555e-05
+   ],
+   "terminal_relative_inventory_error": 0.00019693905659789258,
+   "terminal_absolute_inventory_error": 9.66243310724949e-05,
+   "analytical_boundary_heat": [
+    0.31140449386672875,
+    1.0274439083030775
+   ],
+   "boundary_heat_error": [
+    1.2250463919560861e-05,
+    -3.8119326866148384e-05
+   ],
+   "analytical_energy_residual": 1.1102230246251565e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 64,
+   "offset": 0,
+   "speed": -0.2,
+   "steps": 21334,
+   "dt": 2.9295959501265587e-05,
+   "crossings": [
+    0,
+    8
+   ],
+   "position": 0.375,
+   "position_range": [
+    0.375,
+    0.5
+   ],
+   "cumulative_heat": [
+    0.31483203231464796,
+    1.035896793810111,
+    0.37499603384986485,
+    0.8750075887397634
+   ],
+   "cumulative_motion_mismatch": 1.1554889898316601e-05,
+   "max_local_residual": 2.6020058046264056e-18,
+   "max_phase_step_residual": 1.797912133841978e-17,
+   "max_cumulative_residual": 8.604228440844963e-15,
+   "max_temperature_to_boundary_ratio": 0.9862915509618606,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.0021386791185648013,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    -6.3458402161931105e-06,
+    1.2141983621427599e-05
+   ],
+   "relative_integrated_flux_error": [
+    -1.0576400360395866e-05,
+    8.672845443845136e-06
+   ],
+   "terminal_relative_inventory_error": 4.7243006343259124e-05,
+   "terminal_absolute_inventory_error": 2.4441120971105276e-05,
+   "analytical_boundary_heat": [
+    0.31482917510306957,
+    1.0359068228296104
+   ],
+   "boundary_heat_error": [
+    2.8572115783886964e-06,
+    -1.0029019499535607e-05
+   ],
+   "analytical_energy_residual": 2.220446049250313e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.125,
+   "speed": -0.2,
+   "steps": 21334,
+   "dt": 2.9295959501265587e-05,
+   "crossings": [
+    0,
+    8
+   ],
+   "position": 0.376953125,
+   "position_range": [
+    0.376953125,
+    0.501953125
+   ],
+   "cumulative_heat": [
+    0.3145861823209535,
+    1.0352900269671619,
+    0.37499592601391574,
+    0.8750074913381659
+   ],
+   "cumulative_motion_mismatch": 1.1565324253779268e-05,
+   "max_local_residual": 2.6020058046264056e-18,
+   "max_phase_step_residual": 1.8131587268925553e-17,
+   "max_cumulative_residual": 7.584536297622346e-15,
+   "max_temperature_to_boundary_ratio": 0.9862524807654884,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.002339635913738758,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    -6.518377734798797e-06,
+    1.198614106545648e-05
+   ],
+   "relative_integrated_flux_error": [
+    -1.0863962891368336e-05,
+    8.561529332468914e-06
+   ],
+   "terminal_relative_inventory_error": 4.7411793400521006e-05,
+   "terminal_absolute_inventory_error": 2.4433780871261117e-05,
+   "analytical_boundary_heat": [
+    0.31458331086324426,
+    1.035300023966074
+   ],
+   "boundary_heat_error": [
+    2.8714577092192606e-06,
+    -9.996998912020771e-06
+   ],
+   "analytical_energy_residual": 1.1102230246251565e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.5,
+   "speed": -0.2,
+   "steps": 21334,
+   "dt": 2.9295959501265587e-05,
+   "crossings": [
+    0,
+    8
+   ],
+   "position": 0.3828125,
+   "position_range": [
+    0.3828125,
+    0.5078125
+   ],
+   "cumulative_heat": [
+    0.31384978378110523,
+    1.033471860113761,
+    0.3749960906278895,
+    0.8750081418930876
+   ],
+   "cumulative_motion_mismatch": 1.205126519624601e-05,
+   "max_local_residual": 4.0134538623276886e-18,
+   "max_phase_step_residual": 1.751833541511344e-17,
+   "max_cumulative_residual": 3.652951557778575e-15,
+   "max_temperature_to_boundary_ratio": 0.9861337806217586,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.00306126358044001,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    -6.254995376764327e-06,
+    1.3027028940237884e-05
+   ],
+   "relative_integrated_flux_error": [
+    -1.0424992294607213e-05,
+    9.305020671566768e-06
+   ],
+   "terminal_relative_inventory_error": 4.8807205265393694e-05,
+   "terminal_absolute_inventory_error": 2.486454504692699e-05,
+   "analytical_boundary_heat": [
+    0.3138468695826503,
+    1.0334817591951562
+   ],
+   "boundary_heat_error": [
+    2.914198454939676e-06,
+    -9.899081395259302e-06
+   ],
+   "analytical_energy_residual": 3.3306690738754696e-16,
+   "accuracy_pass": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.875,
+   "speed": -0.2,
+   "steps": 21334,
+   "dt": 2.9295959501265587e-05,
+   "crossings": [
+    0,
+    8
+   ],
+   "position": 0.388671875,
+   "position_range": [
+    0.388671875,
+    0.513671875
+   ],
+   "cumulative_heat": [
+    0.3131151163372234,
+    1.0316568923512357,
+    0.374995976931132,
+    0.8750075051750097
+   ],
+   "cumulative_motion_mismatch": 1.152824387747278e-05,
+   "max_local_residual": 2.6020058046264056e-18,
+   "max_phase_step_residual": 1.669501939038226e-17,
+   "max_cumulative_residual": 5.440092820663267e-15,
+   "max_temperature_to_boundary_ratio": 0.9862644360951983,
+   "min_signed_temperature": 0.0,
+   "peak_relative_interface_flux_error": 0.0021518084463769682,
+   "conservative": true,
+   "bounded": true,
+   "interface_flux_error": [
+    -6.436910188756251e-06,
+    1.2008280015685102e-05
+   ],
+   "relative_integrated_flux_error": [
+    -1.0728183647964093e-05,
+    8.57734286821962e-06
+   ],
+   "terminal_relative_inventory_error": 4.822260147602514e-05,
+   "terminal_absolute_inventory_error": 2.428769996646444e-05,
+   "analytical_boundary_heat": [
+    0.31311215231519063,
+    1.0316666877852936
+   ],
+   "boundary_heat_error": [
+    2.9640220327586952e-06,
+    -9.79543405787986e-06
+   ],
+   "analytical_energy_residual": 0.0,
+   "accuracy_pass": true
+  }
+ ],
+ "linear_cases": [
+  {
+   "cells": 16,
+   "offset": 0,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 7.842168515370234e-20,
+   "max_phase_residual": 7.842168515370234e-20,
+   "energy_residual": 1.7672495411513722e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.6
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 4.5102810375396986e-18,
+   "max_phase_residual": 4.145989107584569e-18,
+   "energy_residual": 1.929879867024198e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.3999999999999997
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999993,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 5.551115123125783e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 3.261280134836397e-18,
+   "max_phase_residual": 2.5648502411739524e-18,
+   "energy_residual": 1.6696713456276768e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 5.881585027497048e-20,
+   "max_phase_residual": 5.881585027497048e-20,
+   "energy_residual": 1.7672495411513722e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 1.8757478442497477e-19,
+   "max_phase_residual": 1.8757478442497477e-19,
+   "energy_residual": 1.7564075194265172e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.5999999999999999
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.2,
+   "flux_error": 1.1102230246251565e-16,
+   "velocity_error": 2.7755575615628914e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.8388068845354156e-18,
+   "max_phase_residual": 2.680147770384167e-18,
+   "energy_residual": 1.5124620306172787e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.3999999999999997
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999993,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 5.551115123125783e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 3.469446951953614e-18,
+   "max_phase_residual": 2.656525543497572e-18,
+   "energy_residual": 1.1600963245594897e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.188691627463203e-19,
+   "max_phase_residual": 1.188691627463203e-19,
+   "energy_residual": 1.7835125737386548e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.125,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.125,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 2.0328790734103208e-19,
+   "max_phase_residual": 2.0328790734103208e-19,
+   "energy_residual": 1.7943545954635098e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.125,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4000000000000001,
+    0.5999999999999999
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.20000000000000007,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 8.326672684688674e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.942890293094024e-18,
+   "max_phase_residual": 1.6306400674181986e-18,
+   "energy_residual": 1.5449880957918438e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.125,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6000000000000001,
+    1.3999999999999997
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.1999999999999999,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 8.326672684688674e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 7.771561172376097e-18,
+   "max_phase_residual": 5.7939764097625354e-18,
+   "energy_residual": 1.9895109865109006e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.125,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.7726705520137997e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.5,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.5,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.7726705520137997e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.5,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.6
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 8.326672684688675e-19,
+   "max_phase_residual": 6.245004513516506e-19,
+   "energy_residual": 1.5124620306172787e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.5,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.3999999999999997
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999993,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 5.551115123125783e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 6.106226635438361e-18,
+   "max_phase_residual": 5.7939764097625354e-18,
+   "energy_residual": 2.0166160408230382e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.5,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.7726705520137997e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.875,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.875,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.7726705520137997e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.875,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.6000000000000001
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.19999999999999996,
+   "flux_error": 1.1102230246251565e-16,
+   "velocity_error": 2.7755575615628914e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 8.326672684688675e-19,
+   "max_phase_residual": 6.245004513516506e-19,
+   "energy_residual": 1.441988889405721e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.875,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.4
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.2490009027033013e-18,
+   "max_phase_residual": 1.4067523187999422e-18,
+   "energy_residual": 1.3444106938820255e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.875,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.4907779871675686e-19,
+   "max_phase_residual": 1.4907779871675686e-19,
+   "energy_residual": 1.7889335846010823e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 1.3933030237843198e-20,
+   "max_phase_residual": 1.3933030237843198e-20,
+   "energy_residual": 1.7726705520137997e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.6
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 8.326672684688675e-19,
+   "max_phase_residual": 3.437487340062526e-19,
+   "energy_residual": 1.452830911130576e-17,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.4
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 8.187894806610529e-18,
+   "max_phase_residual": 9.344030061001523e-18,
+   "energy_residual": 4.716279450311944e-18,
+   "passed": true
+  },
+  {
+   "cells": 16,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.4068191549934363e-19,
+   "max_phase_residual": 1.4068191549934363e-19,
+   "energy_residual": 1.7564075194265172e-17,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 5.177488890091911e-20,
+   "max_phase_residual": 5.177488890091911e-20,
+   "energy_residual": 1.0653641597385688e-16,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.6
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.0234868508263161e-18,
+   "max_phase_residual": 1.0364972768961423e-18,
+   "energy_residual": 4.824699667560495e-18,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.3999999999999997
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999993,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 5.551115123125783e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 3.677613769070831e-18,
+   "max_phase_residual": 1.0588002003365522e-18,
+   "energy_residual": 4.811147140404426e-18,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 3.883116667568933e-20,
+   "max_phase_residual": 3.883116667568933e-20,
+   "energy_residual": 1.0654996850101295e-16,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 7.520105743872713e-21,
+   "max_phase_residual": 7.520105743872713e-21,
+   "energy_residual": 1.0657707355532509e-16,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.5999999999999999
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.2,
+   "flux_error": 1.1102230246251565e-16,
+   "velocity_error": 2.7755575615628914e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 2.0469737016526323e-18,
+   "max_phase_residual": 3.2721221565612524e-18,
+   "energy_residual": 6.80336863234654e-18,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.3999999999999997
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999993,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 5.551115123125783e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 3.469446951953614e-18,
+   "max_phase_residual": 1.1758717217679632e-18,
+   "energy_residual": 2.1819568721270777e-18,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 2.1652176316611483e-20,
+   "max_phase_residual": 2.1652176316611483e-20,
+   "energy_residual": 1.0656352102816902e-16,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.125,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.125,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 7.115076756936123e-20,
+   "max_phase_residual": 7.115076756936123e-20,
+   "energy_residual": 1.066583887182615e-16,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.125,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4000000000000001,
+    0.5999999999999999
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.20000000000000007,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 8.326672684688674e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 2.1510571102112408e-18,
+   "max_phase_residual": 6.158268339717665e-19,
+   "energy_residual": 4.391018798566293e-18,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.125,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6000000000000001,
+    1.3999999999999997
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.1999999999999999,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 8.326672684688674e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 3.469446951953614e-18,
+   "max_phase_residual": 1.0321604682062002e-18,
+   "energy_residual": 4.363913744254155e-18,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.125,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.0659062608248115e-16,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.5,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.5,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.0659062608248115e-16,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.5,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.6
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.942890293094024e-18,
+   "max_phase_residual": 1.8632014334163392e-18,
+   "energy_residual": 5.570088661144279e-18,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.5,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.3999999999999997
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999993,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 5.551115123125783e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 3.469446951953614e-18,
+   "max_phase_residual": 4.501607420159814e-18,
+   "energy_residual": 8.307699146670178e-18,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.5,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.0659062608248115e-16,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.875,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.875,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.0659062608248115e-16,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.875,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.6000000000000001
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.19999999999999996,
+   "flux_error": 1.1102230246251565e-16,
+   "velocity_error": 2.7755575615628914e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 8.326672684688675e-19,
+   "max_phase_residual": 6.765421556309548e-19,
+   "energy_residual": 3.0222135558033436e-18,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.875,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.4
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 3.885780586188048e-18,
+   "max_phase_residual": 3.632348328369561e-18,
+   "energy_residual": 7.345469718589293e-18,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.875,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.0659062608248115e-16,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 2.886953395628979e-20,
+   "max_phase_residual": 2.886953395628979e-20,
+   "energy_residual": 1.0656352102816902e-16,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.6
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 4.1633363423443374e-19,
+   "max_phase_residual": 1.0408340855856899e-19,
+   "energy_residual": 3.754050022231059e-18,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.4
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 3.261280134836397e-18,
+   "max_phase_residual": 6.166971669425152e-18,
+   "energy_residual": 2.439454888092385e-18,
+   "passed": true
+  },
+  {
+   "cells": 32,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 4.857008101515897e-20,
+   "max_phase_residual": 4.857008101515897e-20,
+   "energy_residual": 1.0664483619110543e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 1.8238492401484636e-21,
+   "max_phase_residual": 1.8238492401484636e-21,
+   "energy_residual": 1.95393560272622e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.6
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 9.71445146547012e-19,
+   "max_phase_residual": 1.560166926206641e-18,
+   "energy_residual": 1.0874886603208511e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.3999999999999997
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999993,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 5.551115123125783e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.942890293094024e-18,
+   "max_phase_residual": 6.280296474204051e-20,
+   "energy_residual": 1.1002280358475558e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 2.585895841811476e-21,
+   "max_phase_residual": 2.585895841811476e-21,
+   "energy_residual": 2.6651044652409306e-17,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 1.9780085644644986e-20,
+   "max_phase_residual": 1.9780085644644986e-20,
+   "energy_residual": 1.9537661961367692e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.5999999999999999
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.2,
+   "flux_error": 1.1102230246251565e-16,
+   "velocity_error": 2.7755575615628914e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 9.71445146547012e-19,
+   "max_phase_residual": 1.6853922771287166e-18,
+   "energy_residual": 1.0823048186836548e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.3999999999999997
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999993,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 5.551115123125783e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.942890293094024e-18,
+   "max_phase_residual": 2.432661094489219e-18,
+   "energy_residual": 1.1251308044968322e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 9.5367431640625e-07,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.0853320495034636e-20,
+   "max_phase_residual": 1.0853320495034636e-20,
+   "energy_residual": 2.6637492125253237e-17,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.125,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.125,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 8.470329472543003e-22,
+   "max_phase_residual": 8.470329472543003e-22,
+   "energy_residual": 1.9539694840441102e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.125,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4000000000000001,
+    0.5999999999999999
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.20000000000000007,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 8.326672684688674e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.0234868508263161e-18,
+   "max_phase_residual": 2.867375933045258e-19,
+   "energy_residual": 1.0970093106479895e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.125,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6000000000000001,
+    1.3999999999999997
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.1999999999999999,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 8.326672684688674e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.942890293094024e-18,
+   "max_phase_residual": 1.893016993159691e-18,
+   "energy_residual": 1.1198792002238556e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.125,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.9539694840441102e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.5,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.5,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.9539694840441102e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.5,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.6
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 9.71445146547012e-19,
+   "max_phase_residual": 1.34332649170954e-18,
+   "energy_residual": 1.0895893020300418e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.5,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.3999999999999997
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999993,
+   "flux_error": 2.220446049250313e-16,
+   "velocity_error": 5.551115123125783e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.942890293094024e-18,
+   "max_phase_residual": 3.2764589652511943e-18,
+   "energy_residual": 1.0680746651697826e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.5,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.9539694840441102e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.875,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.875,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 1.9539694840441102e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.875,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.6000000000000001
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.19999999999999996,
+   "flux_error": 1.1102230246251565e-16,
+   "velocity_error": 2.7755575615628914e-17,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.179611963664229e-18,
+   "max_phase_residual": 1.5342646586796045e-18,
+   "energy_residual": 1.087658066910302e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.875,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.4
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.942890293094024e-18,
+   "max_phase_residual": 2.430408576215709e-18,
+   "energy_residual": 1.0787133989872966e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.875,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.4399560103323106e-20,
+   "max_phase_residual": 1.4399560103323106e-20,
+   "energy_residual": 1.9538339587725495e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    1,
+    1
+   ],
+   "flux": [
+    1.0,
+    1.0
+   ],
+   "expected_velocity": 0.0,
+   "velocity": 0.0,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": 0.0,
+   "local_residual": 0.0,
+   "max_phase_residual": 0.0,
+   "energy_residual": 0.0,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    1,
+    0
+   ],
+   "flux": [
+    1.0,
+    -0.0
+   ],
+   "expected_velocity": 0.25,
+   "velocity": 0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": 0.0,
+   "stationary_error": null,
+   "local_residual": 7.056787665614984e-21,
+   "max_phase_residual": 7.056787665614984e-21,
+   "energy_residual": 1.9540372466798905e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    1.4,
+    0.6
+   ],
+   "flux": [
+    1.4,
+    0.6
+   ],
+   "expected_velocity": 0.19999999999999998,
+   "velocity": 0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 4.85722573273506e-19,
+   "max_phase_residual": 4.59701721133844e-19,
+   "energy_residual": 1.0983984446814865e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    0.6,
+    1.4
+   ],
+   "flux": [
+    0.6,
+    1.4
+   ],
+   "expected_velocity": -0.19999999999999998,
+   "velocity": -0.19999999999999998,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 1.942890293094024e-18,
+   "max_phase_residual": 1.6203165416298435e-19,
+   "energy_residual": 1.099279358946631e-16,
+   "passed": true
+  },
+  {
+   "cells": 64,
+   "offset": 0.9999990463256836,
+   "expected_flux": [
+    0,
+    1
+   ],
+   "flux": [
+    0.0,
+    1.0
+   ],
+   "expected_velocity": -0.25,
+   "velocity": -0.25,
+   "flux_error": 0.0,
+   "velocity_error": 0.0,
+   "m4_difference": null,
+   "stationary_error": null,
+   "local_residual": 2.838758492720401e-20,
+   "max_phase_residual": 2.838758492720401e-20,
+   "energy_residual": 1.9536984335009888e-16,
+   "passed": true
+  }
+ ],
+ "pilot": {
+  "cpu_seconds": 0.032989000000000046,
+  "projected_cpu_seconds": 58.06492857000008,
+  "planned_steps": 234684
+ },
+ "repeated_crossings": {
+  "cells": 32,
+  "offset": 0,
+  "speed": 0.2,
+  "steps": 10668,
+  "dt": 0.00011717285339332584,
+  "crossings": [
+   4,
+   4
+  ],
+  "position": 0.5,
+  "position_range": [
+   0.5,
+   0.5625
+  ],
+  "cumulative_heat": [
+   1.1806384544929323,
+   1.3347202581937239,
+   1.1763628644227089,
+   1.3370361165874378
+  ],
+  "cumulative_motion_mismatch": 0.16067325216473505,
+  "max_local_residual": 2.6017675766099903e-18,
+  "max_phase_step_residual": 1.266314256145179e-17,
+  "max_cumulative_residual": 5.773159728050814e-15,
+  "max_temperature_to_boundary_ratio": 0.9717602687357549,
+  "min_signed_temperature": 0.0,
+  "peak_relative_interface_flux_error": 0.19417719678886391,
+  "conservative": true,
+  "bounded": true,
+  "crossing_pass": true
+ },
+ "refinement": [
+  {
+   "speed": 0.2,
+   "cells": 16,
+   "flux_error": 0.00034371219194679573,
+   "alignment_spread": 8.567699772500854e-05,
+   "inventory_error": 0.0009346940222700399
+  },
+  {
+   "speed": 0.2,
+   "cells": 32,
+   "flux_error": 7.607242178675477e-05,
+   "alignment_spread": 1.1656245833943247e-05,
+   "inventory_error": 0.00022861278839656895
+  },
+  {
+   "speed": 0.2,
+   "cells": 64,
+   "flux_error": 1.7604296547370423e-05,
+   "alignment_spread": 1.5443296062908226e-06,
+   "inventory_error": 5.630126541589682e-05
+  },
+  {
+   "speed": -0.2,
+   "cells": 16,
+   "flux_error": 0.00019410390509078113,
+   "alignment_spread": 4.0626411027565106e-05,
+   "inventory_error": 0.000852724193925569
+  },
+  {
+   "speed": -0.2,
+   "cells": 32,
+   "flux_error": 4.5141368938110084e-05,
+   "alignment_spread": 5.561593484034889e-06,
+   "inventory_error": 0.00020125080606789558
+  },
+  {
+   "speed": -0.2,
+   "cells": 64,
+   "flux_error": 1.0863962891368336e-05,
+   "alignment_spread": 7.434913390978541e-07,
+   "inventory_error": 4.8807205265393694e-05
+  }
+ ],
+ "refinement_pass": true,
+ "campaign_cpu_seconds": 33.676748999999994,
+ "baseline": {
+  "passed": 93,
+  "strict_xfailed": 3,
+  "wall_seconds": 98.73,
+  "cpu_seconds": 92.83,
+  "xfail_cases": [
+   "tests/test_heat_flux_closure.py::test_legacy_stefan_rate_matches_analytical_rate - Legacy closure still localizes the jump twice",
+   "tests/test_heat_flux_closure.py::test_legacy_source_closes_constant_property_energy_budget - Legacy energy input drops the phase-change term from Eq. (11)",
+   "tests/test_mirrored_stefan_2d.py::test_repeated_crossings_preserve_temperature_bounds - The M2 thermal stencil cools newly activated vapour below saturation"
+  ]
+ },
+ "regression": {
+  "passed": 99,
+  "strict_xfailed": 3,
+  "wall_seconds": 97.37,
+  "cpu_seconds": 90.43,
+  "xfail_cases": [
+   "tests/test_heat_flux_closure.py::test_legacy_stefan_rate_matches_analytical_rate - Legacy closure still localizes the jump twice",
+   "tests/test_heat_flux_closure.py::test_legacy_source_closes_constant_property_energy_budget - Legacy energy input drops the phase-change term from Eq. (11)",
+   "tests/test_mirrored_stefan_2d.py::test_repeated_crossings_preserve_temperature_bounds - The M2 thermal stencil cools newly activated vapour below saturation"
+  ]
+ },
+ "historical_reproduction": {
+  "m4": {
+   "archive_case": "coarse_A",
+   "initialization": "cell_average",
+   "kernel": "central",
+   "terminal_differences": {
+    "front": 0.0,
+    "vapour_volume": 0.0,
+    "sensible_change": 0.0,
+    "wall_heat": 0.0,
+    "mass_change": 0.0,
+    "physical_energy_residual": 0.0,
+    "energy_update_residual": 0.0
+   },
+   "checks": {
+    "front_position": true,
+    "front_displacement": true,
+    "latent": true,
+    "sensible": true,
+    "wall": true,
+    "energy_and_mass": true,
+    "reflection": true,
+    "geometry": true,
+    "bounds": true,
+    "repeated_crossings": true
+   },
+   "passed": true,
+   "cpu_seconds": 7.4229270000000005
+  },
+  "m6": {
+   "archive_case": "coarse_A",
+   "initialization": "cell_average",
+   "kernel": "logistic",
+   "terminal_differences": {
+    "front": 0.0,
+    "vapour_volume": 0.0,
+    "sensible_change": 0.0,
+    "wall_heat": 0.0,
+    "mass_change": 0.0,
+    "physical_energy_residual": 0.0,
+    "energy_update_residual": 0.0
+   },
+   "checks": {
+    "front_position": true,
+    "front_displacement": true,
+    "latent": true,
+    "sensible": true,
+    "wall": true,
+    "energy_and_mass": true,
+    "reflection": true,
+    "geometry": true,
+    "bounds": true,
+    "repeated_crossings": true
+   },
+   "passed": true,
+   "cpu_seconds": 6.750229999999999
+  },
+  "cpu_seconds": 14.268913999999999
+ },
+ "total_cpu_seconds": 231.20566300000002,
+ "decision": {
+  "recommendation": "GO",
+  "next_scope": "Approval required for an independent positive-age Neumann benchmark with prescribed geometry before coupling"
+ }
+}

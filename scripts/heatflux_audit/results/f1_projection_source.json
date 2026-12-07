@@ -1,0 +1,39 @@
+{
+ "provenance": {
+  "commit": "8b2bcc45b953745e06648b996cd48c7c57348a99",
+  "branch": "research/heat-flux-closure",
+  "dirty": false,
+  "python": "3.12.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "result": {
+  "label": "F1 diagnostic, not a gate",
+  "rho_v": 0.1,
+  "rho_l": 1.0,
+  "ratio": 0.1,
+  "t": 0.5,
+  "nx": 200,
+  "eps": 0.0015,
+  "xi": 0.30642390536136577,
+  "delta": 0.006851846823189761,
+  "sdot": 0.006851846823189761,
+  "m_flux": 0.0006851846823189762,
+  "u_l_exact": 0.006166662140870785,
+  "integral_mdot_vol": 0.0006782706273020453,
+  "integral_mdot_over_m_flux": 0.9899092095965564,
+  "integral_code_source": 0.0006104435645718407,
+  "exact_rho_u_jump_sec32": 0.006166662140870785,
+  "code_over_exact_sec32": 0.09899092095965563,
+  "exact_rho_u_jump_sec31": 0.0006166662140870786,
+  "code_over_exact_sec31": 0.9899092095965563,
+  "ns_step_jump_w": 0.0005312423010048264,
+  "ns_step_jump_w_over_exact_sec32": 0.08614746338767483,
+  "implied_u_l_from_ns_step": 0.0005312423010048264,
+  "implied_u_l_over_exact": 0.08614746338767483,
+  "domain_integral_div_w": 0.0,
+  "domain_integral_source": 2.4417742582873628e-06
+ }
+}
